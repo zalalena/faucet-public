@@ -69,3 +69,9 @@ Funding recipients should publish milestone updates, explain material changes in
 - [Contribution guide](CONTRIBUTING.md)
 
 ## Contact
+
+- Email: faucet@zalalena.com
+- Telegram: https://t.me/zalalena
+- GitHub: https://github.com/zalalena/faucet-public
+
+For grant inquiries, technical discussions, partnerships, and collaboration, please contact us through the channels above.
