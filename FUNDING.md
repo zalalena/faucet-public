@@ -69,5 +69,3 @@ Funding recipients should publish milestone updates, explain material changes in
 - [Contribution guide](CONTRIBUTING.md)
 
 ## Contact
-
-Add the grant applicant's public contact channel and the target funding program details before submission.
