@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z9P2V7QSZV"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z9P2V7QSZV');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Avalanche P-Chain Faucet | Claim Free AVAX on Avalanche Fuji Testnet</title>
+  <meta name="description" content="Free AVAX for Avalanche P-Chain Fuji validator, staking, subnet, Core wallet, and Platform Chain testing. No login required.">
+  <meta name="keywords" content="Avalanche P-Chain Faucet, Avalanche Fuji Faucet, Avalanche P-Chain Fuji Testnet, Avalanche P-Chain AVAX, Free Avalanche P-Chain AVAX, Claim Avalanche P-Chain AVAX, Get Avalanche P-Chain AVAX, Free AVAX Fuji Testnet Tokens, Request Fuji Testnet AVAX, P-fuji address, fuji1 address, Avalanche validator testnet, Avalanche staking testnet, Avalanche subnet testnet, Platform Chain faucet, non-EVM faucet, Testnet Faucet, Blockchain Testing, Wallet Testing, No Login Faucet, No Wallet Balance Required, Instant Token Claim, Free Testnet Tokens, avax p-chain faucet, avax fuji faucet, avalanche p chain testnet faucet, avalanche fuji testnet faucet, avax faucet testnet, avax testnet faucet, avax faucet for p-chain gas">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Avalanche P-Chain Faucet | Claim Free AVAX on Avalanche Fuji Testnet">
+  <meta property="og:description" content="Claim free AVAX for Avalanche P-Chain Fuji Testnet. Use it for validator, staking, subnet, wallet, and Platform Chain testing.">
+  <meta property="og:url" content="https://faucet.zalalena.com/avax">
+  <meta property="og:image" content="https://drive.zalalena.com/logo-avalanche.png">
+  <meta property="og:site_name" content="ZalalenA Faucet">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Avalanche P-Chain Faucet | Claim Free AVAX on Avalanche Fuji Testnet">
+  <meta name="twitter:description" content="Free AVAX for Avalanche P-Chain Fuji validator, staking, subnet, wallet, and Platform Chain testing.">
+  <meta name="twitter:image" content="https://drive.zalalena.com/logo-avalanche.png">
+
+  <link rel="canonical" href="https://faucet.zalalena.com/avax">
+  <link rel="icon" type="image/x-icon" href="https://faucet.zalalena.com/icon.ico">
+  <link rel="apple-touch-icon" href="https://faucet.zalalena.com/fav.png">
+  <link rel="shortcut icon" href="https://faucet.zalalena.com/icon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{NONEVM_CSS}}">
+  <link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+
+  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"Avalanche P-Chain Fuji Testnet Faucet",
+    "url":"https://faucet.zalalena.com/avax",
+    "applicationCategory":"FinanceApplication",
+    "operatingSystem":"All",
+    "brand":{"@type":"Brand","name":"ZalalenA Faucet"},
+    "provider":{"@type":"Organization","name":"ZalalenA Faucet","url":"https://faucet.zalalena.com"},
+    "description":"ZalalenA Faucet provides free AVAX for Avalanche P-Chain Fuji Testnet so developers, validators, testers, and ecosystem users can pay P-Chain fees, try transactions, and explore Platform Chain workflows without login, wallet balance, or real assets.",
+    "browserRequirements":"Requires JavaScript",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+  }
+  </script>
+</head>
+
+<body>
+
+{{HEADER}}
+
+<div class="container">
+
+  <img
+    class="logo"
+    src="https://drive.zalalena.com/logo-avalanche.png"
+    alt="Avalanche P-Chain Fuji Testnet logo"
+  >
+
+  <h1>Avalanche P-Chain Fuji Testnet Faucet</h1>
+
+  <p class="subtitle">Free AVAX Testnet Tokens for Avalanche P-Chain Testing</p>
+
+  <p class="micro-top">No login • No balance • Instant claim</p>
+
+  <div id="network-status" class="network-status"></div>
+
+  <div class="card">
+
+    <div id="stats" class="stats">Loading stats...</div>
+
+    <input
+      id="wallet"
+      placeholder="Enter wallet address"
+      autocomplete="off"
+      spellcheck="false"
+      aria-label="Avalanche P-Chain Fuji address"
+    >
+
+    <div class="captcha-box">
+      <div
+        class="h-captcha"
+        id="claimCaptcha"
+        data-sitekey="{{HCAPTCHA_SITEKEY}}"
+        data-callback="setClaimToken"
+        data-theme="dark"
+      ></div>
+    </div>
+
+    <button id="btn">Claim AVAX Testnet tokens</button>
+
+  </div>
+
+  <div id="status" class="status" aria-live="polite"></div>
+
+  <div class="community-comments" data-comments-network="avalanche-pchain-fuji">
+    <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel">
+      <span class="comments-icon-slot" aria-hidden="true">
+        <img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async">
+      </span>
+      <span class="comments-count" aria-live="polite"></span>
+    </button>
+
+    <div id="comments-panel" class="comments-panel" hidden>
+      <div class="comments-panel-head">
+        <p>Community</p>
+        <button class="comments-close" type="button" aria-label="Close comments">×</button>
+      </div>
+
+      <div class="comments-list" aria-live="polite"></div>
+
+      <div class="comments-compose">
+        <button class="comments-compose-toggle" type="button">Leave a message</button>
+
+        <form class="comments-form" hidden>
+          <label>
+            <span>Name</span>
+            <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+          </label>
+
+          <label>
+            <span>Email <small>(optional)</small></span>
+            <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+            <em>Optional. Only used if we need to reply.</em>
+          </label>
+
+          <label>
+            <span>Message</span>
+            <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea>
+          </label>
+
+          <button class="comments-send" type="submit">Send</button>
+          <p class="comments-form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="rules-card">
+<h2>Funding a Fuji P-Chain Workflow</h2>
+      <ul>
+        <li>Each wallet can claim AVAX testnet tokens up to <b>10 times per day</b>.</li>
+        <li>There is a <b>60 minute cooldown</b> between successful claims.</li>
+        <li>Captcha verification is required before token delivery.</li>
+        <li>Fuji AVAX is a testnet token and has no monetary value.</li>
+        <li>Spam, abuse, or automated draining may result in restriction.</li>
+      </ul>
+    </div>
+    <p>AVAX testnet tokens are shared by developers who are testing Avalanche P-Chain wallets, validator operations, staking, subnet administration, bots, and automation. Claim limits keep this Avalanche P-Chain Fuji faucet useful for many builders instead of allowing repeated scripts to consume the available test AVAX.</p>
+    <p>Use only a public Fuji X/P address. Core may display the address as <b>fuji1...</b>; this faucet safely converts that value to its P-Chain form before sending. ZalalenA Faucet never requests a private key, recovery phrase, wallet signature, login, or existing wallet balance.</p>
+  </section>
+
+  <section>
+    <h2>What Is Avalanche P-Chain Fuji Testnet?</h2>
+    <p>Avalanche P-Chain, short for Platform Chain, is the coordination layer of Avalanche's Primary Network. It is where validator membership, AVAX staking, subnet creation, and validator management are organized. Fuji is the public Avalanche testnet, so an Avalanche P-Chain Fuji environment lets teams practice these important network-level workflows without risking real AVAX. A P-Chain testnet faucet provides the AVAX needed to begin that work.</p>
+    <p>The P-Chain is deliberately different from a general smart contract network. Its job is to support the platform itself: validators join through P-Chain transactions, stake AVAX through P-Chain rules, and subnets are created and managed from the P-Chain. This makes Fuji valuable for teams preparing a validator, evaluating a staking experience, building a subnet-oriented product, or checking how Core presents Platform Chain activity to users.</p>
+    <p>Fuji AVAX only exists on Fuji. It is not real AVAX, cannot be traded as mainnet AVAX, and has no monetary value. It is simply a testing resource used to pay P-Chain transaction fees and exercise the same category of actions a team will eventually perform in a production environment.</p>
+  </section>
+
+  <section>
+    <h2>Avalanche P-Chain vs C-Chain: The Important Difference</h2>
+    <p>The most common Fuji faucet mistake is confusing Avalanche P-Chain with Avalanche C-Chain. Both are part of Avalanche's Primary Network and both use AVAX, but they serve different purposes, expose different interfaces, and use different address formats. The C-Chain is the EVM-compatible Contract Chain. It is where Solidity contracts, decentralized exchanges, NFT applications, and familiar Ethereum tooling normally run. A C-Chain account is written as an Ethereum-style <b>0x...</b> address.</p>
+    <p>The P-Chain is non-EVM. It does not accept Solidity contract calls or MetaMask-style C-Chain transfers. Instead, it handles platform operations such as validator and delegator transactions, subnet lifecycle work, and the movement of AVAX required for those operations. A Fuji P-Chain address is represented as <b>P-fuji1...</b>. Core may show the shared X/P address as <b>fuji1...</b>; this page accepts that Core format and directs the transfer to P-Chain.</p>
+    <p>Sending AVAX to a C-Chain address will not fund a P-Chain action, and sending P-Chain AVAX does not automatically make it available to an EVM contract. Moving value between chains requires the correct cross-chain workflow. Therefore, use this Avalanche P-Chain faucet when your next step is staking, validator testing, subnet work, or another Platform Chain operation. Use the separate <a href="https://faucet.zalalena.com/avalanche">Avalanche Fuji C-Chain faucet</a> when you need AVAX for EVM gas, Solidity deployment, or a C-Chain dApp.</p>
+  </section>
+
+  <section>
+    <h2>What Is an Avalanche P-Chain Faucet?</h2>
+    <p>An Avalanche P-Chain faucet sends free Fuji AVAX to a public P-Chain-compatible recipient address. The purpose is practical: a new wallet needs AVAX before it can pay a P-Chain fee, test a platform transaction, or take part in a Fuji validator and subnet workflow. Without a faucet, a developer may have to find a separate source of test AVAX and then perform extra cross-chain steps before the P-Chain balance is ready.</p>
+    <p>ZalalenA Faucet keeps that first step simple. Enter the Fuji address shown in Core, complete captcha verification, and submit the request. A valid Core-style <b>fuji1...</b> address is normalized to <b>P-fuji1...</b> by the service. No login and no pre-existing AVAX balance are required. The result is a focused way to obtain P-Chain Fuji test AVAX for platform development rather than a generic EVM faucet flow.</p>
+  </section>
+
+  <section>
+    <h2>How to Claim Free AVAX for P-Chain Fuji</h2>
+    <p>First, open Core and enable Fuji Testnet. Find the public X/P address that starts with <b>fuji1</b>, then copy it carefully. Paste that address into the field above, complete the captcha, and select the claim button. The faucet validates the Bech32 address and sends the test AVAX through the Avalanche P-Chain. You may also paste a fully prefixed <b>P-fuji1...</b> address if you already have it.</p>
+    <p>After a successful claim, inspect the transaction through the P-Chain explorer and check the P-Chain balance in a wallet that supports Platform Chain activity. Do not expect the balance to appear in a C-Chain EVM view, because the chains hold separate balances. If you plan to use the AVAX for an EVM deployment instead, use the C-Chain Fuji faucet or complete the appropriate cross-chain transfer rather than retrying this P-Chain faucet with a 0x address.</p>
+    <p>Normal claim limits apply: each wallet has a cooldown and a daily allowance. These protections help keep free AVAX available for real Fuji development, while still preserving the simple no-login, no-balance, instant-claim experience.</p>
+  </section>
+
+  <section>
+    <h2>What Can You Test with P-Chain Fuji AVAX?</h2>
+    <p>P-Chain Fuji AVAX is useful for validating the operational side of Avalanche. Teams can test sending native P-Chain transfers, displaying the correct Fuji address in Core, handling transaction IDs, reading balance states, and presenting confirmation or error messages. These details matter in validator dashboards, staking products, onboarding flows, infrastructure tools, and applications that guide a user through Avalanche network administration.</p>
+    <p>It is also relevant for validator and delegation preparation. A team can rehearse the interface and operational process around staking parameters, node identifiers, transaction timing, and monitoring before moving to a production environment. For subnet and Avalanche L1 development, P-Chain Fuji testing helps confirm that the surrounding platform workflow is understood: funding the right chain, identifying the correct account, and observing the resulting P-Chain transactions.</p>
+    <p>Automation teams can use test AVAX to exercise alerting, wallet checks, transaction queues, explorer links, and retry behavior. Because P-Chain uses a UTXO-style transaction model rather than an EVM account-and-nonce flow, it is helpful to test the exact transaction path your service will use. A small, dedicated Fuji balance makes those tests repeatable.</p>
+  </section>
+
+  <section>
+    <h2>Why Core Address Format Matters</h2>
+    <p>Core is designed to support Avalanche's multi-chain environment. On Fuji it may present a shared X/P address as <b>fuji1...</b>, while Avalanche APIs and P-Chain transaction tools commonly use the explicit <b>P-fuji1...</b> prefix. The Bech32 portion identifies the same underlying address; the chain prefix tells the Avalanche network which chain should receive or interpret the transaction. This distinction is why copying a Core address can appear confusing when a form expects a P-Chain prefix.</p>
+    <p>This page removes that unnecessary friction. Enter the plain <b>fuji1...</b> value from Core or the complete P-Chain value. The faucet normalizes plain Fuji X/P input to P-Chain before submitting the transaction. It does not accept a C-Chain 0x address, an X-Chain-prefixed address, a mainnet address, a private key, or a recovery phrase. Keeping the address requirement specific prevents funds from being sent to the wrong Avalanche chain.</p>
+  </section>
+
+  <section>
+<h2>Why P-Chain Validator and Subnet Funding Uses Limits</h2>
+    <p>Free testnet tokens are a shared developer resource. A cooldown and daily wallet limit reduce the chance that a single script drains the P-Chain faucet balance, while captcha helps distinguish ordinary developer use from automated abuse. These measures are not intended to make a test transaction difficult; they exist so the faucet remains available when someone needs AVAX to test an Avalanche P-Chain validator, staking flow, subnet action, or Core wallet integration.</p>
+    <p>If a request is rejected, first check the address format, complete captcha again, and wait for the stated cooldown. A temporary service or RPC delay can also affect a request. Repeatedly submitting the same transaction does not speed up delivery and may trigger protection rules. When a claim succeeds, allow a short time for the Fuji transaction to become visible in your P-Chain wallet or explorer.</p>
+  </section>
+
+  <section>
+    <h2>P-Chain Transactions, Fees, and UTXOs</h2>
+    <p>An Avalanche P-Chain transaction consumes available unspent outputs and creates new outputs for the recipient and, when appropriate, for change. This is different from the C-Chain experience many EVM developers know, where an account balance and nonce are usually the visible model. For a faucet operator, this difference means the service must collect P-Chain UTXOs, build a native Platform Chain transaction, sign it with its Fuji faucet key, and submit it to the P-Chain API. For a user, the practical outcome is simple: the claimed AVAX arrives in the P-Chain balance and can pay future P-Chain fees.</p>
+    <p>Every P-Chain transaction needs a small amount of Fuji AVAX for its network fee. The faucet keeps a reserve in addition to the claim amount, so it can continue serving future requests instead of issuing a transfer that leaves no AVAX for its own transaction costs. If the faucet is temporarily low on balance, it reports that condition rather than claiming a delivery that cannot be completed. That behavior is important for reliable Avalanche Fuji testing and for accurate transaction status in a validator or subnet development workflow.</p>
+  </section>
+
+  <section>
+    <h2>Choosing the Right Avalanche Testnet Workflow</h2>
+    <p>Start by identifying what you are trying to test. If you are deploying Solidity, calling an ERC-20 contract, using MetaMask, or interacting with an EVM RPC endpoint, you need C-Chain Fuji AVAX and an 0x address. If you are reviewing validator onboarding, delegation, P-Chain transfers, subnet administration, or Platform Chain wallet support, you need P-Chain Fuji AVAX and a fuji1 or P-fuji1 address. This distinction saves time because the right token on the wrong chain cannot pay the transaction fee you intend to test.</p>
+    <p>Many products touch both chains. For example, a team may use C-Chain for a public dApp while using P-Chain processes to manage underlying platform participation. In that case, keep the chain choice explicit in the product interface, display the expected address format, and test cross-chain steps separately. This AVAX P-Chain faucet is intentionally narrow: it supplies Fuji AVAX for the non-EVM Platform Chain side of that workflow.</p>
+  </section>
+
+  <section>
+    <h2>Safe Fuji Testing Practices</h2>
+    <p>Use a dedicated Fuji wallet or dedicated test account for faucet and validator experiments. Confirm that the network is Fuji before copying an address, and verify whether your wallet is showing a P-Chain, X/P, or C-Chain balance. Test AVAX has no market value, but credentials still matter: a private key or recovery phrase controls the account and should never be entered into a faucet form, sent through chat, or committed to a repository. This page only needs the public address.</p>
+    <p>For repeatable engineering work, record the P-Chain transaction ID, the address format used, the observed balance, and the action that follows the claim. Those small checks make it easier to identify whether a failure belongs to the wallet UI, an address-prefix mismatch, a cross-chain transfer, or the application itself. Fuji is most useful when it mirrors the exact operational path your team intends to support, from onboarding through transaction confirmation.</p>
+  </section>
+
+  <section>
+    <h2>P-Chain Fuji Validation Checklist</h2>
+    <p>Validate the exact Fuji address, P-Chain selection, Core network, explorer view, UTXO balance, recipient prefix, and transaction ID before starting a validator or subnet operation. A P-fuji1 recipient and a C-Chain 0x address are not interchangeable, even though both workflows use AVAX.</p>
+    <p>Test successful and failed P-Chain actions with a fresh Fuji recipient, then confirm that error messages identify address-prefix mistakes, wrong-chain funding, insufficient UTXOs, or a cooldown separately. This gives users a direct path from faucet claim to Platform Chain testing without treating P-Chain AVAX like generic EVM gas.</p>
+  </section>
+
+  <section>
+    <h2>Funding a P-Chain Test Workflow</h2>
+    <p>A useful Fuji P-Chain test begins with a fresh Core address and an explicit decision that the next action belongs on the Platform Chain. Claim AVAX, confirm the P-Chain balance and transaction in the correct explorer view, then test the validator, delegation, subnet, or platform operation that needs the fee. A successful P-Chain claim is not C-Chain EVM funding.</p>
+    <p><b>1.</b> In Core, select Fuji and copy the public <code>fuji1...</code> or <code>P-fuji1...</code> address for the P-Chain path.</p>
+    <p><b>2.</b> Claim AVAX, then verify the recipient and transaction in a Fuji P-Chain wallet or explorer view.</p>
+    <p><b>3.</b> Use the funded UTXOs for the intended native transfer, validator, delegation, subnet, or Platform Chain operation.</p>
+    <p><b>4.</b> For a cross-chain test, record the P-Chain export and destination-chain import separately before checking the final balance.</p>
+  </section>
+
+  <section>
+    <h2>Fuji P-Chain Troubleshooting: Chain, Prefix, and UTXOs</h2>
+    <p><b>A <code>0x...</code> balance does not show the claim:</b> That is a C-Chain view. Open Core or an explorer view for Fuji P-Chain and confirm the recipient is <code>fuji1...</code> or <code>P-fuji1...</code>.</p>
+    <p><b>A P-Chain action cannot spend the funds:</b> Check the selected P-Chain address, the available UTXOs, and the transaction status before assuming the faucet transfer failed. A P-Chain balance and a C-Chain balance are not interchangeable.</p>
+    <p><b>A cross-chain test looks incomplete:</b> Treat export and import as separate operations. Record the source and destination chains, both transaction IDs, recipient prefix, and final destination balance.</p>
+  </section>
+
+  <section>
+    <h2>Operational Checks for Fuji P-Chain Workflows</h2>
+    <p>The P-Chain is UTXO-based, so testing a Fuji workflow benefits from examining the inputs and outputs rather than looking only at one displayed balance. After a faucet transfer, confirm that Core shows the expected <code>P-fuji1...</code> address and that the funds are available on the Platform Chain. If a subsequent action cannot spend them, inspect the selected chain, address format, wallet account, and transaction status before assuming the AVAX did not arrive.</p>
+    <p>Validator and delegator experiments should use deliberately small Fuji-only values and a documented start and end time. The test should confirm the node identifier, staking transaction ID, duration, rewards or completion state, and the destination of returned funds. Those data points are specific to P-Chain operations; a C-Chain transaction hash or <code>0x...</code> balance cannot validate them. Keep an independent P-Chain address for unsuccessful and boundary-case tests so a normal wallet flow remains easy to inspect.</p>
+    <p>When testing a product that moves value between Avalanche chains, verify each leg explicitly. A successful export creates a state that must be imported on the destination chain; it is not an instant balance mirror. Record the source chain, destination chain, recipient address format, export transaction ID, import transaction ID, and final wallet state. The Fuji faucet gives initial Platform Chain AVAX, but bridge direction, import timing, and chain-specific address selection are application behavior that must be tested separately.</p>
+  </section>
+
+  <section>
+<h2>Fuji P-Chain Address and Workflow Questions</h2>
+    <div class="faq-item"><div class="faq-question">Can I paste the fuji1 address from Core?</div><div class="faq-answer"><p>Yes. This P-Chain faucet accepts Core's fuji1 address and automatically uses the P-fuji1 form when sending AVAX on Fuji P-Chain.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Can I use a 0x address?</div><div class="faq-answer"><p>No. A 0x address belongs to C-Chain. Use the Avalanche Fuji C-Chain faucet for EVM gas and use this page for P-Chain AVAX.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Are Fuji AVAX tokens real?</div><div class="faq-answer"><p>No. Fuji AVAX has no monetary value and is only for Avalanche testnet activity.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Why is the balance not visible in my EVM wallet?</div><div class="faq-answer"><p>This faucet sends AVAX on P-Chain, not C-Chain. Open the Fuji P-Chain or X/P view in Core, or use the P-Chain explorer.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Why did my claim fail?</div><div class="faq-answer"><p>Check the Fuji address, captcha, cooldown, and faucet status. Claims may also be restricted to protect the shared faucet balance.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Do I need login or an existing balance?</div><div class="faq-answer"><p>No. You only need a public Fuji address and captcha verification. Never share private keys or recovery phrases.</p></div></div>
+  </section>
+
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+
+</div>
+
+{{FOOTER}}
+
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+
+</body>
+</html>

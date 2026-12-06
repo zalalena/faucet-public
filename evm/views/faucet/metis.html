@@ -1,0 +1,453 @@
+<head-content>
+
+<title>Metis Sepolia Faucet | Claim Free Testnet sMETIS on Metis Sepolia</title>
+
+<meta name="description" content="Use the Metis Sepolia Faucet to claim free testnet sMETIS for Metis smart contracts and dApps. No login or wallet balance required.">
+<meta name="keywords" content="Metis Sepolia Faucet, Metis Faucet, Metis Sepolia Testnet, Metis Sepolia sMETIS, Free Metis Sepolia sMETIS, Claim Metis Sepolia sMETIS, Get Metis Sepolia sMETIS, Metis Testnet Faucet, sMETIS Faucet, Metis Chain 59902, Free Metis Testnet Tokens, Request Metis Testnet Tokens, Testnet Faucet, Layer 2 Testing, Smart Contract Testing, Wallet Testing, dApp Testing, No Login Faucet, No Wallet Balance Required, Instant Token Claim, Free Testnet Tokens, metis faucet, faucet smetis metis, metis sepolia testnet faucet, how to get free smetis, where to get metis sepolia">
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="Metis Sepolia Faucet | Claim Free sMETIS on Metis Sepolia">
+
+<meta property="og:description" content="Claim free sMETIS on Metis Sepolia Testnet from ZalalenA Faucet. No login or wallet balance required for Layer 2 smart contracts and dApps.">
+
+<meta property="og:type" content="website">
+
+<meta property="og:url" content="https://faucet.zalalena.com/metis">
+
+<meta property="og:image" content="https://drive.zalalena.com/logo-metis.png">
+
+<link rel="canonical" href="https://faucet.zalalena.com/metis">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit" async defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Metis Sepolia Faucet",
+  "url": "https://faucet.zalalena.com/metis",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "description": "ZalalenA Faucet provides free sMETIS for Metis Sepolia Testnet so developers, testers, learners, and ecosystem users can pay testnet gas, try transactions, and explore Metis without login, wallet balance, or real assets.",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="{{ asset('/assets/faucet.css') }}">
+<link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+
+</head-content>
+
+<body-content>
+
+<div class="container">
+
+<img class="logo" src="https://drive.zalalena.com/logo-metis.png" alt="Metis Sepolia Faucet no login testnet token claim logo" onerror="this.style.display='none'">
+
+<h1>Metis Sepolia Faucet</h1>
+
+<p class="subtitle">Metis Sepolia Faucet for Layer 2 Smart Contract and dApp Testing</p>
+
+<p class="micro-top">No login • No balance • Instant claim</p>
+
+<div id="faucet-status" class="network-status"></div>
+
+<div class="card">
+
+<div id="stats" class="stats">Loading stats...</div>
+
+<input id="wallet" placeholder="Enter wallet address">
+
+<div class="captcha-box">
+<div class="h-captcha"
+id="claimCaptcha"
+data-sitekey="{{HCAPTCHA_SITEKEY}}"
+data-callback="setClaimToken"
+data-theme="dark"></div>
+</div>
+
+<button id="btn">Claim Free sMETIS on Metis Sepolia</button>
+
+</div>
+
+<div id="status" class="status"></div>
+
+<div class="community-comments" data-comments-network="metis">
+  <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel">
+    <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+    <span class="comments-count" aria-live="polite"></span>
+  </button>
+
+  <div id="comments-panel" class="comments-panel" hidden>
+    <div class="comments-panel-head">
+      <p>Community</p>
+      <button class="comments-close" type="button" aria-label="Close comments">×</button>
+    </div>
+
+    <div class="comments-list" aria-live="polite"></div>
+
+    <div class="comments-compose">
+      <button class="comments-compose-toggle" type="button">Leave a message</button>
+
+      <form class="comments-form" hidden>
+        <label>
+          <span>Name</span>
+          <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+        </label>
+
+        <label>
+          <span>Email <small>(optional)</small></span>
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+          <em>Optional. Only used if we need to reply.</em>
+        </label>
+
+        <label>
+          <span>Message</span>
+          <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea>
+        </label>
+
+        <button class="comments-send" type="submit">Send</button>
+        <p class="comments-form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section>
+
+<div class="rules-card">
+  <h2>Metis Sepolia Faucet Rules</h2>
+  <ul>
+    <li>Each wallet can claim free sMETIS on Metis Sepolia up to <b>10 times per day</b></li>
+    <li>There is a <b>60 minute cooldown</b> between successful claims</li>
+    <li>Captcha verification is required before token delivery</li>
+    <li>The sMETIS distributed here is testnet gas only and has no monetary value</li>
+    <li>Spam, abuse, or automated draining may result in restriction</li>
+  </ul>
+</div>
+
+<p>
+These rules keep the Metis Sepolia Faucet available for developers, testers, and blockchain learners. The goal is fair access to sMETIS while reducing automated requests that can exhaust the shared testnet gas pool.
+</p>
+
+<p>
+You only need a public EVM wallet address and captcha verification to receive free sMETIS. Use the address configured in MetaMask or your development wallet; no account, social login, wallet balance, or private information is required.
+</p>
+
+</section>
+
+<section>
+
+<h2>Metis Sepolia Network Configuration</h2>
+
+<p><b>Network Name:</b> Metis Sepolia Testnet</p>
+<p><b>Chain ID:</b> 59902</p>
+<p><b>RPC URL:</b> https://sepolia.metisdevops.link</p>
+<p><b>Currency Symbol:</b> sMETIS</p>
+<p><b>Block Explorer:</b> https://sepolia-explorer.metisdevops.link</p>
+
+</section>
+
+<section>
+
+<h2>Why Build on Metis Sepolia?</h2>
+
+<p>
+Metis Sepolia is Metis's public EVM test environment. It lets a team work with Solidity contracts and common Ethereum tooling while validating an application for the Metis Layer 2 ecosystem before moving to a production deployment.
+</p>
+
+<p>
+The testnet is useful for more than a one-time contract deployment. Test wallet connection, transaction estimation, receipts, event indexing, frontend loading states, and the way an application responds when a user has no gas.
+</p>
+
+<p>
+sMETIS pays for the state-changing actions in that workflow. Transfers, contract creation, token approvals, mints, and function calls all require an available testnet balance.
+</p>
+
+</section>
+
+<section>
+
+<h2>What Is a Metis Sepolia Faucet?</h2>
+
+<p>
+A Metis Sepolia Faucet distributes free sMETIS that developers use to pay transaction fees on Metis Sepolia Testnet. It removes the need to spend real assets while you deploy contracts, call functions, test wallets, and explore a Metis application.
+</p>
+
+<p>
+Every state-changing action consumes testnet gas, including native transfers, contract deployment, token approvals, NFT minting, and decentralized application interactions. sMETIS is the native currency used for that gas on Metis Sepolia.
+</p>
+
+<p>
+ZalalenA Faucet provides a direct request path without requiring registration or a prefunded wallet, so a new developer can begin a Metis test flow immediately.
+</p>
+
+</section>
+
+<section>
+
+<h2>What to Test With Faucet sMETIS</h2>
+
+<p>
+Begin with a basic transfer between two test accounts. It confirms the RPC, chain selection, signer, and explorer are all working together before you test more complex application logic.
+</p>
+
+<p>
+Then exercise the paths your users will take: deploy a contract, send a contract call, inspect emitted events, confirm a token balance, and deliberately trigger a revert to verify that error feedback is useful.
+</p>
+
+<p>
+For backend or indexer work, compare data returned by your chosen RPC with the Metis Sepolia explorer. Keeping a known test transaction makes troubleshooting much faster.
+</p>
+
+</section>
+
+<section>
+
+<h2>How to Claim Free sMETIS on Metis Sepolia</h2>
+
+<p>
+Copy the public 0x address from the wallet intended for Metis Sepolia, paste it in the field above, complete the captcha, and submit the request. Wait for a success response before closing the page.
+</p>
+
+<p>
+Next, switch the wallet to Metis Sepolia Testnet. If the balance does not appear immediately, refresh the wallet and search the recipient address on the Metis Sepolia explorer.
+</p>
+
+<p>
+The distributed sMETIS is intended only for Metis Sepolia Testnet and cannot be used as mainnet METIS or transferred as a real asset.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Your Metis Sepolia sMETIS Claim Failed</h2>
+
+<p><b>Cooldown active:</b> The address has claimed recently. Wait until the 60 minute cooldown ends before trying again.</p>
+
+<p><b>Balance is not visible:</b> Check that the wallet is on Metis Sepolia with Chain ID 59902, rather than Metis mainnet, Ethereum Sepolia, or another EVM network.</p>
+
+<p><b>Invalid address:</b> Use a public EVM address beginning with 0x. A private key, recovery phrase, or non-EVM address cannot receive this claim.</p>
+
+<p><b>Captcha failed:</b> Refresh the page, finish a new challenge, and submit the claim only once.</p>
+
+<p><b>Temporary delay:</b> During high demand, allow a brief period for the faucet transaction to broadcast and confirm it in the explorer.</p>
+
+</section>
+
+<section>
+
+<h2>Wallet and Deployment Checklist</h2>
+
+<p>
+Separate testnet keys and RPC configuration from production settings. Before deploying, confirm chain 59902 in both the wallet and deployment tool, then save the deployed contract address with an explicit Metis Sepolia label.
+</p>
+
+<p>
+After deployment, open the transaction in the explorer. This catches wrong-network mistakes early and verifies that the bytecode, sender, and receipt match your development records.
+</p>
+
+</section>
+
+<section>
+
+<h2>Fair Use and Safe Testing</h2>
+
+<p>
+The faucet protects access with a captcha and rate limits, but application security remains the developer's responsibility. Validate contract permissions, handle retries carefully, and make clear to every tester that a testnet balance is not a production asset.
+</p>
+
+<p>
+A new address funded by the faucet is valuable for QA because it reveals every first-use problem: a missing network prompt, unclear gas explanation, or interface that assumes the wallet already has funds.
+</p>
+
+</section>
+
+<section>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq-item">
+<div class="faq-question">What is sMETIS?</div>
+<div class="faq-answer">
+<p>sMETIS is the testnet gas currency used for transactions on Metis Sepolia.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Is it real METIS?</div>
+<div class="faq-answer">
+<p>No. Faucet sMETIS is a test-only asset with no monetary value.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Can I use MetaMask?</div>
+<div class="faq-answer">
+<p>Yes. Use an EVM-compatible wallet configured for Metis Sepolia Testnet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Does sMETIS work on Metis mainnet?</div>
+<div class="faq-answer">
+<p>No. Mainnet and testnet balances are separate, even when the same address is used.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need to connect my wallet or log in?</div>
+<div class="faq-answer">
+<p>No. Submit only your wallet's public address and complete the captcha verification.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need wallet balance before claiming?</div>
+<div class="faq-answer">
+<p>No. A new wallet with zero balance can claim free sMETIS from the faucet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">How often can I claim?</div>
+<div class="faq-answer">
+<p>Each wallet can claim up to 10 times per day, with a 60 minute cooldown between successful claims.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">How fast are claims delivered?</div>
+<div class="faq-answer">
+<p>Most claims are sent within seconds, subject to temporary faucet or network load.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Does faucet use guarantee rewards?</div>
+<div class="faq-answer">
+<p>No. Claims are for technical testing and do not imply any future reward or airdrop.</p>
+</div>
+</div>
+
+</section>
+
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+
+</div>
+
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+
+</body-content>

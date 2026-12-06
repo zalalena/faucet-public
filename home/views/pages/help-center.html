@@ -1,0 +1,227 @@
+<head-content>
+<title>Help Center | ZalalenA Faucet</title>
+<meta name="description" content="The ZalalenA Faucet help center: learn how to choose a network, use the right wallet address, claim testnet tokens, check transactions, and solve common faucet issues.">
+<meta name="keywords" content="ZalalenA Faucet guides, testnet faucet help, free testnet tokens, wallet address guide, testnet token not received, blockchain faucet troubleshooting">
+<link rel="canonical" href="https://faucet.zalalena.com/help-center">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"TechArticle",
+  "headline":"Help Center",
+  "description":"Documentation for using ZalalenA Faucet, choosing compatible wallets, claiming testnet tokens, and solving common claim issues.",
+  "author":{"@type":"Organization","name":"ZalalenA Faucet"},
+  "mainEntityOfPage":"https://faucet.zalalena.com/help-center"
+}
+</script>
+</head-content>
+
+<div class="page page--help-center">
+
+<div class="guide-page">
+  <section class="guide-hero">
+    <p class="guide-kicker">Help Center</p>
+    <h1>Help with a testnet claim.</h1>
+    <p>Choose the right faucet, use the right public address, and check what happened after you submit a claim.</p>
+    <div class="guide-actions">
+      <a class="guide-button" href="/">Choose a faucet</a>
+      <a class="guide-button is-secondary" href="#troubleshooting">Solve a claim issue</a>
+    </div>
+  </section>
+
+  <section class="guide-section" id="start">
+    <div class="guide-section-heading">
+      <h2>How a faucet claim works</h2>
+      <p>ZalalenA Faucet sends a small amount of native testnet token for learning, development, and testing. Testnet tokens have no monetary value.</p>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-card"><h3>Choose a faucet</h3><p>Open the exact network where you need testnet gas. Each network has a separate balance.</p></article>
+      <article class="guide-card"><h3>Use a public address</h3><p>Copy the receiving address from your wallet. Never enter a seed phrase, private key, password, or recovery code.</p></article>
+      <article class="guide-card"><h3>Submit once</h3><p>Complete verification and wait for the result. A successful request can still need time to broadcast and confirm.</p></article>
+    </div>
+  </section>
+
+  <section class="guide-section" id="token-not-visible">
+    <div class="guide-section-heading">
+      <h2>Claim succeeded, but the token is not in my wallet</h2>
+      <p><strong>Make sure test networks are enabled in your wallet, then select the same Testnet used by the faucet—not Mainnet.</strong></p>
+    </div>
+    <p class="guide-copy">A faucet sends tokens to a specific testnet. A balance from Ethereum Sepolia, for example, will not appear while the wallet is showing Ethereum Mainnet, Base Sepolia, or another network—even when the public address is the same.</p>
+    <ol class="guide-list">
+      <li>Enable or show test networks in the wallet if the testnet list is hidden.</li>
+      <li>Select the exact testnet named on the faucet page.</li>
+      <li>Confirm the wallet shows the same public address submitted to the faucet.</li>
+      <li>Refresh the wallet, then check the explorer link or transaction hash if one was returned.</li>
+    </ol>
+    <p class="guide-copy">If the explorer confirms a transaction to the submitted address on the correct testnet, the delivery succeeded. The wallet may simply need time to refresh or index the balance.</p>
+  </section>
+
+  <section class="guide-section" id="wallets">
+    <div class="guide-section-heading">
+      <h2>Wallet and address guide</h2>
+      <p>Use a wallet and address that match the exact faucet network. A valid-looking address can still belong to the wrong ecosystem.</p>
+    </div>
+
+    <details class="guide-details" open>
+      <summary>EVM-compatible testnets</summary>
+      <div class="guide-details-body">
+        <p>Ethereum Sepolia, Base Sepolia, Arbitrum Sepolia, Optimism Sepolia, Polygon Amoy, BSC Testnet, and other EVM faucets use a public address beginning with <code>0x</code>. Select the exact testnet in the wallet before checking a balance. The same address can exist across several EVM networks, but every network has a separate balance.</p>
+      </div>
+    </details>
+
+    <details class="guide-details">
+      <summary>Non-EVM testnets</summary>
+      <div class="guide-details-body">
+        <p>Bitcoin, Solana, Sui, Aptos, NEAR, Celestia, Cosmos, TRON, Avalanche P-Chain, Movement, Starknet, Cardano, XRPL, Stellar, and TON have their own wallet and address rules. Copy the address from a wallet made for that ecosystem.</p>
+      </div>
+    </details>
+
+    <details class="guide-details">
+      <summary>Address formats to recognize</summary>
+      <div class="guide-details-body">
+        <ul>
+          <li><strong>Bitcoin Testnet4:</strong> a testnet receiving address commonly begins with <code>tb1</code>, <code>m</code>, <code>n</code>, or <code>2</code>. Do not use a mainnet address or Lightning invoice.</li>
+          <li><strong>Solana Devnet:</strong> a base58 public address. The address alone does not tell you whether the wallet is on Devnet, so check the selected network.</li>
+          <li><strong>Sui:</strong> a full 32-byte Sui account address beginning with <code>0x</code>.</li>
+          <li><strong>Aptos, Movement, and Starknet:</strong> these can begin with <code>0x</code>, but they are not EVM addresses.</li>
+          <li><strong>NEAR:</strong> a Testnet account such as <code>name.testnet</code> or a 64-character implicit account.</li>
+          <li><strong>Celestia and Cosmos:</strong> use the correct prefix: <code>celestia1…</code> or <code>cosmos1…</code>.</li>
+          <li><strong>TRON:</strong> a public base58 account address beginning with <code>T</code>.</li>
+          <li><strong>Avalanche Fuji P-Chain:</strong> an address beginning with <code>P-fuji1…</code>; C-Chain and X-Chain addresses are different.</li>
+          <li><strong>Cardano Preprod:</strong> an address beginning with <code>addr_test1…</code>, not a mainnet <code>addr1…</code> address.</li>
+          <li><strong>XRPL:</strong> a classic public address beginning with <code>r</code>, never a seed.</li>
+          <li><strong>Stellar:</strong> a public account key beginning with <code>G</code>, not a secret beginning with <code>S</code>.</li>
+          <li><strong>TON:</strong> copy the address directly from a wallet in Testnet mode; do not shorten or convert it manually.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="guide-details">
+      <summary>Quick check before submitting</summary>
+      <div class="guide-details-body">
+        <ol>
+          <li>Confirm the faucet and wallet name the same network.</li>
+          <li>Copy the public receiving address directly from the wallet.</li>
+          <li>Compare the first and last characters after pasting.</li>
+          <li>Do not submit a private key, seed phrase, transaction hash, or exchange memo.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <section class="guide-section" id="claim-status">
+    <div class="guide-section-heading">
+      <h2>Understand the claim result</h2>
+      <p>The message on the faucet tells you whether to wait, correct an input, or return later.</p>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-card"><h3>Claim accepted</h3><p>The request passed the initial checks. The transaction may still need to broadcast, confirm, and reach the wallet.</p></article>
+      <article class="guide-card"><h3>Cooldown or limit active</h3><p>Wait for the period shown by that faucet. Repeated requests do not shorten a cooldown.</p></article>
+      <article class="guide-card"><h3>Address or captcha rejected</h3><p>Check the selected network, copy the public address again, and complete verification when required.</p></article>
+      <article class="guide-card"><h3>Transaction pending</h3><p>The faucet submitted the transaction, but the blockchain has not finalized it yet. Do not submit another claim while it is pending.</p></article>
+      <article class="guide-card"><h3>Network delay</h3><p>RPC providers, testnet congestion, or wallet indexing can delay the result. Check the explorer before retrying.</p></article>
+      <article class="guide-card"><h3>Service unavailable</h3><p>A faucet or its provider can be temporarily unavailable. Return later and make one normal request after recovery.</p></article>
+    </div>
+  </section>
+
+  <section class="guide-section" id="rewards">
+    <div class="guide-section-heading">
+      <h2>Rewards, limits, and fair use</h2>
+      <p>Reward amounts, cooldowns, and limits can differ by network. The faucet page is the current source for the rule that applies to that network.</p>
+    </div>
+    <details class="guide-details">
+      <summary>Why is the reward amount different?</summary>
+      <div class="guide-details-body"><p>Each network has its own token unit, transaction cost, available balance, and operating conditions. The returned result shows the amount delivered for that claim.</p></div>
+    </details>
+    <details class="guide-details">
+      <summary>Why did I receive a smaller reward?</summary>
+      <div class="guide-details-body"><p>Some faucet paths can return a reduced reward after normal request-integrity checks. Do not retry rapidly, rotate wallets, or attempt to bypass those checks; wait for the displayed rule instead.</p></div>
+    </details>
+    <details class="guide-details">
+      <summary>Why do cooldowns exist?</summary>
+      <div class="guide-details-body"><p>Cooldowns and limits protect shared testnet balances from repeated or automated claims, so more builders can access testnet gas.</p></div>
+    </details>
+  </section>
+
+  <section class="guide-section" id="explorer">
+    <div class="guide-section-heading">
+      <h2>Check a transaction in an explorer</h2>
+      <p>When a claim returns a transaction link or hash, use the explorer for the same testnet.</p>
+    </div>
+    <ol class="guide-list">
+      <li>Open the transaction link returned by the faucet.</li>
+      <li>Confirm the explorer is for the same testnet, not Mainnet.</li>
+      <li>Compare the recipient with the public address you submitted.</li>
+      <li>Check the amount and whether the transaction is pending, confirmed, or finalized.</li>
+    </ol>
+    <p class="guide-copy">An explorer-confirmed transaction is the strongest record of delivery, even if the wallet balance has not refreshed.</p>
+  </section>
+
+  <section class="guide-section" id="troubleshooting">
+    <div class="guide-section-heading">
+      <h2>Troubleshooting</h2>
+      <p>Use the issue that best matches what you see.</p>
+    </div>
+    <details class="guide-details">
+      <summary>My token is not visible</summary>
+      <div class="guide-details-body"><p>First select the exact testnet in the wallet, then confirm the same public address. Refresh the wallet and check the matching explorer if a transaction link was returned.</p></div>
+    </details>
+    <details class="guide-details">
+      <summary>My address was rejected</summary>
+      <div class="guide-details-body"><p>Copy the address again from the intended wallet and remove accidental spaces. A valid address on one blockchain can be unsupported on another.</p></div>
+    </details>
+    <details class="guide-details">
+      <summary>The faucet or network is slow</summary>
+      <div class="guide-details-body"><p>Wait briefly, check the status shown on the faucet page, and avoid duplicate claims while the first request may still be processing.</p></div>
+    </details>
+    <details class="guide-details">
+      <summary>I sent a claim to the wrong address</summary>
+      <div class="guide-details-body"><p>Confirmed blockchain transfers are generally irreversible. Compare the beginning and end of the pasted address with the address in the wallet before every claim.</p></div>
+    </details>
+  </section>
+
+  <section class="guide-section" id="maintenance">
+    <div class="guide-section-heading">
+      <h2>Maintenance and availability</h2>
+      <p>A specific faucet can pause because of its testnet, RPC provider, captcha, wallet balance, or other external infrastructure. Other faucets may remain available.</p>
+    </div>
+    <p class="guide-copy">If a faucet reports unavailable or busy, wait for it to recover. If a transaction already has a hash, follow that transaction in the explorer instead of sending another claim.</p>
+  </section>
+
+  <section class="guide-section" id="safety">
+    <div class="guide-section-heading">
+      <h2>Wallet safety</h2>
+      <p>The faucet only needs a public receiving address. It never needs a seed phrase, private key, password, recovery code, or payment.</p>
+    </div>
+    <ul class="guide-list">
+      <li>Use faucet tokens only for testing; they are not mainnet funds or investments.</li>
+      <li>Do not automate claims, farm addresses, bypass captchas, or evade limits.</li>
+      <li>Use the wallet, explorer, and network selected for the claim.</li>
+    </ul>
+  </section>
+
+  <section class="guide-section" id="support">
+    <div class="guide-section-heading">
+      <h2>Support and feedback</h2>
+      <p>For a broken page, unexpected result, explorer mismatch, or documentation issue, use <a href="/contact-us">Contact Us</a>, email <a href="mailto:faucet@zalalena.com">faucet@zalalena.com</a>, or visit <a href="https://chat.zalalena.com" target="_blank" rel="noopener">chat.zalalena.com</a>.</p>
+    </div>
+    <p class="guide-copy">Include the faucet network, approximate time, and public transaction hash or explorer link when available. Never send private credentials or money.</p>
+  </section>
+
+  <section class="guide-section" id="faq">
+    <div class="guide-section-heading"><h2>Frequently asked questions</h2></div>
+    <details class="guide-details"><summary>Are faucet tokens free?</summary><div class="guide-details-body">Yes. They are free testnet tokens for development, testing, learning, and supported ecosystem activity. They have no monetary value.</div></details>
+    <details class="guide-details"><summary>Do I need an account or existing balance?</summary><div class="guide-details-body">No. You need a compatible public wallet address and the required verification.</div></details>
+    <details class="guide-details"><summary>Can I use one testnet token on another network?</summary><div class="guide-details-body">No. Tokens stay on the network where they were issued.</div></details>
+    <details class="guide-details"><summary>Can a confirmed transaction be recovered after it reaches the wrong address?</summary><div class="guide-details-body">No. Blockchain transfers are generally irreversible after confirmation.</div></details>
+  </section>
+  <section class="guide-footer-cta">
+    <h2>Ready to start testing?</h2>
+    <p>Choose the network that matches your wallet, copy the public receiving address carefully, and claim the testnet gas you need.</p>
+    <a class="guide-button" href="/">Open faucet directory</a>
+  </section>
+</div>
+</div>

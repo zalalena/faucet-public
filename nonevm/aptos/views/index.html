@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z9P2V7QSZV"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-Z9P2V7QSZV');
+</script>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+  Aptos Faucet | Claim Free APT on Aptos Testnet
+</title>
+<meta
+  name="description"
+  content="Free APT on Aptos Testnet for Move package publishing, entry-function calls, resource checks, and wallet testing. No login required."
+>
+
+<meta
+  name="keywords"
+  content="Aptos Faucet, Aptos Testnet, Aptos Testnet Faucet, Free APT Testnet Tokens, Claim Aptos Testnet Tokens, Get Aptos Testnet Tokens, APT Testnet Tokens, Request APT Testnet Tokens, Testnet Faucet, Blockchain Testing, Smart Contract Testing, Wallet Testing, dApp Testing, No Login Faucet, No Wallet Balance Required, Instant Token Claim, Free Testnet Tokens, Move Smart Contract Testing, Aptos Wallet Testing"
+>
+<meta
+  name="robots"
+  content="index, follow"
+>
+
+<meta
+  property="og:type"
+  content="website"
+>
+
+<meta
+  property="og:title"
+  content="Aptos Faucet | Claim Free APT on Aptos Testnet"
+>
+
+<meta
+  property="og:description"
+  content="Claim free Aptos Testnet APT with ZalalenA Faucet. No login, no wallet balance, and instant access to Aptos Testnet for smart contract development, dApp testing, and Web3 exploration."
+>
+
+<meta
+  property="og:url"
+  content="https://faucet.zalalena.com/aptos"
+>
+
+<meta
+  property="og:image"
+  content="https://drive.zalalena.com/logo-aptos.png"
+>
+
+<meta
+  property="og:site_name"
+  content="ZalalenA Faucet"
+>
+
+<meta
+  name="twitter:card"
+  content="summary_large_image"
+>
+
+<meta
+  name="twitter:title"
+  content="Aptos Faucet | Claim Free APT on Aptos Testnet"
+>
+
+<meta
+  name="twitter:description"
+  content="Free Aptos Testnet APT for Move packages, entry functions, resources, and wallet testing."
+>
+
+<meta
+  name="twitter:image"
+  content="https://drive.zalalena.com/logo-aptos.png"
+>
+
+<link
+  rel="canonical"
+  href="https://faucet.zalalena.com/aptos"
+>
+
+<link
+  rel="icon"
+  type="image/x-icon"
+  href="https://faucet.zalalena.com/icon.ico"
+>
+
+<link
+  rel="apple-touch-icon"
+  href="https://faucet.zalalena.com/fav.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="https://faucet.zalalena.com/icon.ico"
+>
+
+<link
+  rel="preconnect"
+  href="https://fonts.googleapis.com"
+>
+
+<link
+  rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin
+>
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+  rel="stylesheet"
+>
+
+<link
+  rel="stylesheet"
+href="{{NONEVM_CSS}}"
+>
+<link
+  rel="stylesheet"
+  href="{{ asset('/assets/comments.css') }}"
+>
+
+<script
+  src="https://js.hcaptcha.com/1/api.js"
+  async
+  defer
+></script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Aptos Testnet Faucet",
+  "url":"https://faucet.zalalena.com/aptos",
+  "applicationCategory":"DeveloperApplication",
+  "operatingSystem":"All",
+  "brand":{
+    "@type":"Brand",
+    "name":"ZalalenA Faucet"
+  },
+  "provider":{
+    "@type":"Organization",
+    "name":"ZalalenA Faucet",
+    "url":"https://faucet.zalalena.com"
+  },
+  "description":"ZalalenA Faucet provides free Aptos Testnet APT for smart contract testing, dApp testing, and testnet activities without login, wallet balance, or real assets.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  }
+}
+</script>
+
+</head>
+
+<body>
+
+{{HEADER}}
+
+<div class="container">
+
+<img
+  class="logo"
+  src="https://drive.zalalena.com/logo-aptos.png"
+  alt="Aptos Testnet logo"
+>
+
+<h1>
+  Aptos Testnet Faucet
+</h1>
+
+<p class="subtitle">
+  Free APT Testnet Tokens for Move, dApps, and Wallet Testing
+</p>
+
+<p class="micro-top">
+  No login • No balance • Instant claim
+</p>
+
+<div
+  id="network-status"
+  class="network-status"
+></div>
+
+<div class="card">
+
+  <div
+    id="stats"
+    class="stats"
+  >
+    Loading stats...
+  </div>
+
+  <input
+    id="wallet"
+    placeholder="Enter wallet address"
+    autocomplete="off"
+    spellcheck="false"
+  >
+
+  <div class="captcha-box">
+
+      <div
+      class="h-captcha"
+      id="claimCaptcha"
+      data-sitekey="{{HCAPTCHA_SITEKEY}}"
+      data-callback="setClaimToken"
+      data-theme="dark"
+    ></div>
+
+  </div>
+
+  <button id="btn">
+    Claim APT Testnet tokens
+  </button>
+
+</div>
+
+<div
+  id="status"
+  class="status"
+></div>
+
+<div class="community-comments" data-comments-network="aptos">
+  <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel">
+    <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+    <span class="comments-count" aria-live="polite"></span>
+  </button>
+
+  <div id="comments-panel" class="comments-panel" hidden>
+    <div class="comments-panel-head">
+      <p>Community</p>
+      <button class="comments-close" type="button" aria-label="Close comments">×</button>
+    </div>
+
+    <div class="comments-list" aria-live="polite"></div>
+
+    <div class="comments-compose">
+      <button class="comments-compose-toggle" type="button">Leave a message</button>
+
+      <form class="comments-form" hidden>
+        <label>
+          <span>Name</span>
+          <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+        </label>
+
+        <label>
+          <span>Email <small>(optional)</small></span>
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+          <em>Optional. Only used if we need to reply.</em>
+        </label>
+
+        <label>
+          <span>Message</span>
+          <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea>
+        </label>
+
+        <button class="comments-send" type="submit">Send</button>
+        <p class="comments-form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section>
+
+<div class="rules-card">
+
+<h2>Funding an Aptos Account for a Move Test</h2>
+
+<ul>
+<li>Each wallet can claim APT Testnet tokens up to <b>10 times per day</b></li>
+<li>There is a <b>60 minute cooldown</b> between successful claims</li>
+<li>Captcha verification is required before token delivery</li>
+<li>APT Testnet tokens are testnet tokens and have no monetary value</li>
+<li>Spam, abuse, or automated draining may result in restriction</li>
+</ul>
+
+</div>
+
+<p>
+APT Testnet tokens are shared by developers testing Move modules, wallets, NFT flows, games, bots, and automation on Aptos. The claim limits keep the faucet available for more users instead of letting repeated automated requests consume the balance.
+</p>
+
+<p>
+Use only your public Aptos wallet address. ZalalenA Faucet does not require login, wallet balance, private keys, seed phrases, or wallet signatures.
+</p>
+
+</section>
+
+<section>
+
+<h2>APT as Gas for the Move Package Lifecycle</h2>
+
+<p>
+Aptos Testnet is the public environment for testing Aptos Move applications before a mainnet release. APT pays the gas for publishing a package, executing an entry function, transferring an asset, and submitting the wallet transaction that carries each of those actions.
+</p>
+
+<p>
+Aptos state is organized around accounts, Move modules, and resources rather than Ethereum-style contract storage. A practical Testnet flow often starts by funding a public <code>0x...</code> account, then using the Aptos CLI or SDK to publish a package, inspect resources, read events, and call a module's entry functions.
+</p>
+
+<p>
+This faucet provides Testnet APT only. It cannot fund Aptos Mainnet, has no market value, and does not make a wallet eligible for an airdrop or any unrelated program.
+</p>
+
+</section>
+
+<section>
+
+<h2>Fund the Account That Owns the Testnet Module</h2>
+
+<p>
+An Aptos Testnet faucet sends free APT Testnet tokens to an Aptos wallet address so the wallet can pay gas on Aptos Testnet.
+</p>
+
+<p>
+On Aptos, gas is needed for transactions such as publishing Move packages, calling entry functions, minting test NFTs, transferring assets, and interacting with dApps.
+</p>
+
+<p>
+ZalalenA Faucet gives users a direct way to get APT Testnet tokens without buying tokens, bridging assets, or setting up a complicated account process.
+</p>
+
+</section>
+
+<section>
+
+<h2>From Package Publish to an Entry-Function Payload</h2>
+
+<p>
+Use Testnet APT to verify a Move build and publish path, named-address configuration, package upgrade policy, entry-function payload, and signing request from an Aptos-compatible wallet. It also lets a frontend test pending, executed, and failed transaction states without using mainnet funds.
+</p>
+
+<p>
+For fungible assets and NFTs, test the on-chain resource or object state as well as the UI. A successful transaction can change balances, resource fields, emitted events, or an object's ownership; these are the useful details to inspect through an Aptos explorer or fullnode API.
+</p>
+
+<p>
+Every public Aptos account address is syntactically valid, but a request still must use the exact account intended for Testnet. Never paste a private key, recovery phrase, or an address from a different wallet profile.
+</p>
+
+</section>
+
+<section>
+
+<h2>Claiming APT to the Active 0x Account</h2>
+
+<p>
+Enter your public Aptos Testnet wallet address, complete captcha verification, and click the claim button. If the request passes the faucet rules, APT Testnet tokens are sent to your wallet.
+</p>
+
+<p>
+After the claim, make sure your wallet is connected to Aptos Testnet. A mainnet view will not show testnet tokens even when the claim succeeds.
+</p>
+
+<p>
+Use the tokens for Move development, dApp testing, package publishing, contract calls, NFT minting, game assets, bots, automation, and supported Aptos Testnet activity.
+</p>
+
+</section>
+
+<section>
+
+<h2>First Aptos Workflow: Publish, Call, Inspect Resources</h2>
+
+<p>
+Use a new Aptos Testnet account and keep its public <code>0x...</code> address consistent across the faucet, wallet, CLI or SDK profile, and application.
+</p>
+
+<p><b>1.</b> Claim APT and confirm the funding transaction before creating a transaction from the account.</p>
+<p><b>2.</b> Build and publish the intended Move package with the correct named-address configuration, then record the resulting module address.</p>
+<p><b>3.</b> Submit the real entry-function payload, including its function identifier, type arguments, encoded arguments, and required resource state.</p>
+<p><b>4.</b> Inspect the final transaction state, events, and account resources; then test a controlled failure such as an invalid argument or stale sequence number.</p>
+
+</section>
+
+<section>
+
+<h2>Aptos Transaction Troubleshooting Before Reclaiming</h2>
+
+<p><b>Cooldown active:</b> Your wallet may need to wait until the 60 minute cooldown ends before claiming again.</p>
+<p><b>Captcha failed:</b> Refresh the page and complete captcha verification again.</p>
+<p><b>Wrong account:</b> Confirm the public <code>0x...</code> account in your wallet is the same address submitted to the faucet; do not use a seed phrase or an address copied from another profile.</p>
+<p><b>Testnet not selected:</b> A Mainnet wallet view and Mainnet explorer will not display Testnet APT or its transaction hash.</p>
+<p><b>Package still fails after funding:</b> Gas is only one requirement. Check named addresses, module dependencies, the entry-function type arguments, and the Move abort code returned by the transaction.</p>
+
+</section>
+
+<section>
+
+<h2>Native APT Gas and Application State Are Separate</h2>
+
+<p>
+APT Testnet tokens from ZalalenA Faucet are free native gas. They have no monetary value and cannot be used on Aptos Mainnet.
+</p>
+
+<p>
+APT pays for execution; it does not publish a module, create a required resource, initialize an asset store, or make an entry-function payload valid.
+</p>
+
+</section>
+
+<section>
+
+<h2>Fair Access for Move Package Testing</h2>
+
+<p>
+Cooldown keeps one wallet or script from claiming too often. This matters because Aptos Testnet tokens are used by many developers, testers, bots, automation workflows, and users exploring dApps.
+</p>
+
+<p>
+The waiting period protects the faucet balance without adding login, social account, or wallet-balance requirements.
+</p>
+
+</section>
+
+<section>
+
+<h2>Confirming an Aptos Funding Transaction</h2>
+
+<p>
+Most successful claims are delivered within seconds. Delivery can take longer when the faucet is busy or Aptos Testnet is experiencing temporary delays.
+</p>
+
+<p>
+If the balance does not appear immediately, refresh your wallet and confirm that it is connected to Aptos Testnet.
+</p>
+
+</section>
+
+<section>
+
+<h2>Diagnosing Sequence, Resources, Events, and Indexing</h2>
+
+<p><b>Transaction has a stale sequence number:</b> Wait for the earlier transaction from that account to finalize, refresh account state, and submit with the current sequence number rather than requesting more APT.</p>
+<p><b>Entry function aborts:</b> Check the deployed module address, function identifier, type arguments, encoded arguments, and the required resource or capability state.</p>
+<p><b>Transaction succeeded but the interface looks unchanged:</b> Compare the Testnet transaction hash, emitted events, and account resources with the same fullnode or indexer path used by the product.</p>
+<p><b>Claim is not visible:</b> Confirm the active <code>0x...</code> account and Aptos Testnet network, then inspect the funding transaction before retrying. Never provide a private key or recovery phrase.</p>
+
+</section>
+
+<section>
+
+<h2>Aptos Testnet Release Checklist</h2>
+<p>Before shipping an Aptos integration, check the public Testnet account, wallet network, RPC URL, module address, entry-function name, type arguments, and transaction payload in one place. Then compare the address that receives faucet APT with the signer shown by the wallet. This prevents a configuration mismatch from looking like a claim failure.</p>
+<p>Test success and failure with empty accounts. Confirm package publication, resource creation, asset store behavior, event display, final transaction status, and explorer linking. Also verify what happens if a user rejects the wallet request, has the wrong network selected, sends an invalid argument, or sees a delayed indexer response. Each outcome should have a distinct explanation.</p>
+<p>Finally, preserve Testnet hashes and resource identifiers in QA notes. A reproducible record lets a developer compare the client request, on-chain execution, and rendered application state without guessing. It makes free APT useful as a dependable starting point for development, not merely a balance displayed in a wallet.</p>
+</section>
+
+<section>
+
+<h2>Testing an Aptos Application from a New Account</h2>
+
+<p>Start with a new Aptos Testnet account that has no APT, then use the same public <code>0x...</code> address in the faucet, wallet extension, CLI profile, and application. This exposes the real onboarding path: the user receives gas, connects a wallet, approves a transaction, and sees a final chain result. A pre-funded developer account can hide a bad network setting, a mismatched account selection, or an interface that does not refresh state after execution.</p>
+
+<p>Package publication should be tested as a live Testnet operation. Compile the Move package with the correct named addresses, submit the publish payload from the funded account, wait for the transaction, and record the deployed package or module address. The frontend must call that exact Testnet address. A local configuration, an older deployment, or a Mainnet address will not become valid merely because the sender has APT for gas.</p>
+
+<p>Then test an entry-function call with every part of its real payload: sender, function identifier, type arguments, encoded arguments, and any expected resource state. A successful faucet claim proves the sender can pay a fee; it does not prove that the function input is valid. Preserve the transaction hash and abort result when a Move call fails so the product can report the actual contract condition instead of misleading a user into requesting another faucet claim.</p>
+
+<p>Asset workflows need separate checks. Native APT pays gas, while a fungible asset, NFT, or application resource may need a store, metadata object, capability, or transfer rule. Test a recipient with APT but no application asset, a recipient already initialized for that asset, and a transfer that succeeds on chain but is delayed in an indexer. The result should be a UI that explains whether the account lacks gas, lacks a resource, or is simply waiting for data to refresh.</p>
+
+<p>Wallet QA should cover connection, account switching, wrong-network selection, approval, rejection, and RPC error handling. Test the same flow through the Aptos CLI or SDK when possible: query the account, submit the transaction, wait for execution, then compare modules, resources, and events with what the frontend displays. This catches a mismatch between the product’s client payload and the live Testnet transaction.</p>
+
+<p>Keep a compact record for every reproducible test: account address, package address, function, transaction hash, resource type, and observed result. That separates faucet delivery from signing, submission, execution, indexing, and rendering. Before release, repeat the entire journey from an empty account and include one intentional invalid call; that is the fastest way to confirm that the claim page and the application both guide a first-time Testnet user correctly.</p>
+
+</section>
+
+<section>
+
+<h2>Aptos Testnet: Accounts, Resources, and Entry Functions</h2>
+
+<p>Aptos testing starts with an account address, commonly written as <code>0x...</code>. That address signs transactions, pays APT gas, owns published modules, and stores resources. The faucet claim must go to the same Testnet account used by the wallet, CLI profile, or wallet adapter. Funding one account while signing from another produces an ordinary but confusing insufficient-gas failure.</p>
+
+<p>Move on Aptos uses modules and resources. Testnet APT lets a developer build a package, choose named addresses, publish a module, call an entry function, inspect account resources, and check emitted events in an explorer. This validates a real transaction sequence instead of only proving that code compiles locally.</p>
+
+<p>A valid address is not the same as initialized application state. An entry function can still reject a call because its resource has not been created, a capability is missing, a type argument is wrong, or the module logic aborts. The faucet supplies gas; it does not bypass Move rules. An application should report that difference accurately.</p>
+
+<p>For fungible assets and NFTs, distinguish native APT from application assets. APT pays fees, while an app may separately create a fungible-asset store, mint a test asset, transfer it, or display an event. A wallet can show APT correctly while the interface still needs to handle a missing asset store, zero token balance, resource lookup, or delayed UI refresh.</p>
+
+<p>Test the full user path with a fresh Testnet account: claim APT, connect the wallet, request a signature, submit a transaction, display the hash, and refresh state after execution. Then test wallet rejection, wrong network, stale account selection, Move abort, and RPC timeout. These paths reveal the assumptions a pre-funded development account can hide.</p>
+
+<p>The Aptos CLI and SDK can query account modules and resources, submit a transaction, and wait for execution. A frontend and backend must agree on the network, sender, function identifier, type arguments, and payload. If one differs, a valid faucet claim will not make the subsequent application transaction work.</p>
+
+<p>Keep the account address, transaction hash, package address, and observed resource or event when debugging. That record tells a team whether a failure occurred during claiming, signing, submission, execution, indexing, or UI refresh, and makes the Testnet flow reproducible before a mainnet release.</p>
+
+</section>
+
+<section>
+<h2>Reading Aptos Testnet Transaction State</h2>
+<p>Funding an Aptos account is only the first observable state in a test. Keep the transaction hash returned by the faucet or wallet, then inspect that transaction in a Testnet explorer before moving to the next step. The useful checks are the sender, recipient, gas used, success status, version, timestamp, and emitted events. A successful transfer proves that the account can pay for execution; it does not prove that a Move module accepted its arguments or that the expected resource was written.</p>
+<p>Aptos accounts use a sequence number to order transactions sent from the same account. During rapid testing, a wallet extension, local script, and browser tab can accidentally attempt transactions from one account at the same time. If one is rejected because its sequence number is stale, do not interpret that as a faucet failure. Refresh the account state, wait for the earlier transaction to finalize, and submit again with the current sequence number. Recording the sequence number in a test log makes this class of failure much easier to separate from RPC or signing errors.</p>
+<p>After invoking an entry function, inspect the resources under the account as well as the transaction result. A token mint, registration action, or capability change may succeed on-chain while the user interface still shows an old balance because it is reading a cached indexer response. Test the contract through the same fullnode or indexer path used by the product, and compare it with the explorer record. This establishes whether a defect is in Move execution, data indexing, or front-end state handling.</p>
+<p>For repeatable Aptos QA, use dedicated Testnet accounts with clearly separated roles: one deployer, one ordinary user, and one account that exercises failure paths. Fund each public address deliberately and never paste a production seed phrase into a Testnet tool. The faucet is best treated as a controlled gas source. The evidence for a release should be the account address, module address, transaction hashes, expected resources, and the exact network endpoint used for the test.</p>
+</section>
+
+<section>
+
+<h2>Aptos Move and Transaction-State Questions</h2>
+
+<p>For a reliable Aptos Testnet claim flow, always compare the public <code>0x...</code> recipient with the active wallet account before submitting a program transaction. The claim provides native APT gas, while module deployment, resource creation, assets, capabilities, entry-function arguments, and application permissions remain separate conditions that must be tested by the application.</p>
+
+<p>When a transaction result is unclear, inspect the Testnet hash, account resources, emitted events, and final execution status. This helps distinguish a successful faucet transfer from a Move abort, wrong package address, stale UI, delayed indexer, or wallet network mismatch. Never share a private key or recovery phrase to troubleshoot any of these conditions.</p>
+
+<p>A clean Testnet user journey is repeatable: use an empty account, claim APT, connect the intended wallet, sign a real payload, confirm execution, inspect state, and handle one intentional failure. That sequence gives developers evidence that both the faucet and the Aptos application work for a first-time user.</p>
+
+<div class="faq-item"><div class="faq-question">What is an Aptos Testnet faucet?</div><div class="faq-answer"><p>An Aptos Testnet faucet sends free testnet tokens for Move development, Aptos dApps, wallets, NFT flows, bots, and automation.</p></div></div>
+<div class="faq-item"><div class="faq-question">Why do I need APT Testnet tokens?</div><div class="faq-answer"><p>You need APT Testnet tokens to pay gas for transactions, Move package publishing, contract calls, and dApp testing on Aptos Testnet.</p></div></div>
+<div class="faq-item"><div class="faq-question">Are these real tokens?</div><div class="faq-answer"><p>No. APT Testnet tokens have no monetary value and cannot be used on Aptos mainnet.</p></div></div>
+<div class="faq-item"><div class="faq-question">Do I need login to claim?</div><div class="faq-answer"><p>No. You only need a public Aptos wallet address and captcha verification.</p></div></div>
+<div class="faq-item"><div class="faq-question">Do I need wallet balance before claiming?</div><div class="faq-answer"><p>No. A new Aptos wallet with zero balance can claim APT Testnet tokens.</p></div></div>
+<div class="faq-item"><div class="faq-question">How often can I claim?</div><div class="faq-answer"><p>Each wallet can claim up to 10 times per day, with a 60 minute cooldown between successful claims.</p></div></div>
+<div class="faq-item"><div class="faq-question">Why was my claim rejected?</div><div class="faq-answer"><p>A claim may be rejected because of cooldown limits, captcha failure, invalid address format, repeated requests, or temporary faucet limits.</p></div></div>
+<div class="faq-item"><div class="faq-question">Which wallet can I use?</div><div class="faq-answer"><p>You can use a wallet that supports Aptos Testnet.</p></div></div>
+<div class="faq-item"><div class="faq-question">Can I use APT Testnet tokens for airdrops?</div><div class="faq-answer"><p>You can use them to explore supported testnet activities, but testnet activity does not guarantee eligibility for any airdrop.</p></div></div>
+<div class="faq-item"><div class="faq-question">Is it safe to use?</div><div class="faq-answer"><p>Yes. Only your public wallet address is required. Never share your private key or recovery phrase.</p></div></div>
+<div class="faq-item"><div class="faq-question">What can I do after receiving the tokens?</div><div class="faq-answer"><p>You can publish Move packages, transfer assets, mint test NFTs, explore Aptos dApps, and run bot or automation flows.</p></div></div>
+
+</section>
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+
+</div>
+
+{{FOOTER}}
+
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+
+</body>
+</html>

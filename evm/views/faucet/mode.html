@@ -1,0 +1,497 @@
+<head-content>
+
+<title>Mode Testnet Faucet | Claim Free ETH on Mode Sepolia Testnet</title>
+
+<meta name="description" content="Use the Mode Testnet Faucet to claim free testnet ETH for Mode L2 smart contracts and dApps. No login or wallet balance required.">
+<meta name="keywords" content="Mode Testnet Faucet, Mode Faucet, Mode Sepolia Testnet, Mode Sepolia ETH, Free Mode Sepolia ETH, Claim Mode Sepolia ETH, Get Mode Sepolia ETH, Mode Testnet ETH, Free Mode Testnet Tokens, Request Mode Testnet Tokens, Mode Testnet, Mode Testnet Tokens, Testnet Faucet, Blockchain Testing, Smart Contract Testing, Wallet Testing, dApp Testing, No Login Faucet, No Wallet Balance Required, Instant Token Claim, Free Testnet Tokens, mode faucet, faucet eth mode, faucet mode sepolia gratis, faucet mode, eth mode sepolia faucet, mode sepolia eth faucet free, free mode sepolia eth faucet, free mode testnet faucet, mode faucet eth, mode faucet free, mode faucet testnet, mode eth faucet, how to get free mode eth faucet, how to get mode sepolia testnet, mode sepolia faucet, eth mode faucet free, how to get mode eth for free, where to get mode eth, faucet mode eth, free eth mode, free mode eth, mode sepolia faucet free, google mode faucet, how to get mode eth faucet, how to get mode eth, google faucet eth mode">
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="Mode Testnet Faucet | Claim Free ETH on Mode Sepolia Testnet">
+
+<meta property="og:description" content="Claim free ETH on Mode Sepolia Testnet from ZalalenA Faucet. No login or wallet balance required for Mode smart contracts and dApps.">
+
+<meta property="og:type" content="website">
+
+<meta property="og:url" content="https://faucet.zalalena.com/mode">
+
+<meta property="og:image" content="https://drive.zalalena.com/logo-mode.png">
+
+<link rel="canonical" href="https://faucet.zalalena.com/mode">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit" async defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Mode Testnet Faucet",
+  "url": "https://faucet.zalalena.com/mode",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "description": "ZalalenA Faucet provides free ETH for Mode Sepolia Testnet so developers, testers, learners, and ecosystem users can pay testnet gas, try transactions, and explore Mode L2 without login, wallet balance, or real assets.",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="{{ asset('/assets/faucet.css') }}">
+<link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+
+</head-content>
+
+<body-content>
+
+<div class="container">
+
+<img class="logo" src="https://drive.zalalena.com/logo-mode.png" alt="Mode Testnet Faucet no login testnet token claim logo">
+
+<h1>Mode Testnet Faucet</h1>
+
+<p class="subtitle">Mode Faucet for Layer-2 Smart Contract and dApp Testing</p>
+
+<p class="micro-top">No login • No balance • Instant claim</p>
+
+<div id="faucet-status" class="network-status"></div>
+
+<div class="card">
+
+<div id="stats" class="stats">Loading stats...</div>
+
+<input id="wallet" placeholder="Enter wallet address">
+
+<div class="captcha-box">
+<div class="h-captcha"
+id="claimCaptcha"
+data-sitekey="{{HCAPTCHA_SITEKEY}}"
+data-callback="setClaimToken"
+data-theme="dark"></div>
+</div>
+
+<button id="btn">Claim Free ETH on Mode Testnet</button>
+
+</div>
+
+<div id="status" class="status"></div>
+
+<div class="community-comments" data-comments-network="mode">
+  <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel">
+    <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+    <span class="comments-count" aria-live="polite"></span>
+  </button>
+
+  <div id="comments-panel" class="comments-panel" hidden>
+    <div class="comments-panel-head">
+      <p>Community</p>
+      <button class="comments-close" type="button" aria-label="Close comments">×</button>
+    </div>
+
+    <div class="comments-list" aria-live="polite"></div>
+
+    <div class="comments-compose">
+      <button class="comments-compose-toggle" type="button">Leave a message</button>
+
+      <form class="comments-form" hidden>
+        <label>
+          <span>Name</span>
+          <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+        </label>
+
+        <label>
+          <span>Email <small>(optional)</small></span>
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+          <em>Optional. Only used if we need to reply.</em>
+        </label>
+
+        <label>
+          <span>Message</span>
+          <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea>
+        </label>
+
+        <button class="comments-send" type="submit">Send</button>
+        <p class="comments-form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section>
+
+<div class="rules-card">
+  <h2>Mode Faucet Rules</h2>
+  <ul>
+    <li>Each wallet can claim free ETH on Mode Testnet up to <b>10 times per day</b></li>
+    <li>There is a <b>60 minute cooldown</b> between successful claims</li>
+    <li>Captcha verification is required before token delivery</li>
+    <li>The ETH distributed here is testnet gas only and has no monetary value</li>
+    <li>Spam, abuse, or automated draining may result in restriction</li>
+  </ul>
+</div>
+
+<p>
+These rules help keep the Mode Testnet Faucet available for developers, testers, and blockchain learners. The goal is to distribute free Mode ETH fairly while preventing abuse and ensuring reliable access to Mode Testnet gas.
+</p>
+
+<p>
+You only need a public EVM wallet address and captcha verification to receive free Mode ETH. Use the same address configured in MetaMask or your development wallet; no account, social login, wallet balance, or private information is required.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Use Mode Testnet?</h2>
+
+<p>
+Mode Testnet is a public Ethereum Layer-2 testing network for protocol development, Solidity contracts, Optimism-stack experimentation, wallet testing, and dApp experiments. The Mode Faucet gives builders the testnet ETH needed to practice Mode transactions without spending real assets on mainnet.
+</p>
+
+<p>
+Mode Testnet works with Hardhat, Foundry, Remix IDE, MetaMask, ethers.js, and web3.js. It provides an environment for Solidity deployment, contract interaction, wallet testing, RPC integration, and decentralized application development before a mainnet release.
+</p>
+
+<p>
+Mode Testnet is suitable for smart contract developers, L2 blockchain engineers, Web3 builders, auditors, QA teams, students, and anyone learning Mode development before deploying to mainnet.
+</p>
+
+</section>
+
+<section>
+
+<h2>What Is a Mode Testnet Faucet?</h2>
+
+<p>
+A Mode Testnet Faucet distributes free Mode ETH that developers use to pay gas fees on Mode Testnet. It allows anyone to test transactions, deploy smart contracts, and build decentralized applications without spending real assets.
+</p>
+
+<p>
+Every transaction on Mode Testnet requires Mode ETH for gas, including token transfers, contract deployment, NFT minting, wallet testing, and smart contract interaction.
+</p>
+
+<p>
+ZalalenA Faucet provides instant access to free Mode ETH without requiring login, wallet balance, or social verification, making Mode L2 development faster and easier.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Choose ZalalenA Mode Testnet Faucet?</h2>
+
+<p>
+The Mode Faucet is designed to provide fast, reliable, and secure access to free Mode ETH for L2 developers.
+</p>
+
+<p>
+Whether you are deploying Solidity smart contracts, testing wallet integrations, building Web3 applications, or experimenting with Mode RPC services, the faucet provides testnet gas without unnecessary registration.
+</p>
+
+<p>
+Rate limits, captcha verification, cooldown protection, and automated abuse detection help keep Mode Testnet Faucet available for legitimate users while reducing automated draining attempts.
+</p>
+
+</section>
+
+<section>
+
+<h2>How to Claim Free ETH on Mode Testnet</h2>
+
+<p>
+Enter the Ethereum address configured for Mode, complete the captcha verification, and submit your request. Once approved, the Mode Faucet sends free testnet ETH directly to that wallet.
+</p>
+
+<p>
+You can immediately use Mode ETH to deploy Solidity smart contracts, test Mode L2 transactions, interact with dApps, or experiment with blockchain applications on Mode Testnet.
+</p>
+
+<p>
+The distributed ETH is intended only for Mode Testnet and cannot be transferred or used on Mode Mainnet.
+</p>
+
+</section>
+
+<section>
+
+<h2>What Can You Do After Receiving Mode ETH?</h2>
+
+<p>
+After a Mode Faucet claim, you can deploy smart contracts, test ERC-20 or ERC-721 flows, interact with dApps, estimate gas behavior, or practice Mode transactions in a low-risk environment.
+</p>
+
+<p>
+Every action happens with testnet gas, so mistakes do not put real funds at risk while you learn, build, or debug.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Your Mode ETH Claim Failed</h2>
+
+<p><b>Cooldown active:</b> Your wallet may need to wait until the 60 minute cooldown ends before claiming again.</p>
+
+<p><b>Captcha failed:</b> Refresh the page and complete captcha verification again.</p>
+
+<p><b>Invalid address:</b> Make sure you entered a valid EVM wallet address.</p>
+
+<p><b>Wrong network selected:</b> Your wallet may be showing Mode mainnet, Ethereum Sepolia, or another network instead of Mode Testnet.</p>
+
+<p><b>Temporary delay:</b> High demand, network conditions, or faucet queue load may delay delivery for a short time.</p>
+
+</section>
+
+<section>
+
+<h2>Are Mode Testnet Tokens Free?</h2>
+
+<p>
+Yes. ETH from the Mode Faucet is free to claim and free to use for testnet activity. It has no monetary value and cannot be used on mainnet.
+</p>
+
+<p>
+The purpose of free testnet ETH is to remove the first barrier for users who want to learn, build, or explore the Mode ecosystem without spending real assets.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Does the Faucet Use Cooldown?</h2>
+
+<p>
+The Mode Faucet uses a cooldown to keep token distribution fair. Without limits, a small number of automated requests could consume the faucet balance and make it harder for real users to receive testnet gas.
+</p>
+
+<p>
+The cooldown does not make the faucet harder to use for normal users. It simply helps preserve access for developers, testers, learners, and ecosystem participants who need tokens throughout the day.
+</p>
+
+</section>
+
+<section>
+
+<h2>How Long Does Delivery Take?</h2>
+
+<p>
+Most successful claims are delivered within seconds. Delivery time may vary when the faucet is busy or when Mode Testnet is experiencing temporary network delays.
+</p>
+
+<p>
+If the balance does not appear immediately, refresh your wallet and make sure it is showing Mode Testnet. In many cases, the transaction is successful but the wallet view needs a moment to update.
+</p>
+
+</section>
+
+<section>
+
+<h2>Common Mode Testnet Faucet Errors</h2>
+
+<p><b>Balance not visible:</b> Check that the wallet is displaying Mode Testnet, not another network, and that the visible address matches the address used for the claim.</p>
+
+<p><b>Request rejected:</b> Wait for cooldown, check the wallet address, and complete captcha verification again.</p>
+
+<p><b>Token not delivered yet:</b> Wait a short time and refresh your wallet balance.</p>
+
+<p><b>Wrong address:</b> Use your public EVM wallet address, not a private key, seed phrase, or address from another blockchain type.</p>
+
+</section>
+
+<section>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq-item">
+<div class="faq-question">What is a Mode Testnet Faucet?</div>
+<div class="faq-answer">
+<p>A Mode Testnet Faucet is a service that distributes free ETH for testing on Mode Testnet. ZalalenA Faucet is one example of this type of service.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Why do I need ETH on this testnet?</div>
+<div class="faq-answer">
+<p>You need it to pay gas fees for transactions on Mode Testnet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Is the ETH real?</div>
+<div class="faq-answer">
+<p>No. It is a testnet token with no monetary value and cannot be used on mainnet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need login to claim?</div>
+<div class="faq-answer">
+<p>No. You only need a public wallet address and captcha verification.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need wallet balance before claiming?</div>
+<div class="faq-answer">
+<p>No. A new wallet with zero balance can claim from the faucet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">How often can I claim?</div>
+<div class="faq-answer">
+<p>Each wallet can claim up to 10 times per day, with a 60 minute cooldown between successful claims.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Why was my claim rejected?</div>
+<div class="faq-answer">
+<p>A claim may be rejected because of cooldown limits, captcha failure, invalid address format, repeated requests, or temporary faucet limits.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Which wallet can I use?</div>
+<div class="faq-answer">
+<p>You can use an EVM-compatible wallet that supports Mode Testnet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Can I use it for airdrops?</div>
+<div class="faq-answer">
+<p>You can use it to explore supported testnet activities, but testnet activity does not guarantee eligibility for any airdrop.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Is it safe to use?</div>
+<div class="faq-answer">
+<p>Yes. Only your public wallet address is required. Never share your private key or recovery phrase.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">What can I do after receiving the tokens?</div>
+<div class="faq-answer">
+<p>After your wallet receives ETH, you can deploy smart contracts, test ERC-20 or ERC-721 flows, interact with dApps, estimate gas behavior, or practice Mode transactions in a low-risk environment.</p>
+</div>
+</div>
+
+</section>
+
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+
+</div>
+
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+
+</body-content>

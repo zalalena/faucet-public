@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitcoin Faucet | Claim Free tBTC on Bitcoin Testnet</title>
+  <meta name="description" content="Use this Bitcoin faucet to request free tBTC for Bitcoin Testnet wallet, UTXO, fee, mempool, and confirmation testing with clear claim-status guidance.">
+  <meta name="keywords" content="Bitcoin Faucet, Bitcoin Testnet Faucet, free tBTC, Bitcoin Testnet, Testnet4 faucet, Bitcoin UTXO testing, Electrum Testnet, Bitcoin transaction testing, free testnet BTC, no login faucet">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bitcoin Faucet | Claim Free tBTC on Bitcoin Testnet">
+  <meta property="og:description" content="Get native tBTC for Bitcoin Testnet wallet, UTXO, fee, transaction, and confirmation testing. No login or existing balance required.">
+  <meta property="og:url" content="https://faucet.zalalena.com/bitcoin">
+  <meta property="og:image" content="https://drive.zalalena.com/logo-bitcoin.png">
+  <meta property="og:site_name" content="ZalalenA Faucet">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bitcoin Faucet | Claim Free tBTC on Bitcoin Testnet">
+  <meta name="twitter:description" content="Free tBTC for Bitcoin Testnet wallet and transaction testing.">
+  <meta name="twitter:image" content="https://drive.zalalena.com/logo-bitcoin.png">
+
+  <link rel="canonical" href="https://faucet.zalalena.com/bitcoin">
+  <link rel="icon" type="image/x-icon" href="https://faucet.zalalena.com/icon.ico">
+  <link rel="apple-touch-icon" href="https://faucet.zalalena.com/fav.png">
+  <link rel="shortcut icon" href="https://faucet.zalalena.com/icon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{NONEVM_CSS}}">
+  <link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"Bitcoin Testnet Faucet",
+    "url":"https://faucet.zalalena.com/bitcoin",
+    "applicationCategory":"DeveloperApplication",
+    "operatingSystem":"All",
+    "brand":{"@type":"Brand","name":"ZalalenA Faucet"},
+    "provider":{"@type":"Organization","name":"ZalalenA Faucet","url":"https://faucet.zalalena.com"},
+    "description":"ZalalenA Faucet provides native Bitcoin Testnet4 tBTC for wallet, UTXO, transaction-fee, mempool, and confirmation testing without login or existing wallet balance.",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+  }
+  </script>
+</head>
+<body>
+{{HEADER}}
+
+<div class="container">
+  <img class="logo" src="https://drive.zalalena.com/logo-bitcoin.png" alt="Bitcoin Testnet logo">
+  <h1>Bitcoin Testnet Faucet</h1>
+  <p class="subtitle">Free Bitcoin Testnet tBTC for Wallet, UTXO, Transaction Fee, and Confirmation Testing</p>
+  <p class="micro-top">No login • No balance • Instant claim</p>
+  <div id="network-status" class="network-status"></div>
+
+  <div class="card">
+    <div id="stats" class="stats">Loading stats...</div>
+    <input id="wallet" placeholder="Enter wallet address" autocomplete="off" spellcheck="false">
+    <div class="captcha-box"><div class="h-captcha" id="claimCaptcha" data-sitekey="{{HCAPTCHA_SITEKEY}}" data-callback="setClaimToken" data-theme="dark"></div></div>
+    <button id="btn">Claim Bitcoin Testnet tBTC</button>
+  </div>
+  <div id="status" class="status"></div>
+
+  <div class="community-comments" data-comments-network="bitcoin">
+    <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel"><span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span><span class="comments-count" aria-live="polite"></span></button>
+    <div id="comments-panel" class="comments-panel" hidden>
+      <div class="comments-panel-head"><p>Community</p><button class="comments-close" type="button" aria-label="Close comments">×</button></div>
+      <div class="comments-list" aria-live="polite"></div>
+      <div class="comments-compose"><button class="comments-compose-toggle" type="button">Leave a message</button><form class="comments-form" hidden>
+        <label><span>Name</span><input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser"></label>
+        <label><span>Email <small>(optional)</small></span><input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com"><em>Optional. Only used if we need to reply.</em></label>
+        <label><span>Message</span><textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea></label>
+        <button class="comments-send" type="submit">Send</button><p class="comments-form-status" aria-live="polite"></p>
+      </form></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="rules-card">
+      <h2>Funding a Bitcoin Testnet Wallet</h2>
+      <ul>
+        <li>Each public address can claim tBTC up to <b>10 times per day</b>.</li>
+        <li>There is a <b>60 minute cooldown</b> between successful claims.</li>
+        <li>Captcha verification is required before a Bitcoin transaction is created.</li>
+        <li><b>Claims pass through transaction confirmation processing.</b> Broadcasting can be quick, but the token may take longer to appear as available while the network confirms the transaction.</li>
+        <li>The faucet sends native Bitcoin Testnet tBTC, never mainnet BTC or a token.</li>
+        <li>Spam, automated draining, and repeated abusive requests may be restricted.</li>
+      </ul>
+    </div>
+    <p>Bitcoin Testnet tBTC is shared infrastructure for developers, wallet users, QA teams, and Bitcoin learners. Claim limits keep this faucet available for people testing a real Bitcoin transaction flow rather than allowing a small number of automated requests to consume the available UTXOs.</p>
+    <p>Use only a public receive address from a Bitcoin Testnet wallet. ZalalenA Faucet never asks for a login, seed phrase, wallet password, private key, or signature from the receiving wallet.</p>
+  </section>
+
+  <section>
+    <h2>What Is Bitcoin Testnet?</h2>
+    <p>Bitcoin Testnet is a public proof-of-work network for trying Bitcoin software without risking real BTC. This faucet operates on Testnet4, the current public Bitcoin test chain that replaced Testnet3 with a fresh blockchain and more predictable difficulty behavior for development. Testnet coins have no monetary value, cannot be moved to Bitcoin mainnet, and should only be used for development, wallet checks, and transaction experiments.</p>
+    <p>A Bitcoin Testnet wallet is separate from a mainnet wallet even when it uses similar address formats. The faucet verifies that its connected RPC is on the <code>testnet4</code> chain and validates addresses with Bitcoin test-network parameters. A <code>tb1</code> prefix alone is not treated as proof of the chain.</p>
+    <p>Electrum, Bitcoin Core, and other wallets that support Bitcoin Testnet can receive the tBTC sent by this faucet. Before claiming, make sure the wallet is viewing the Bitcoin test network rather than mainnet.</p>
+  </section>
+
+  <section>
+    <h2>Bitcoin Uses UTXOs, Not Account Balances</h2>
+    <p>Bitcoin funds are held as unspent transaction outputs, usually called UTXOs. A wallet may show one balance, but a payment is built from one or more individual UTXOs. The new transaction spends those inputs and creates outputs for the recipient and, when needed, change back to the faucet.</p>
+    <p>This is useful for testing because it exposes the actual Bitcoin transaction model: inputs, outputs, transaction IDs, fee rates, change, mempool acceptance, and block confirmations. It is not an account-based flow with a nonce, token allowance, or gas balance.</p>
+    <p>The faucet selects confirmed UTXOs, reserves them in its transaction queue, signs the finished Bitcoin transaction on the server, checks mempool acceptance, and broadcasts it. Reserved and broadcast inputs are excluded from later claims so the same UTXO is not spent twice.</p>
+  </section>
+
+  <section>
+    <h2>Claim tBTC to the Exact Address You Will Test</h2>
+    <p>Paste the public receive address from the Bitcoin Testnet wallet or application you intend to use. A new wallet with zero tBTC can claim; no existing wallet balance is required. Complete the captcha and submit the request once.</p>
+    <p>After the request passes the faucet rules, the transaction is broadcast immediately and the page returns its transaction ID. Opening that ID in the Bitcoin Testnet4 explorer lets you inspect its inputs, outputs, fee, mempool state, and later its confirmations.</p>
+    <p>Use the same receiving address in your test wallet, payment flow, or integration. Sending a claim to one address while testing another is a common source of confusion, especially when a wallet has multiple Testnet accounts or address types.</p>
+  </section>
+
+  <section>
+    <h2>Transaction Fees, Change Outputs, and Confirmations</h2>
+    <p>Every Bitcoin transaction pays a miner fee. The fee is the difference between selected inputs and outputs, and it depends on the transaction's virtual size and current fee estimate. When selected UTXOs are larger than the requested tBTC amount plus the fee, the remaining value becomes a change output.</p>
+    <p>The transaction ID appears as soon as broadcast succeeds. That is an instant claim response, not a block confirmation. A transaction can first be visible in the mempool and then receive confirmations after miners include it in a Testnet block.</p>
+    <p>For realistic QA, test both states: detect a broadcast transaction immediately, then wait for the confirmation threshold your wallet or application requires. A payment flow should not assume a transaction is final only because it has a transaction ID.</p>
+  </section>
+
+  <section>
+    <h2>Useful Bitcoin Testnet Workflows</h2>
+    <p><b>1.</b> Claim tBTC to a new Bitcoin Testnet receive address and confirm that the wallet displays the incoming transaction.</p>
+    <p><b>2.</b> Inspect the transaction in a Testnet explorer. Identify the recipient output, the faucet change output, the transaction fee, and the mempool or confirmation state.</p>
+    <p><b>3.</b> Send a small test payment from the funded wallet and verify that your software handles a new change output instead of expecting a single account balance.</p>
+    <p><b>4.</b> Test an unconfirmed transaction, a confirmed transaction, an insufficient-funds case, an invalid address, and a wrong-network wallet view. These cases give a Bitcoin integration much better coverage than a successful transfer alone.</p>
+  </section>
+
+  <section>
+    <h2>Bitcoin Testnet Wallet and Integration Checklist</h2>
+    <p>Before a release, confirm that the wallet, RPC endpoint, explorer, and application are all set to Bitcoin Testnet4. Check the recipient address, selected UTXOs, fee policy, change-address handling, transaction ID display, and confirmation behavior.</p>
+    <p>Wallet software should preserve the transaction ID after broadcast and update its state as confirmations arrive. If a transaction is delayed, inspect the fee rate, mempool status, connected network, and whether the wallet is looking at Testnet rather than mainnet.</p>
+    <p>Never enter a seed phrase or private key into this page. The faucet only needs a public Bitcoin Testnet address. The faucet's own signing key remains on the backend and is never returned to a browser.</p>
+  </section>
+
+  <section>
+    <h2>How claim confirmation affects delivery time</h2>
+    <p>A <strong>Bitcoin Faucet</strong> request has more than one stage. First, the service validates the receiving address, captcha result, cooldown, and available UTXOs. It then prepares and signs a transaction, submits that transaction to the Bitcoin Testnet network, and monitors whether the network accepts it. This is intentionally different from changing a number in an internal account database: the result is a real transaction that must be processed by the network.</p>
+    <p>For that reason, a completed request does not always mean the tBTC will immediately appear as spendable in every wallet. A transaction may be broadcast and visible in the mempool before a miner places it in a block. Wallets, explorers, and applications can also refresh at different intervals. During busy periods, transaction processing, network propagation, or confirmation can make the delivery appear slower than expected.</p>
+    <p>Please allow time for the confirmation process before submitting another claim. Repeated requests do not accelerate a transaction that is already being processed and can trigger the cooldown or anti-abuse controls. The professional way to follow a claim is to use the returned transaction ID, inspect its status in a Bitcoin Testnet explorer, and wait for the confirmation threshold required by your wallet or application.</p>
+    <p>For a simple receive demonstration, mempool visibility may be enough. For a payment, deposit, or automated test that depends on finality, wait for the number of confirmations defined by your own product policy. A well-designed interface should communicate the difference between “broadcast,” “pending confirmation,” and “confirmed” rather than treating them as the same state. A <strong>Bitcoin Faucet</strong> helps validate that communication before it reaches production users.</p>
+  </section>
+
+  <section>
+    <h2>Build realistic Bitcoin Testnet scenarios</h2>
+    <p>A <strong>Bitcoin Faucet</strong> is most valuable when it supports a realistic test plan. Start with a newly created test wallet and confirm that your application correctly shows a zero balance. Request tBTC, observe the unconfirmed transaction, and then verify the balance again after confirmation. This sequence tests address discovery, transaction import, status updates, and user-facing language in one compact exercise.</p>
+    <p>Next, make a small outgoing payment. Inspect which UTXOs the wallet selects, how the fee is estimated, and where the change output is sent. A wallet's displayed balance can hide these details, but Bitcoin transactions cannot: inputs are consumed and new outputs are created. Software should therefore handle a wallet with several small UTXOs, a single large UTXO, and change returning to a new address.</p>
+    <p>Include failure cases as well. Try an invalid address, an address from the wrong network, a request made before the cooldown ends, insufficient funds after fees, and a transaction that remains unconfirmed longer than expected. On <strong>Bitcoin Testnet</strong>, these cases are safe opportunities to make error messages precise. The user should learn whether to correct an address, wait for confirmation, or check a network setting instead of being told only that something failed.</p>
+    <p>For teams, keep a short test record with the public address, transaction ID, fee rate, expected confirmation state, and observed result. These records improve bug reports and make regressions visible when a wallet library, RPC provider, or explorer integration changes. The shared <strong>Bitcoin Faucet</strong> remains more useful when each claim has a defined testing purpose.</p>
+  </section>
+
+  <section>
+    <h2>Operational guidance for wallets and applications</h2>
+    <p>Integrations should regard a <strong>Bitcoin Faucet</strong> transaction as an external network event. Preserve the transaction ID after broadcast, display a pending state, and refresh data from a trusted Bitcoin Testnet source. Avoid marking a deposit as settled merely because an API returned a transaction ID. The appropriate number of confirmations depends on the action and should be a deliberate product decision.</p>
+    <p>Wallet teams should also make network selection unmistakable. Users often work with several accounts, address formats, and environments at the same time. Show the selected Bitcoin Testnet network near the receiving address, do not silently swap an address from another network, and explain what a user can do when a transaction is pending. Small details like these reduce duplicate claims and unnecessary support requests.</p>
+    <p>Security remains simple: this <strong>Bitcoin Faucet</strong> needs a public receiving address and captcha completion, never a seed phrase, private key, wallet file, remote-control session, or signature from the recipient wallet. Keep test wallets separate from funds you care about, and use sample data in demonstrations. Test coins are useful for learning and QA, but they are not a replacement for safe key management.</p>
+    <p>Before release, run the full path again: receive tBTC, detect the broadcast transaction, wait for confirmation, send a test payment, validate the change output, and present each status clearly. That final pass turns basic funding into meaningful coverage for Bitcoin Testnet behavior and confirms that the <strong>Bitcoin Faucet</strong> journey is explained accurately.</p>
+  </section>
+
+  <section>
+    <h2>Bitcoin Testnet Faucet FAQ</h2>
+    <div class="faq-item"><div class="faq-question">What does this Bitcoin faucet send?</div><div class="faq-answer"><p>It sends native Bitcoin Testnet tBTC for wallet, UTXO, transaction, fee, mempool, and confirmation testing.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Are these real Bitcoin?</div><div class="faq-answer"><p>No. Testnet tBTC has no monetary value and cannot be transferred to Bitcoin mainnet.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Do I need a login or existing wallet balance?</div><div class="faq-answer"><p>No. Enter a public Bitcoin Testnet receive address and complete the captcha. A zero-balance wallet can claim.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Which wallets can receive tBTC?</div><div class="faq-answer"><p>Use a wallet that supports Bitcoin Testnet4, such as a correctly configured Electrum Testnet wallet or another compatible Bitcoin wallet.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Why does the page show a pending transaction?</div><div class="faq-answer"><p>The transaction was broadcast instantly, but block confirmation happens later. Use the returned transaction ID to follow its Testnet mempool and confirmation status.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Does a tb1 address always mean Testnet4?</div><div class="faq-answer"><p>No. The faucet validates Testnet address parameters and only operates while its RPC reports the Testnet4 chain.</p></div></div>
+    <div class="faq-item"><div class="faq-question">What can I test after receiving tBTC?</div><div class="faq-answer"><p>You can test receive and send flows, UTXO selection, change outputs, fee estimation, transaction broadcasting, mempool handling, confirmations, wallets, and Bitcoin applications.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Why was my claim rejected?</div><div class="faq-answer"><p>Claims can be rejected for cooldown limits, captcha failure, an invalid address, repeated requests, low faucet funds, or temporary service limits.</p></div></div>
+  </section>
+
+  <div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+</div>
+
+{{FOOTER}}
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+</body>
+</html>

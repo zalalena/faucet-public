@@ -1,0 +1,8 @@
+node_modules
+.pnpm-store
+.env
+data/faucet.db
+data/*.db
+data/*.db-shm
+data/*.db-wal
+.pm2

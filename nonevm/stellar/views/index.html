@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stellar Faucet | Claim Free XLM on Stellar Testnet</title>
+  <meta name="description" content="Free Stellar Lumens (XLM) on Stellar Testnet for wallet, payment, asset, and transaction testing.">
+  <meta name="keywords" content="Stellar Faucet, Stellar Testnet Faucet, Stellar Lumens Faucet, XLM Faucet, Free XLM Testnet, Claim Free XLM, Stellar Testnet XLM, Get XLM Testnet, Request XLM Testnet, Stellar Faucet Testnet, Free Stellar Lumens, Stellar Lumens Testnet, Stellar Testnet Wallet, Stellar Testnet Wallet Faucet, Stellar Testnet Account, Stellar Account Creation, Stellar Testnet Account Creation, Stellar G Address, Stellar Public Key, Stellar Ed25519 Address, Stellar Payment Testnet, Stellar XLM Payment, Stellar Transaction Testnet, Stellar Transaction Hash, Stellar Testnet Explorer, Stellar Expert Testnet, Horizon Testnet, Stellar Horizon API, Stellar SDK Testnet, Stellar XDR Signing, Stellar XDR Transaction, Stellar Sequence Number, Stellar Transaction Fee, Stellar Base Fee, Stellar Native Asset, Stellar Lumens XLM, Stellar Trustline Testnet, Stellar Asset Testnet, Stellar Asset Issuer, Stellar Multisig Testnet, Stellar Wallet Integration, Stellar Developer Faucet, Stellar dApp Testing, Stellar Blockchain Testing, Stellar Payment Testing, Stellar Asset Testing, Stellar Wallet Testing, Testnet Faucet, Free Testnet Tokens, No Login Faucet, No Wallet Balance Required, Instant XLM Claim, XLM Testnet Faucet Free, Faucet Stellar, Faucet XLM, Stellar Testnet Funding, Stellar Testnet Gas, Stellar Testnet Developer Tools, Stellar Testnet Integration, Stellar Testnet QA, Stellar Testnet Transaction Testing, Stellar Testnet Account Funding, Stellar Testnet Lumens">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stellar Faucet | Claim Free XLM on Stellar Testnet">
+  <meta property="og:description" content="Claim free Stellar Lumens (XLM) on Stellar Testnet for wallet and transaction testing.">
+  <meta property="og:url" content="https://faucet.zalalena.com/stellar">
+  <meta property="og:image" content="https://drive.zalalena.com/logo-stellar.png">
+  <meta property="og:site_name" content="ZalalenA Faucet">
+  <link rel="canonical" href="https://faucet.zalalena.com/stellar">
+  <link rel="icon" type="image/x-icon" href="https://faucet.zalalena.com/icon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{NONEVM_CSS}}">
+  <link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Stellar Lumens Testnet Faucet","url":"https://faucet.zalalena.com/stellar","applicationCategory":"DeveloperApplication","operatingSystem":"All","description":"Free Stellar Lumens (XLM) on Stellar Testnet for development and testing.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+</head>
+<body>
+{{HEADER}}
+<div class="container">
+  <img class="logo" src="https://drive.zalalena.com/logo-stellar.png" alt="Stellar Testnet logo">
+  <h1>Stellar Lumens Testnet Faucet</h1>
+  <p class="subtitle">Free Stellar Lumens (XLM) for Payments, Assets, and Wallet Testing</p>
+  <p class="micro-top">No login • No balance • Instant claim</p>
+  <div id="network-status" class="network-status"></div>
+
+  <div class="card">
+    <div id="stats" class="stats">Loading stats...</div>
+    <input id="wallet" placeholder="Enter wallet address" autocomplete="off" spellcheck="false">
+    <div class="captcha-box">
+      <div class="h-captcha" id="claimCaptcha" data-sitekey="{{HCAPTCHA_SITEKEY}}" data-callback="setClaimToken" data-theme="dark"></div>
+    </div>
+    <button id="btn">Claim Stellar Lumens (XLM)</button>
+  </div>
+  <div id="status" class="status"></div>
+
+  <div class="community-comments" data-comments-network="stellar">
+    <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel">
+      <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+      <span class="comments-count" aria-live="polite"></span>
+    </button>
+    <div id="comments-panel" class="comments-panel" hidden>
+      <div class="comments-panel-head"><p>Community</p><button class="comments-close" type="button" aria-label="Close comments">×</button></div>
+      <div class="comments-list" aria-live="polite"></div>
+      <div class="comments-compose">
+        <button class="comments-compose-toggle" type="button">Leave a message</button>
+        <form class="comments-form" hidden>
+          <label><span>Name</span><input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser"></label>
+          <label><span>Email <small>(optional)</small></span><input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com"><em>Optional. Only used if we need to reply.</em></label>
+          <label><span>Message</span><textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea></label>
+          <button class="comments-send" type="submit">Send</button>
+          <p class="comments-form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="rules-card">
+      <h2>Stellar Lumens Testnet Faucet Rules</h2>
+      <ul>
+        <li>Enter a checksum-valid Stellar public address beginning with <code>G</code>.</li>
+        <li>Each address may claim up to <b>10 times per day</b>, with a <b>60 minute cooldown</b>.</li>
+        <li>Captcha verification is required before delivery.</li>
+        <li>Stellar Lumens (XLM) on Testnet have no monetary value and cannot be used on Stellar Mainnet.</li>
+        <li>Spam, abuse, or automated draining may result in restriction.</li>
+      </ul>
+    </div>
+    <p>ZalalenA Faucet sends native Stellar Lumens (XLM) on Testnet from its own funded Stellar source account. It never asks for your private key, seed phrase, wallet signature, or login details.</p>
+  </section>
+
+  <section>
+    <h2>Fund a Stellar Wallet for Testing</h2>
+    <p>Use the public <code>G...</code> address of the wallet you intend to test. An existing Stellar Testnet account receives a native Stellar Lumens (XLM) payment. An eligible new address is activated with Stellar's account-creation operation.</p>
+    <p>Use Testnet to validate Lumens payments, account creation, asset trustlines, transaction fees, multisignature rules, and wallet integrations before moving to Mainnet.</p>
+    <p>Stellar Testnet is a separate network. Its accounts, balances, assets, trustlines, offers, transaction history, and ledger state do not appear on Mainnet. Treat Stellar Lumens received here as disposable test funding, not as a transferable or valuable asset.</p>
+    <p>Start each important QA flow with the same public address that your application will use. Funding one wallet tab while a browser extension, SDK script, or signing device has selected another account is a common source of confusing test results.</p>
+  </section>
+
+  <section>
+    <h2>Why Use Stellar Testnet?</h2>
+    <p>Stellar Testnet gives developers a public ledger for testing Lumens payments, account activation, issued assets, trustlines, path payments, transaction signing, and Horizon integration without using Mainnet XLM.</p>
+    <p>It works well with the official Stellar SDK, Horizon API, Stellar Expert Testnet Explorer, browser wallets, mobile wallets, backend services, and CI environments. The network lets a team exercise a real submitted transaction rather than treating a mocked balance as proof that signing and delivery work.</p>
+    <p>Network selection matters throughout the stack. The wallet, Horizon URL, SDK network passphrase, transaction explorer, and any issuer or distributor account must all point to Testnet. A correctly signed Testnet envelope cannot be found in a Mainnet explorer.</p>
+    <p>For a release-ready integration, test an empty account, a normal native payment, a failed transaction, a delayed Horizon response, and the display of the resulting transaction hash. These cases show whether the user interface can distinguish an account problem from a network problem.</p>
+  </section>
+
+  <section>
+    <h2>What Does This Faucet Send?</h2>
+    <p>ZalalenA Faucet sends native Stellar Lumens (XLM) on Stellar Testnet from its own funded source account. It builds the transaction with the current source sequence number and Horizon base fee, signs the Stellar XDR envelope on the server, submits it to Horizon, and returns the confirmed transaction hash.</p>
+    <p>If the recipient address already has a Stellar Testnet account, the faucet sends a native payment operation. If the public address is valid but has no account yet, the faucet uses Stellar's native account-creation operation so the recipient can begin testing.</p>
+    <p>This difference is important because Stellar accounts require a minimum native Lumens balance. Funding an existing account and creating a new account are distinct on-chain operations even though both result in XLM being available to the recipient.</p>
+    <p>The faucet does not use Friendbot for repeated claims. Friendbot is appropriate for initial Testnet account funding; normal claims are signed transfers from the faucet wallet and are governed by the same limits shown on this page.</p>
+  </section>
+
+  <section>
+    <h2>How to Claim Stellar Lumens on Testnet</h2>
+    <p>Open the Stellar wallet or test account you intend to use on Testnet and copy its public Ed25519 address. Stellar public addresses begin with <code>G</code> and use a checksum; paste the complete address into the field above.</p>
+    <p>Complete the captcha and submit the claim. When the request passes the faucet protections, the service checks its source balance, retrieves the latest fee and sequence number from Horizon, signs the XDR transaction, and submits the operation to Stellar Testnet.</p>
+    <p>After a successful response, open the Explorer link and compare the recipient address, transaction hash, Lumens amount, and operation type with your request. Then refresh the same Testnet wallet account.</p>
+    <p>Never paste a secret key beginning with <code>S</code>, a 12- or 24-word recovery phrase, a transaction hash, an asset issuer address, a federation address, or a Mainnet-only destination. The faucet needs only the public Testnet recipient address.</p>
+  </section>
+
+  <section>
+    <h2>Test Stellar Payments and Account Creation</h2>
+    <p>A newly generated Stellar keypair has a public <code>G...</code> address but does not become an active account until it meets Stellar's reserve requirement. The first faucet claim is useful for testing that activation state and the screen a new user sees before an account exists.</p>
+    <p>After activation, send a small native Lumens payment between two Testnet accounts and inspect the hash in the explorer. This verifies signing, transaction construction, fee display, sequence handling, and the receipt state shown by the wallet or application.</p>
+    <p>Also test the cases that should fail: an invalid checksum, insufficient source balance, a stale sequence number, an expired transaction time bound, a recipient on the wrong network, or an unavailable Horizon connection. More Lumens do not resolve every transaction error.</p>
+    <p>When an application queues more than one transaction from the same source, it must manage sequence numbers safely. The faucet serializes its own payouts so concurrent public requests cannot reuse the same source sequence number.</p>
+  </section>
+
+  <section>
+    <h2>Test Assets, Trustlines, and Issuers</h2>
+    <p>Native Stellar Lumens (XLM) are not the same as a Stellar-issued asset. Before an account can receive a custom asset, it normally establishes a trustline to the issuer and ensures the issuer and asset code are correct for Testnet.</p>
+    <p>Use faucet Lumens to pay the transaction fee and reserve required while creating a trustline, issuing a test asset, sending it to a recipient, or removing a trustline after the test. Funding native Lumens does not automatically create a trustline or mint an issued asset.</p>
+    <p>For an asset integration, test a recipient with no trustline, a recipient with an authorized trustline, an incorrect issuer, a limit that is too low, and an asset balance that cannot satisfy the requested payment. These are application rules rather than faucet failures.</p>
+    <p>Keep Testnet issuer keys separate from any production issuer. An asset code alone is not a complete Stellar asset identity: the issuer account is part of the asset definition.</p>
+  </section>
+
+  <section>
+    <h2>Test Wallet Signing and Multisig</h2>
+    <p>Stellar supports multiple signers, weights, thresholds, pre-authorized transactions, and signed payloads. A funded Testnet account lets a wallet team verify that its signer selection and threshold logic work before a Mainnet release.</p>
+    <p>Test a normal single-signature payment first. Then add a second signer or change a threshold in a controlled Testnet account and confirm that a transaction with too little signing weight fails while the required signer combination succeeds.</p>
+    <p>A successful faucet claim proves only that native Lumens reached the public account. It does not prove that a multisignature threshold, hardware wallet connection, authorization policy, or application-specific signing flow is configured correctly.</p>
+    <p>Never put a mnemonic or secret key in browser code, a support ticket, a comment, or the faucet form. The faucet's source mnemonic stays only in the server deployment environment; users keep their own wallet secrets private.</p>
+  </section>
+
+  <section>
+    <h2>Common Stellar Testnet Claim Issues</h2>
+    <p><b>Cooldown active:</b> Wait until the displayed cooldown expires before requesting another claim for the same public address.</p>
+    <p><b>Invalid address:</b> Check that the value begins with <code>G</code>, contains the full Stellar public key, and has not been shortened or copied with an extra character. A valid-looking address with a bad checksum is rejected.</p>
+    <p><b>Balance is not visible:</b> Confirm that the wallet and explorer are on Stellar Testnet and that they show the exact public address submitted to the faucet. Testnet and Mainnet balances are separate.</p>
+    <p><b>Transaction cannot be found:</b> Use the returned hash in a Stellar Testnet explorer. A Mainnet Explorer search does not contain Testnet transactions.</p>
+    <p><b>Application transaction still fails:</b> Check the signer, sequence number, fee, time bounds, operation inputs, account reserve, asset trustline, and network passphrase. A faucet payment covers native Lumens funding but cannot correct invalid transaction construction.</p>
+    <p><b>Temporary delay:</b> Horizon, the Testnet ledger, or the faucet queue can be temporarily busy. Wait for the displayed request result before retrying; repeated requests do not speed up a transaction.</p>
+  </section>
+
+  <section>
+    <h2>Why the Faucet Uses Cooldown and Limits</h2>
+    <p>The cooldown, per-wallet claim limit, IP limit, captcha verification, and abuse checks protect a shared Testnet Lumens balance. They let developers fund a new wallet or reproduce a transaction without allowing automated repeated requests to consume all available XLM.</p>
+    <p>These protections do not require a social account, a paid plan, an existing balance, or a wallet signature. They apply before the faucet signs a transaction and are recorded with the same monitoring and operational alerts used for normal payout health.</p>
+    <p>If a claim has already been accepted, keep the transaction hash and verify the recipient before making another request. That is more reliable than refreshing the form and helps distinguish a Testnet propagation delay from a duplicate claim.</p>
+  </section>
+
+  <section>
+    <h2>How Long Does a Stellar Testnet Claim Take?</h2>
+    <p>Most successful claims are submitted within seconds. The exact time can vary with Horizon response time, current ledger close timing, the faucet transaction queue, and the time required for an explorer or wallet to refresh its account data.</p>
+    <p>If the wallet does not update immediately, open the returned Testnet Explorer link first. The on-chain transaction record is the authoritative result; wallet interfaces and third-party Horizon endpoints can refresh at different times.</p>
+    <p>Do not change to Mainnet or submit a different recipient while troubleshooting. Recheck the same public address, the same Testnet endpoint, and the returned hash so that the result remains attributable to the original request.</p>
+  </section>
+
+  <section>
+    <h2>Verify Your Transaction</h2>
+    <p>Every successful claim returns its transaction hash and a direct Stellar Testnet Explorer link. Confirm the source, recipient, Lumens amount, fee, sequence number, and operation result in the explorer.</p>
+    <p>Keep your wallet, Horizon endpoint, SDK, and explorer on Testnet. Testnet and Mainnet balances are separate.</p>
+  </section>
+
+  <section class="faq-section">
+    <h2>Stellar Lumens Testnet FAQ</h2>
+    <div class="faq-item"><div class="faq-question">What address can I use?</div><div class="faq-answer"><p>A checksum-valid Stellar Ed25519 public address beginning with <code>G</code>.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Are these real tokens?</div><div class="faq-answer"><p>No. Stellar Lumens (XLM) on Testnet are only for development and testing.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Why is a new address handled differently?</div><div class="faq-answer"><p>Stellar accounts need a minimum Lumens balance. The faucet uses Stellar's native account-creation operation for a new eligible address and a payment operation for an existing account.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Do I need login or an existing Lumens balance?</div><div class="faq-answer"><p>No. You need only a valid public Testnet address and captcha verification. The faucet supports an eligible address that has not yet been activated.</p></div></div>
+    <div class="faq-item"><div class="faq-question">How often can I claim?</div><div class="faq-answer"><p>Each public address can claim up to 10 times per day, with a 60 minute cooldown after a successful claim.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Which network should my wallet use?</div><div class="faq-answer"><p>Use Stellar Testnet. Testnet and Mainnet are separate ledgers with separate balances, transactions, assets, and account state.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Can I submit a Stellar secret key or recovery phrase?</div><div class="faq-answer"><p>No. Submit only the public <code>G...</code> address. A faucet never needs a secret <code>S...</code> key, a 12-word phrase, or a 24-word phrase.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Does Lumens from the faucet create an asset trustline?</div><div class="faq-answer"><p>No. Native Lumens and a Stellar-issued asset are different. Your application must create and manage the recipient trustline for the correct asset issuer.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Why does my transaction fail after a successful claim?</div><div class="faq-answer"><p>The subsequent transaction can still have an invalid signer, stale sequence number, wrong Testnet passphrase, missing trustline, insufficient Lumens reserve, expired time bounds, or invalid operation data.</p></div></div>
+    <div class="faq-item"><div class="faq-question">How can I verify delivery?</div><div class="faq-answer"><p>Open the Stellar Testnet Explorer link returned by the faucet and compare the transaction hash, recipient, source, Lumens amount, fee, and operation result.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Does the faucet use Friendbot for my claim?</div><div class="faq-answer"><p>No. Ordinary faucet claims are signed and sent by the faucet's own Stellar source account. Friendbot is only suitable for initial Testnet funding.</p></div></div>
+    <div class="faq-item"><div class="faq-question">What does a successful faucet claim prove?</div><div class="faq-answer"><p>It proves that the submitted public address received a Stellar Testnet operation. It does not prove that an unrelated asset, trustline, multisig policy, or application transaction will succeed.</p></div></div>
+  </section>
+
+  <div class="faucet-links" aria-label="Other faucets">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+</div>
+{{FOOTER}}
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+</body>
+</html>

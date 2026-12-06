@@ -1,0 +1,493 @@
+<head-content>
+<title>Ink Sepolia Faucet | Claim Free ETH on Ink Testnet</title>
+
+<meta name="description" content="Claim free ETH on Ink Sepolia Testnet from ZalalenA Faucet. No login or wallet balance required for Kraken L2, DeFi, and OP Stack testing.">
+<meta name="keywords" content="Ink Sepolia Faucet, Ink Faucet, Kraken L2 Testnet, Ink Sepolia ETH, Free Ink Sepolia ETH, Claim Ink Sepolia ETH, Ink OP Stack, DeFi Testing, Superchain Testnet, Blockchain Testing, Smart Contract Testing, Web3 Experimentation, No Login Faucet">
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="Ink Sepolia Faucet | Claim Free ETH on Ink Testnet">
+
+<meta property="og:description" content="Claim free ETH on Ink Sepolia Testnet from ZalalenA Faucet. No login or wallet balance required for Kraken L2, DeFi, and OP Stack testing.">
+
+<meta property="og:type" content="website">
+
+<meta property="og:url" content="https://faucet.zalalena.com/ink">
+
+<meta property="og:image" content="https://drive.zalalena.com/logo-ink.png">
+
+<link rel="canonical" href="https://faucet.zalalena.com/ink">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit" async defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Ink Sepolia Faucet",
+  "url": "https://faucet.zalalena.com/ink",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "description": "ZalalenA Faucet provides free ETH for Ink Sepolia Testnet so developers can test Kraken's L2, DeFi applications, and OP Stack smart contracts without login, wallet balance, or real assets.",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="{{ asset('/assets/faucet.css') }}">
+<link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+</head-content>
+
+<body-content>
+<div class="container">
+
+<img class="logo" src="https://drive.zalalena.com/logo-ink.png" alt="Ink Sepolia Faucet Kraken L2 testnet token claim logo">
+
+<h1>Ink Sepolia Faucet</h1>
+
+<p class="subtitle">Free ETH for DeFi & Smart Contract Testing on Ink Testnet</p>
+
+<p class="micro-top">No login • No balance • Instant claim</p>
+
+<div id="faucet-status" class="network-status"></div>
+
+<div class="card">
+
+<div id="stats" class="stats">Loading stats...</div>
+
+<input id="wallet" placeholder="Enter wallet address">
+
+<div class="captcha-box">
+<div class="h-captcha"
+id="claimCaptcha"
+data-sitekey="{{HCAPTCHA_SITEKEY}}"
+data-callback="setClaimToken"
+data-theme="dark"></div>
+</div>
+
+<button id="btn">Claim Free ETH on Ink Sepolia</button>
+
+</div>
+
+<div id="status" class="status"></div>
+<div class="community-comments" data-comments-network="ink">
+  <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel-ink">
+    <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+    <span class="comments-count" aria-live="polite"></span>
+  </button>
+
+  <div id="comments-panel-ink" class="comments-panel" hidden>
+    <div class="comments-panel-head">
+      <p>Community</p>
+      <button class="comments-close" type="button" aria-label="Close comments">×</button>
+    </div>
+
+    <div class="comments-list" aria-live="polite"></div>
+
+    <div class="comments-compose">
+      <button class="comments-compose-toggle" type="button">Leave a message</button>
+
+      <form class="comments-form" hidden>
+        <label>
+          <span>Name</span>
+          <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+        </label>
+
+        <label>
+          <span>Email <small>(optional)</small></span>
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+          <em>Optional. Only used if we need to reply.</em>
+        </label>
+
+        <label>
+          <span>Message</span>
+          <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea>
+        </label>
+
+        <button class="comments-send" type="submit">Send</button>
+        <p class="comments-form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section>
+
+<div class="rules-card">
+  <h2>Ink Sepolia Faucet Rules</h2>
+  <ul>
+    <li>Each wallet can claim free ETH on Ink Sepolia up to <b>10 times per day</b></li>
+    <li>There is a <b>60 minute cooldown</b> between successful claims</li>
+    <li>Captcha verification is required before token delivery</li>
+    <li>The ETH distributed here is testnet gas only for Kraken's L2 and has no monetary value</li>
+    <li>Spam, abuse, or automated draining may result in restriction</li>
+  </ul>
+</div>
+
+<p>
+These rules help keep the Ink Sepolia Faucet available for developers, testers, and DeFi learners. The goal is to distribute free Ink Sepolia ETH fairly while preventing abuse and ensuring reliable access to Kraken's L2 testnet gas.
+</p>
+
+<p>
+You only need a public EVM wallet address and captcha verification to receive free Ink Sepolia ETH. No account, social login, wallet balance, or private information is required.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Use Ink Sepolia Testnet?</h2>
+
+<p>
+Ink is a layer-2 (L2) blockchain developed by Kraken, built on Optimism's OP Stack. As part of the Optimism Superchain, Ink Sepolia Testnet provides a seamless environment for developers to build decentralized finance (DeFi) applications, test cross-chain interoperability, and experiment with Web3 features. It bridges the gap between centralized platforms and decentralized ecosystems, offering low costs, high scalability, and an intuitive user experience.
+</p>
+
+<p>
+Ink Sepolia Testnet works perfectly with standard EVM tools like Hardhat, Foundry, Remix IDE, MetaMask, ethers.js, and web3.js. It is the ideal testing ground for developers aiming to deploy on Kraken's L2 before mainnet release, providing a reliable environment for smart contract deployment, wallet testing, and decentralized application development.
+</p>
+
+<p>
+This testnet is suitable for smart contract developers, blockchain engineers, DeFi builders, Web3 experimenters, auditors, and anyone exploring the Optimism Superchain ecosystem in a low-risk environment.
+</p>
+
+</section>
+
+<section>
+
+<h2>What Is Ink Sepolia Faucet?</h2>
+
+<p>
+An Ink Sepolia Faucet distributes free testnet ETH used specifically for gas fees on the Ink Sepolia network. Whether you are deploying decentralized exchanges (DEXes), testing aggregators, or experimenting with OP Stack integrations, you need Ink testnet gas. It allows anyone to test transactions and deploy smart contracts without spending real assets.
+</p>
+
+<p>
+Every transaction on Ink Sepolia Testnet requires this testnet ETH for gas, including token transfers, contract deployment, NFT minting, Superchain bridging, and smart contract interaction.
+</p>
+
+<p>
+ZalalenA Faucet provides instant access to free Ink Sepolia ETH without requiring login, wallet balance, or social verification, making Web3 and L2 development faster and easier.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Choose ZalalenA Ink Sepolia Faucet?</h2>
+
+<p>
+ZalalenA Faucet is designed to provide fast, reliable, and secure access to free Ink testnet ETH for ecosystem builders.
+</p>
+
+<p>
+Whether you are working on advanced DeFi lending protocols, real-world assets (RWA) tokenization, testing wallet integrations, or experimenting with Kraken's upcoming L2, the faucet provides testnet gas without unnecessary registration friction.
+</p>
+
+<p>
+Rate limits, captcha verification, cooldown protection, and automated abuse detection help keep the Ink Sepolia Faucet available for legitimate users while reducing automated draining attempts.
+</p>
+
+</section>
+
+<section>
+
+<h2>How to Claim Free ETH on Ink Sepolia</h2>
+
+<p>
+Enter your Ethereum Virtual Machine (EVM) wallet address, complete the captcha verification, and submit your request. Once approved, free Ink Sepolia ETH is sent directly to your wallet.
+</p>
+
+<p>
+You can immediately use this testnet gas to deploy Solidity smart contracts, test cross-chain bridging mechanisms within the Superchain, or interact with dApps on Ink Sepolia Testnet.
+</p>
+
+<p>
+The distributed ETH is intended only for Ink Sepolia Testnet and cannot be transferred to or used on any mainnet.
+</p>
+
+</section>
+
+<section>
+
+<h2>What Can You Do After Receiving Ink Sepolia ETH?</h2>
+
+<p>
+With testnet ETH in your wallet, you can thoroughly test protocol logic, deploy scalable L2 smart contracts, test fast transaction processing, and interact with early DeFi infrastructure on the Ink network.
+</p>
+
+<p>
+Since everything operates with testnet gas, you can confidently learn, build, and debug on Kraken's L2 without putting real funds at risk.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Your Ink Sepolia ETH Claim Failed</h2>
+
+<p><b>Cooldown active:</b> Your wallet may need to wait until the 60 minute cooldown ends before claiming again.</p>
+
+<p><b>Captcha failed:</b> Refresh the page and complete captcha verification again.</p>
+
+<p><b>Invalid address:</b> Make sure you entered a valid EVM wallet address.</p>
+
+<p><b>Wrong network selected:</b> Your wallet may be showing Ethereum mainnet or another OP Stack chain instead of Ink Sepolia.</p>
+
+<p><b>Temporary delay:</b> High demand, network conditions, or faucet queue load may delay delivery for a short time.</p>
+
+</section>
+
+<section>
+
+<h2>Are Ink Sepolia Testnet Tokens Free?</h2>
+
+<p>
+Yes. Ink Sepolia ETH from ZalalenA Faucet is free to claim and free to use for testnet activity. It has no monetary value and cannot be used on any mainnet.
+</p>
+
+<p>
+The purpose of free testnet ETH is to remove the barrier for developers who want to learn, build, or explore Kraken's L2 ecosystem without spending real assets.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Does the Faucet Use Cooldown?</h2>
+
+<p>
+Cooldown helps keep token distribution fair. Without limits, a small number of automated requests could consume the faucet balance and make it harder for real builders to receive testnet gas.
+</p>
+
+<p>
+The cooldown does not make the faucet harder to use for normal users. It simply helps preserve access for developers, testers, learners, and Web3 participants who need tokens throughout the day to experiment on Ink.
+</p>
+
+</section>
+
+<section>
+
+<h2>How Long Does Delivery Take?</h2>
+
+<p>
+Most successful claims are delivered within seconds. Delivery time may vary when the faucet is busy or when Ink Sepolia is experiencing temporary network delays.
+</p>
+
+<p>
+If the balance does not appear immediately, make sure your wallet RPC is configured correctly for Ink Sepolia Testnet and refresh your view. In many cases, the transaction is successful but the wallet needs a moment to update.
+</p>
+
+</section>
+
+<section>
+
+<h2>Common Ink Sepolia Faucet Errors</h2>
+
+<p><b>Balance not visible:</b> Check that your wallet is displaying Ink Sepolia, and ensure you have added the correct network RPC.</p>
+
+<p><b>Request rejected:</b> Wait for cooldown, check the wallet address, and complete captcha verification again.</p>
+
+<p><b>Token not delivered yet:</b> Wait a short time and refresh your wallet balance.</p>
+
+<p><b>Wrong address:</b> Use your public EVM wallet address, not a private key, seed phrase, or non-EVM address format.</p>
+
+</section>
+
+<section>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq-item">
+<div class="faq-question">What is an Ink Sepolia Faucet?</div>
+<div class="faq-answer">
+<p>An Ink Sepolia Faucet is a service that distributes free ETH for testing on Kraken's L2 network, Ink Sepolia Testnet. ZalalenA Faucet is one reliable example of this type of service.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Why do I need ETH on this testnet?</div>
+<div class="faq-answer">
+<p>You need it to pay gas fees for deploying smart contracts, transferring tokens, and executing transactions on the Ink Sepolia Testnet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Is the ETH real?</div>
+<div class="faq-answer">
+<p>No. It is a testnet token meant exclusively for Kraken's L2 testing environment with no monetary value and cannot be used on mainnet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need login to claim?</div>
+<div class="faq-answer">
+<p>No. You only need a public EVM wallet address and to pass the captcha verification.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need wallet balance before claiming?</div>
+<div class="faq-answer">
+<p>No. A completely new wallet with zero balance can successfully claim from the faucet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">How often can I claim?</div>
+<div class="faq-answer">
+<p>Each wallet can claim up to 10 times per day, with a 60 minute cooldown enforced between successful claims.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Why was my claim rejected?</div>
+<div class="faq-answer">
+<p>A claim may be rejected because of cooldown limits, captcha failure, invalid address format, automated botting attempts, or temporary faucet capacity limits.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Which wallet can I use?</div>
+<div class="faq-answer">
+<p>You can use any EVM-compatible wallet (such as MetaMask, Coinbase Wallet, or Trust Wallet) configured to support the Ink Sepolia Testnet RPC.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Can I use it for airdrops?</div>
+<div class="faq-answer">
+<p>Testnet ETH is strictly for technical experimentation and developer testing. Engaging in testnet activity does not guarantee eligibility for any future rewards or airdrops.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Is it safe to use?</div>
+<div class="faq-answer">
+<p>Yes. The faucet only requires your public wallet address to send funds. You should never share your private key or recovery phrase with any service.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">What can I do after receiving the tokens?</div>
+<div class="faq-answer">
+<p>After your wallet receives the testnet ETH, you can deploy OP Stack smart contracts, test DeFi protocols, build dApps, evaluate transaction speed, and practice building on Kraken's L2 in a secure, zero-risk environment.</p>
+</div>
+</div>
+
+</section>
+
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+
+</div>
+
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+
+</body-content>

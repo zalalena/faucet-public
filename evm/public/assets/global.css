@@ -1,0 +1,14 @@
+/* ================= GLOBAL (SAFE) ================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+html, body{
+margin:0;
+line-height:1.5;
+font-family:'Poppins',sans-serif;
+background:#fff;
+color:#111;
+-webkit-font-smoothing:antialiased;
+-moz-osx-font-smoothing:grayscale;
+}
+

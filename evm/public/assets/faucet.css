@@ -1,0 +1,440 @@
+/* ===============================
+   RESET & GLOBAL
+=============================== */
+.container * {
+  box-sizing: border-box;
+  font-family: Poppins, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+}
+
+.container {
+  box-sizing: border-box;
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* ===============================
+   LOGO & TEXT
+=============================== */
+.container .logo {
+  width: 100px;
+  margin: 0 auto 10px;
+  display: block;
+}
+
+.container h1 {
+  margin-bottom: 6px;
+  font-size: 28px;
+}
+
+.container .subtitle {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 auto 10px;
+  text-align: center;
+}
+
+.container .micro-top {
+  margin-bottom: 24px;
+  font-size: 12px;
+  color: #facc15;
+}
+
+/* ===============================
+   SINGLE FRAME CARD (FLEXBOX)
+=============================== */
+.container .card {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 16px;
+  max-width: 368px;
+  width: 100%;
+  margin: 0 auto 30px;
+  padding: 32px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===============================
+   STATISTIK (BENTUK OVAL / PILL)
+=============================== */
+.container .stats {
+  display: inline-block;
+  background: #1c1c1c;
+  border: 1px solid #2a2a2a;
+  border-radius: 30px;
+  padding: 8px 24px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+/* ===============================
+   NETWORK STATUS
+=============================== */
+.network-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  font-size: 13px;
+  padding: 8px 16px;
+  background: #1c1c1c;
+  border: 1px solid #2a2a2a;
+  border-radius: 30px;
+}
+
+.status-online {
+  color: #22c55e;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.status-offline {
+  color: #ef4444;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.status-online .status-dot {
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  animation: pulse-green 2s infinite;
+}
+
+.status-offline .status-dot {
+  background: #ef4444;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  animation: pulse-red 2s infinite;
+}
+
+.status-divider {
+  color: #666;
+}
+
+.avg-response {
+  color: #bdbdbd;
+}
+
+.container > .network-status {
+  max-width: 368px;
+  margin: 0 auto 32px;
+}
+
+.container .card > .stats {
+  margin: 0 auto 28px;
+}
+
+/* ===============================
+   INPUT FORM
+=============================== */
+.container input {
+  width: 100%;
+  padding: 16px;
+  border-radius: 8px;
+  border: none;
+  background: #ffffff;
+  color: #000000;
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+  margin: 0 0 28px 0;
+}
+
+.container input::placeholder {
+  color: #888;
+}
+
+/* ===============================
+   CAPTCHA
+=============================== */
+.container .captcha-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 78px;
+  position: relative;
+  margin: 0 0 20px 0;
+}
+
+.container .captcha-box.is-loading::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(250, 204, 21, 0.25);
+  border-top-color: #facc15;
+  border-radius: 50%;
+  animation: claimCaptchaSpin 0.8s linear infinite;
+}
+
+@keyframes claimCaptchaSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===============================
+   BUTTON
+=============================== */
+.container button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #facc15;
+  color: #000;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin: 0;
+}
+
+.container button:hover {
+  opacity: 0.9;
+}
+
+/* ===============================
+   FAUCET RULES CARD
+=============================== */
+.container .rules-card {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 16px;
+  max-width: fit-content;
+  width: 100%;
+  margin: 40px auto 60px;
+  padding: 28px 32px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .5);
+  text-align: left;
+}
+
+.container .rules-card h2 {
+  margin: 0 0 18px;
+  padding: 0;
+  border: none;
+  font-size: 22px;
+  color: #fff;
+}
+
+.container .rules-card ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #aaa;
+}
+
+.container .rules-card li {
+  margin-bottom: 14px;
+  line-height: 1.8;
+}
+
+.container .rules-card li:last-child {
+  margin-bottom: 0;
+}
+
+/* ===============================
+   SPINNER & STATUS MESSAGES
+=============================== */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-top: 2px solid #000;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-green {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes pulse-red {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot {
+    animation: none;
+  }
+}
+
+.container .status {
+  margin-top: -10px;
+  font-size: 14px;
+}
+
+.container .status a,
+.container .success-wrap a {
+  color: #1A73E8;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.container .status a:hover,
+.container .success-wrap a:hover {
+  text-decoration: underline;
+}
+
+.success { color: #22c55e; }
+.error { color: #ef4444; }
+.cooldown { color: #facc15; }
+
+/* ===============================
+   CONTENT (RULES, FAQ)
+=============================== */
+.container section {
+  width: 100%;
+  max-width: 100%;
+  margin: 32px auto 0;
+  text-align: left;
+}
+
+.container section h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+  border-bottom: none;
+  padding-bottom: 8px;
+}
+
+.container section p,
+.container section ul {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.container section ul {
+  padding-left: 18px;
+}
+
+/* ===============================
+   FAQ ACCORDION
+=============================== */
+.container .faq-item {
+  border-bottom: 1px solid #222;
+  padding: 14px 0;
+}
+
+.container .faq-item:first-of-type {
+  border-top: 1px solid #222;
+}
+
+.container .faq-question {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+}
+
+.container .faq-question::after {
+  content: "+";
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.container .faq-item.active .faq-question::after {
+  content: "−";
+  color: #facc15;
+}
+
+.container .faq-answer {
+  display: none;
+  margin-top: 10px;
+  color: #aaa;
+}
+
+.container .faq-item.active .faq-answer {
+  display: block;
+}
+
+/* ===============================
+   FOOTER LINKS
+=============================== */
+.container .faucet-links {
+  margin-top: 60px;
+  font-size: 12px;
+  text-align: center;
+  line-height: 2.2;
+}
+
+.container .faucet-links a {
+  color: #facc15;
+  margin: 0 4px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.container .faucet-links a:hover {
+  opacity: 0.8;
+}
+
+/* ===============================
+   RESPONSIVE
+=============================== */
+@media(min-width: 768px) {
+  .container {
+    padding: 80px 20px;
+  }
+  .container h1 {
+    font-size: 32px;
+  }
+  .container .subtitle {
+    font-size: 16px;
+  }
+}

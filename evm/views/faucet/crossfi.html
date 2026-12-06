@@ -1,0 +1,434 @@
+<head-content>
+
+<title>CrossFi Faucet | Claim Free Testnet XFI on CrossFi Testnet</title>
+
+<meta name="description" content="Use the CrossFi Faucet to claim free testnet XFI for CrossFi EVM smart contracts, payments, and cross-chain dApps. No login or wallet balance required.">
+<meta name="keywords" content="CrossFi Testnet Faucet, CrossFi Faucet, XFI Faucet, CrossFi XFI Faucet, Free CrossFi XFI, Claim CrossFi Testnet XFI, Get CrossFi XFI, CrossFi Testnet XFI, Free CrossFi Testnet Tokens, Request CrossFi Testnet Tokens, CrossFi EVM, CrossFi Chain 4157, Testnet Faucet, Smart Contract Testing, Wallet Testing, dApp Testing, No Login Faucet, No Wallet Balance Required, Instant Token Claim, Free Testnet Tokens, crossfi faucet, faucet xfi crossfi, free xfi testnet, how to get free xfi testnet, where to get crossfi xfi">
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="CrossFi Faucet | Claim Free XFI on CrossFi Testnet">
+
+<meta property="og:description" content="Claim free XFI on CrossFi Testnet from ZalalenA Faucet. No login or wallet balance required for EVM smart contracts, payments, and interoperability testing.">
+
+<meta property="og:type" content="website">
+
+<meta property="og:url" content="https://faucet.zalalena.com/crossfi">
+
+<meta property="og:image" content="https://drive.zalalena.com/logo-crossfi.png">
+
+<link rel="canonical" href="https://faucet.zalalena.com/crossfi">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit" async defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CrossFi Testnet Faucet",
+  "url": "https://faucet.zalalena.com/crossfi",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "description": "ZalalenA Faucet provides free XFI for CrossFi Testnet so developers, testers, learners, and ecosystem users can pay testnet gas for EVM smart contracts, payments, and interoperability testing without login, wallet balance, or real assets.",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="{{ asset('/assets/faucet.css') }}">
+<link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+
+</head-content>
+
+<body-content>
+
+<div class="container">
+
+<img class="logo" src="https://drive.zalalena.com/logo-crossfi.png" alt="CrossFi Testnet Faucet no login testnet token claim logo" onerror="this.style.display='none'">
+
+<h1>CrossFi Testnet Faucet</h1>
+
+<p class="subtitle">CrossFi Faucet for EVM Payments, DeFi, and Cross-Chain Workflow Testing</p>
+
+<p class="micro-top">No login • No balance • Instant claim</p>
+
+<div id="faucet-status" class="network-status"></div>
+
+<div class="card">
+
+<div id="stats" class="stats">Loading stats...</div>
+
+<input id="wallet" placeholder="Enter your CrossFi wallet address">
+
+<div class="captcha-box">
+<div class="h-captcha"
+id="claimCaptcha"
+data-sitekey="{{HCAPTCHA_SITEKEY}}"
+data-callback="setClaimToken"
+data-theme="dark"></div>
+</div>
+
+<button id="btn">Claim Free XFI on CrossFi Testnet</button>
+
+</div>
+
+<div id="status" class="status"></div>
+
+<div class="community-comments" data-comments-network="crossfi">
+  <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel">
+    <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+    <span class="comments-count" aria-live="polite"></span>
+  </button>
+
+  <div id="comments-panel" class="comments-panel" hidden>
+    <div class="comments-panel-head">
+      <p>Community</p>
+      <button class="comments-close" type="button" aria-label="Close comments">×</button>
+    </div>
+
+    <div class="comments-list" aria-live="polite"></div>
+
+    <div class="comments-compose">
+      <button class="comments-compose-toggle" type="button">Leave a message</button>
+
+      <form class="comments-form" hidden>
+        <label>
+          <span>Name</span>
+          <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+        </label>
+
+        <label>
+          <span>Email <small>(optional)</small></span>
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+          <em>Optional. Only used if we need to reply.</em>
+        </label>
+
+        <label>
+          <span>Message</span>
+          <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea>
+        </label>
+
+        <button class="comments-send" type="submit">Send</button>
+        <p class="comments-form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section>
+
+<div class="rules-card">
+  <h2>CrossFi Faucet Rules</h2>
+  <ul>
+    <li>Each wallet can claim free XFI on CrossFi Testnet up to <b>10 times per day</b></li>
+    <li>There is a <b>60 minute cooldown</b> between successful claims</li>
+    <li>Captcha verification is required before token delivery</li>
+    <li>The XFI distributed here is testnet gas only and has no monetary value</li>
+    <li>Spam, abuse, or automated draining may result in restriction</li>
+  </ul>
+</div>
+
+<p>
+The faucet is meant to remove the gas barrier from meaningful CrossFi testing. It allocates a small amount of XFI fairly so developers, QA teams, and learners can submit transactions and inspect the result without using production funds.
+</p>
+
+<p>
+Enter only the public address of an EVM wallet. CrossFi uses familiar 0x addresses, but funds are scoped to its testnet; changing a wallet to another chain will show a different balance.
+</p>
+
+</section>
+
+<section>
+
+<h2>CrossFi Testnet Configuration</h2>
+
+<p><b>Network:</b> CrossFi Testnet</p>
+<p><b>Chain ID:</b> 4157</p>
+<p><b>RPC URL:</b> https://rpc.testnet.ms</p>
+<p><b>Native currency:</b> XFI</p>
+<p><b>Block explorer:</b> https://test.xfiscan.com</p>
+
+</section>
+
+<section>
+
+<h2>Why Test on CrossFi?</h2>
+
+<p>
+CrossFi combines EVM compatibility with an interoperability-oriented network model. Its testnet is especially useful for applications that care about payment flows, low-friction value movement, DeFi interactions, and the journey between EVM and broader cross-chain systems.
+</p>
+
+<p>
+Solidity developers can reuse the tools they know while checking network-specific behavior: RPC connectivity, transaction finality, gas estimation, signing, and explorer indexing. XFI is the gas asset that lets those state changes reach the testnet.
+</p>
+
+<p>
+Testing an integration before release matters most at the handoff points. Validate how a wallet switches networks, how a dApp reports rejected signatures, and how it guides a user when their CrossFi address has no available gas.
+</p>
+
+</section>
+
+<section>
+
+<h2>Practical XFI Test Scenarios</h2>
+
+<p>
+Use faucet XFI for a simple wallet-to-wallet transfer first. That confirms network configuration and gives a transaction hash to compare between the wallet and testnet explorer.
+</p>
+
+<p>
+Next, deploy or connect to a Solidity contract and test approval, swap, payment, or settlement paths as appropriate for the application. For bridge-aware experiences, use test environments and official integration guidance; never treat a testnet transfer as a production asset movement.
+</p>
+
+<p>
+Include failure cases in QA: insufficient gas, failed contract validation, a declined wallet prompt, duplicated clicks, and pending-state recovery after a page refresh.
+</p>
+
+</section>
+
+<section>
+
+<h2>Claiming XFI</h2>
+
+<p>
+Paste your CrossFi Testnet public address in the form, complete the captcha, and request the XFI. Once the request succeeds, switch your wallet to CrossFi Testnet and refresh the asset view.
+</p>
+
+<p>
+If the balance is not visible immediately, search the address at the testnet explorer. The transaction may already be confirmed while the wallet interface catches up.
+</p>
+
+</section>
+
+<section>
+
+<h2>Claim Problems and Network Checks</h2>
+
+<p><b>Request is unavailable:</b> Check whether that address has a recent successful request and wait for the 60 minute cooldown.</p>
+
+<p><b>Wrong token display:</b> Select CrossFi Testnet, Chain ID 4157. A wallet on mainnet or another custom chain cannot show a CrossFi Testnet XFI balance.</p>
+
+<p><b>Address rejected:</b> Use an EVM public address beginning with 0x. Do not use a Cosmos address, private key, or recovery phrase.</p>
+
+<p><b>Captcha did not complete:</b> Refresh the page, complete the current challenge, and submit again.</p>
+
+<p><b>Explorer has no result:</b> Give the faucet a short time to broadcast under load, then retry the explorer search with the exact recipient address.</p>
+
+</section>
+
+<section>
+
+<h2>Wallet and RPC Readiness</h2>
+
+<p>
+Add CrossFi Testnet as a custom EVM network before beginning an integration. The exact chain ID protects users from signing on the wrong network, while the RPC endpoint connects the wallet or application to the test environment.
+</p>
+
+<p>
+Use a dedicated test address for repeatable QA. Recording its starting XFI balance, submitted transaction hash, and final result makes it much easier to distinguish a frontend issue from a wallet or RPC issue.
+</p>
+
+</section>
+
+<section>
+
+<h2>Testing Cross-Chain UX Responsibly</h2>
+
+<p>
+Interop features have more moving pieces than a simple contract call. In test scenarios, make the origin network, destination network, estimated fee, recipient, and completion status unmistakable to the user. Give a transaction time to finalize before assuming a retry is required.
+</p>
+
+<p>
+Testnet XFI is an execution resource, not an asset to speculate on. Use official test tools and documentation for any bridge integration, and do not send production funds to a testnet address or endpoint.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Faucet Controls Matter</h2>
+
+<p>
+Rate limits keep the pool available to developers validating payment and DeFi flows. The 60-minute pause is designed to be unobtrusive for ordinary development while limiting automated requests that consume shared XFI without producing useful test activity.
+</p>
+
+</section>
+
+<section>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq-item">
+<div class="faq-question">What is XFI used for on the testnet?</div>
+<div class="faq-answer">
+<p>XFI pays gas for CrossFi Testnet transactions and contract execution.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Is CrossFi Testnet EVM compatible?</div>
+<div class="faq-answer">
+<p>Yes. You can use compatible wallets, 0x addresses, and common Solidity development workflows.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Can I sell faucet XFI?</div>
+<div class="faq-answer">
+<p>No. Testnet XFI is a valueless testing asset and is not production XFI.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need to connect a wallet or log in?</div>
+<div class="faq-answer">
+<p>No. Copy and submit your public EVM address along with captcha verification; no login or private wallet information is requested.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need wallet balance before claiming?</div>
+<div class="faq-answer">
+<p>No. A new wallet with zero balance can claim free XFI from the faucet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">How often can I claim?</div>
+<div class="faq-answer">
+<p>Each wallet can claim up to 10 times per day, with a 60 minute cooldown between successful claims.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Which explorer should I use?</div>
+<div class="faq-answer">
+<p>Use the CrossFi Testnet block explorer at test.xfiscan.com to verify transactions and balances.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Does testing qualify me for a reward?</div>
+<div class="faq-answer">
+<p>No. A faucet claim is technical access only and makes no promise about rewards or eligibility.</p>
+</div>
+</div>
+
+</section>
+
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+
+</div>
+
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+
+</body-content>

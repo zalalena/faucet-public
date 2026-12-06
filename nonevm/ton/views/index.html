@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TON Faucet | Claim Free TON on TON Testnet</title>
+  <meta name="description" content="Claim free test Toncoin (TON) for TON Testnet wallet, payment, smart contract, and transaction testing.">
+  <meta name="keywords" content="TON Faucet, TON Testnet Faucet, Toncoin Faucet, Free TON Testnet, Claim Free TON, TON Testnet Wallet, TON Address, TON Payment Testnet, TON Transaction Testnet, TON SDK, TON API, TON Wallet V5, TON Seqno, TON BOC Signing, TON Testnet Explorer, TON Smart Contract Testing, TON dApp Testing, TON Wallet Testing, Testnet Faucet, Free Testnet Tokens, No Login Faucet, TON Testnet Funding">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TON Faucet | Claim Free TON on TON Testnet">
+  <meta property="og:description" content="Claim free test Toncoin for TON Testnet wallet and transaction testing.">
+  <meta property="og:url" content="https://faucet.zalalena.com/ton">
+  <meta property="og:image" content="https://drive.zalalena.com/logo-ton.png">
+  <meta property="og:site_name" content="ZalalenA Faucet">
+  <link rel="canonical" href="https://faucet.zalalena.com/ton">
+  <link rel="icon" type="image/x-icon" href="https://faucet.zalalena.com/icon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{NONEVM_CSS}}">
+  <link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TON Testnet Faucet","url":"https://faucet.zalalena.com/ton","applicationCategory":"DeveloperApplication","operatingSystem":"All","description":"Free test Toncoin for TON Testnet development and testing.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+{{HEADER}}
+<div class="container">
+  <img class="logo" src="https://drive.zalalena.com/logo-ton.png" alt="TON Testnet logo">
+  <h1>TON Testnet Faucet</h1>
+  <p class="subtitle">Free Test Toncoin for Wallets, Contracts, and Payments</p>
+  <p class="micro-top">No login • No balance • Instant claim</p>
+  <div id="network-status" class="network-status"></div>
+  <div class="card">
+    <div id="stats" class="stats">Loading stats...</div>
+    <input id="wallet" placeholder="Enter wallet address" autocomplete="off" spellcheck="false">
+    <div class="captcha-box"><div class="h-captcha" id="claimCaptcha" data-sitekey="{{HCAPTCHA_SITEKEY}}" data-callback="setClaimToken" data-theme="dark"></div></div>
+    <button id="btn">Claim Test Toncoin</button>
+  </div>
+  <div id="status" class="status"></div>
+
+  <div class="community-comments" data-comments-network="ton">
+    <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel"><span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span><span class="comments-count" aria-live="polite"></span></button>
+    <div id="comments-panel" class="comments-panel" hidden>
+      <div class="comments-panel-head"><p>Community</p><button class="comments-close" type="button" aria-label="Close comments">×</button></div>
+      <div class="comments-list" aria-live="polite"></div>
+      <div class="comments-compose"><button class="comments-compose-toggle" type="button">Leave a message</button><form class="comments-form" hidden>
+        <label><span>Name</span><input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser"></label>
+        <label><span>Email <small>(optional)</small></span><input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com"><em>Optional. Only used if we need to reply.</em></label>
+        <label><span>Message</span><textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea></label>
+        <button class="comments-send" type="submit">Send</button><p class="comments-form-status" aria-live="polite"></p>
+      </form></div>
+    </div>
+  </div>
+
+  <section><div class="rules-card"><h2>TON Testnet Faucet Rules</h2><ul>
+    <li>Submit a valid TON address, usually beginning with <code>EQ</code>, <code>UQ</code>, <code>kQ</code>, or <code>0Q</code>.</li>
+    <li>Each address may claim up to <b>10 times per day</b>, with a <b>60 minute cooldown</b>.</li>
+    <li>Captcha verification is required before the faucet signs a payout.</li>
+    <li>Test Toncoin has no monetary value and cannot be used on TON Mainnet.</li>
+    <li>Spam, abuse, or automated draining may result in restriction.</li>
+  </ul></div>
+  <p>ZalalenA Faucet sends native test Toncoin from its own funded TON Testnet wallet. It never asks for your wallet's secret key, recovery phrase, wallet signature, or login details.</p></section>
+
+  <section><h2>Why Use TON Testnet?</h2>
+  <p>TON Testnet is the public development network for testing Toncoin payments, wallet flows, smart contracts, Jettons, NFTs, and application integrations before using TON Mainnet.</p>
+  <p>It lets teams submit real wallet messages, observe asynchronous transaction processing, inspect account state, and validate API handling without risking mainnet funds. Testnet and Mainnet have separate balances, transactions, contracts, and asset state.</p>
+  <p>Use the same Testnet endpoint in your wallet, SDK, API client, and explorer. A transaction submitted to Testnet cannot be verified in a Mainnet explorer.</p></section>
+
+  <section><h2>How the TON Faucet Works</h2>
+  <p>The faucet holds test Toncoin in a dedicated Wallet V5 Testnet contract. For an eligible request, the service checks its balance, reads the wallet sequence number, creates and signs an external wallet message as a BOC, and submits it through the TON Testnet API.</p>
+  <p>The signed wallet message instructs the faucet wallet to send an internal Toncoin transfer to the public recipient address. TON executes this flow asynchronously, so the service waits for the source wallet sequence number to advance before reporting success.</p>
+  <p>This is a direct source-wallet payout, not a repeated claim through a third-party funding bot. Cooldown, IP controls, claim history, monitoring, and Telegram alerts remain in front of every payout.</p></section>
+
+  <section><h2>How to Claim Test Toncoin</h2>
+  <p>Open a TON wallet configured for Testnet and copy its public address. Paste the complete address above, complete the captcha, and submit the claim. User-friendly addresses may be bounceable or non-bounceable; the faucet validates the TON address before creating a transfer.</p>
+  <p>After the transaction is accepted, open the Testnet explorer link returned by the faucet and compare the source, recipient, amount, and message hash. Then refresh the same Testnet wallet account.</p>
+  <p>Do not submit a 24-word recovery phrase, secret key, Jetton master address, NFT address, transaction hash, or a Mainnet-only wallet profile. The faucet needs only the public TON recipient address.</p></section>
+
+  <section><h2>Test TON Wallets, Seqno, and Signing</h2>
+  <p>TON wallets are smart contracts. A wallet signs an external message off-chain and, after it is accepted, sends an internal message to the destination. The wallet sequence number, or seqno, prevents a signed transfer from being replayed.</p>
+  <p>A funded Testnet wallet lets developers verify generation and recovery flows, wallet contract selection, seqno handling, BOC serialization, signing, message expiry, transaction polling, and explorer links. Test one normal transfer and one intentional stale-seqno failure.</p>
+  <p>The faucet serializes payouts from its source wallet to avoid concurrent claims attempting to use the same seqno. Your own backend must apply the same care when it sends several transfers from one wallet.</p></section>
+
+  <section><h2>Test Toncoin, Jettons, and Smart Contracts</h2>
+  <p>Native Toncoin is distinct from a Jetton. Test Toncoin pays for wallet messages, forwarding, and contract execution, while a Jetton has its own master and wallet contracts. Receiving Toncoin does not mint or transfer any Jetton.</p>
+  <p>Use the funded account to test Jetton wallet deployment, transfers, payloads, recipient handling, and fee estimates. Also test a recipient that has not interacted with the Jetton contract, an invalid payload, and a contract rejection.</p>
+  <p>For smart-contract work, verify the exact Testnet address, code and data initialization, message body, opcode, attached Toncoin amount, and expected asynchronous response. Extra test Toncoin cannot correct an invalid contract message.</p></section>
+
+  <section><h2>Understand TON Address Formats</h2>
+  <p>TON addresses describe the same underlying account in more than one usable format. Most wallet apps display a user-friendly address, usually beginning with <code>EQ</code>, <code>UQ</code>, <code>kQ</code>, or <code>0Q</code>. SDKs and API tools may also show a raw address such as <code>0:...</code>.</p>
+  <p>The user-friendly form includes flags for presentation, including bounce behavior and a Testnet indicator. The faucet accepts valid TON public addresses and sends a non-bounceable internal transfer so an uninitialized recipient can receive its first test Toncoin.</p>
+  <p>Copy the entire address from the Testnet wallet rather than typing it manually. A missing character, incorrect workchain, altered URL-safe symbol, or address copied from a different profile may send the funds to the wrong account or cause the claim to be rejected.</p>
+  <p>A <code>.ton</code> name is not a replacement for a public address in this faucet. Resolve a name in a wallet or trusted application first, then submit the concrete recipient address that your Testnet workflow will use.</p></section>
+
+  <section><h2>Messages, BOCs, and Transaction Confirmation</h2>
+  <p>TON applications send messages, not synchronous account-to-account receipts. The faucet wallet receives a signed external message and then creates an internal message carrying Toncoin to the recipient. The resulting transactions may appear at different moments as the message trace moves through contracts.</p>
+  <p>A BOC, or Bag of Cells, serializes the wallet message and its data into the format sent to the network. The faucet creates this signed BOC only on the server; it never exposes its source mnemonic or private key to the browser.</p>
+  <p>After broadcast, the engine waits until the source wallet's seqno changes before declaring the payout successful. This confirms that the wallet processed the new signed request instead of merely accepting an HTTP call from the server.</p>
+  <p>When investigating a transfer, check the complete trace in a Testnet explorer: external wallet message, source-wallet transaction, outgoing internal message, recipient transaction, and any bounce or exit code. A message hash alone is not a substitute for checking execution.</p></section>
+
+  <section><h2>Fees, Storage, and Attached Toncoin</h2>
+  <p>Toncoin covers more than a simple transfer. A wallet or smart contract may pay for inbound processing, computation, storage, forwarding, and outgoing messages. The final fee depends on the executed message and contract behavior, so a successful faucet claim does not make every future call free.</p>
+  <p>Keep a working Testnet reserve in the wallet after the first claim. A contract call may require attached Toncoin in addition to its processing fee, particularly when it initializes state, deploys a child contract, forwards messages, or creates a Jetton wallet.</p>
+  <p>For a robust integration, present fee and insufficient-balance errors separately from validation errors. A user can have enough Toncoin for a basic transfer while a particular contract call still needs a larger attached value or fails for unrelated state conditions.</p>
+  <p>Test zero, expected, and deliberately insufficient attached values in Testnet. Inspect the execution result and message trace rather than treating every failure as a request for more faucet funds.</p></section>
+
+  <section><h2>Build a Reliable TON Testnet Flow</h2>
+  <p>Start with a fresh Testnet wallet address, claim Toncoin, and record the returned transaction hash. Then connect that exact wallet to your application, run the intended operation, and inspect its message trace and final account state.</p>
+  <p>For a backend service, test an API delay, duplicate request, stale seqno, signing failure, rejected external message, and a successful retry after the wallet state has refreshed. Serializing messages from a single source wallet avoids race conditions caused by seqno reuse.</p>
+  <p>For a browser wallet, test connection rejection and approval, account switching, an empty account, a Testnet/Mainnet mismatch, a user cancellation, and a completed transfer. These are the states a production interface must explain clearly.</p>
+  <p>Keep a record of the Testnet account, wallet contract version, API endpoint, seqno, BOC or message identifier, transaction hash, attached amount, and execution result. This is far more useful for reproducing a problem than a screenshot of a balance.</p></section>
+
+  <section><h2>How Long Does a TON Testnet Claim Take?</h2>
+  <p>Most accepted claims are submitted within seconds. The total time can vary with API availability, validator processing, wallet seqno updates, message forwarding, and the time a wallet or explorer needs to refresh the recipient account.</p>
+  <p>If the balance is not immediately visible, keep the same Testnet wallet selected and use the Explorer link returned by the faucet. The on-chain transaction trace is the authoritative record, while wallet apps and API providers can update at different times.</p>
+  <p>Do not switch to Mainnet, enter another address, or submit repeated claims while a request is pending. Wait for the result, verify the recipient, and use the recorded hash to distinguish a propagation delay from a failed payout.</p></section>
+
+  <section><h2>Common TON Testnet Claim Issues</h2>
+  <p><b>Invalid address:</b> Submit a complete TON address, not a mnemonic, secret key, domain, Jetton address, or transaction hash.</p>
+  <p><b>Cooldown active:</b> Wait for the stated cooldown to expire before requesting another payout for the same recipient.</p>
+  <p><b>Balance is not visible:</b> Confirm that the wallet and explorer are on Testnet and display the exact recipient address used in the request.</p>
+  <p><b>Message is delayed:</b> TON messages are asynchronous. Wait for the response and inspect the explorer link before resubmitting.</p>
+  <p><b>Your later transaction fails:</b> Check the wallet seqno, signing key, message body, contract state, attached Toncoin amount, API endpoint, and Testnet network selection.</p></section>
+
+  <section><h2>Why the Faucet Uses Limits</h2>
+  <p>Cooldowns, wallet limits, IP limits, captcha verification, and abuse detection protect the shared Testnet source wallet. They keep test Toncoin available for developers who need to fund a new wallet, reproduce a message, or test an integration.</p>
+  <p>These safeguards do not require a paid plan, social account, existing Toncoin balance, or a user wallet signature. They reduce automated draining while keeping the first Testnet transaction simple.</p></section>
+
+  <section><h2>TON Testnet FAQ</h2>
+    <div class="faq-item"><div class="faq-question">What does the faucet send?</div><div class="faq-answer"><p>Native test Toncoin (TON), the currency used to pay for TON Testnet messages and execution.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Are test Toncoin real money?</div><div class="faq-answer"><p>No. Testnet Toncoin has no monetary value and cannot be used on Mainnet.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Which address can I use?</div><div class="faq-answer"><p>A valid public TON address. User-friendly addresses commonly begin with EQ, UQ, kQ, or 0Q.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Do I need a wallet balance first?</div><div class="faq-answer"><p>No. A Testnet wallet with no Toncoin can request a claim if it passes the faucet rules.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Does Toncoin create a Jetton balance?</div><div class="faq-answer"><p>No. Toncoin and Jettons are separate assets with different contract behavior.</p></div></div>
+    <div class="faq-item"><div class="faq-question">How do I verify delivery?</div><div class="faq-answer"><p>Open the Testnet explorer link returned by the faucet and confirm the recipient and transaction details.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Can I share my recovery phrase?</div><div class="faq-answer"><p>No. A faucet needs only a public address. Never share a mnemonic or private key.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Why does a TON wallet need a seqno?</div><div class="faq-answer"><p>The sequence number prevents replay of a signed external wallet message. A backend sending several messages must refresh and manage the source wallet seqno safely.</p></div></div>
+    <div class="faq-item"><div class="faq-question">What is a BOC?</div><div class="faq-answer"><p>A Bag of Cells is TON's serialized cell format. Wallets sign and submit a BOC containing the external message that requests an on-chain action.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Why can a Toncoin transfer take time?</div><div class="faq-answer"><p>TON processing is asynchronous: a wallet handles an external message and sends an internal message, which the recipient then processes in its own transaction trace.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Can I use an EQ or UQ address?</div><div class="faq-answer"><p>Yes, if it is a valid public TON address from your Testnet wallet. The faucet also validates other supported user-friendly and raw TON address formats.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Why does my contract call fail after I receive Toncoin?</div><div class="faq-answer"><p>The call may still have a bad opcode or payload, wrong contract state, stale seqno, invalid signature, insufficient attached value, or a Mainnet/Testnet configuration mismatch.</p></div></div>
+    <div class="faq-item"><div class="faq-question">What does a successful faucet claim prove?</div><div class="faq-answer"><p>It proves that the submitted address received a TON Testnet payout. It does not prove that an unrelated Jetton, NFT, wallet, or smart-contract operation will succeed.</p></div></div>
+  </section>
+  <div class="faucet-links" aria-label="Other faucets">
+    <a href="/sepolia">Ethereum Sepolia</a> · <a href="/bsc">BNB Smart Chain Testnet</a> · <a href="/opbnb">opBNB Testnet</a> · <a href="/base">Base Sepolia</a> · <a href="/arbitrum">Arbitrum Sepolia</a> · <a href="/avalanche">Avalanche Fuji</a> · <a href="/lenscan">Lens Chain Testnet</a> · <a href="/optimism">Optimism Sepolia</a> · <a href="/polygon">Polygon Amoy</a> · <a href="/hyperliquid">HyperEVM Testnet</a> · <a href="/zksync">ZKsync Era Sepolia Testnet</a> · <a href="/celo">Celo Sepolia</a> · <a href="/berachain">Berachain Bepolia</a> · <a href="/monad">Monad Testnet</a> · <a href="/soneium">Soneium Minato</a> · <a href="/megaeth">MegaETH Testnet</a> · <a href="/robinhood">Robinhood Chain Testnet</a> · <a href="/0g-galileo">0G Galileo Testnet</a> · <a href="/pharos">Pharos Testnet</a> · <a href="/humanity">Humanity Testnet</a> · <a href="/somnia">Somnia Shannon Testnet</a> · <a href="/gensyn">Gensyn Testnet</a> · <a href="/fluent">Fluent Testnet</a> · <a href="/neura">Neura Testnet</a> · <a href="/hoodi">Ethereum Hoodi Testnet</a> · <a href="/hpp">HPP Sepolia</a> · <a href="/t-rex">T-Rex Testnet</a> · <a href="/giwa">Giwa Sepolia</a> · <a href="/ink">Ink Sepolia</a> · <a href="/unichain">Unichain Sepolia</a> · <a href="/worldchain">World Chain Sepolia</a> · <a href="/linea">Linea Sepolia</a> · <a href="/kiteai">Kite AI Testnet</a> · <a href="/opn">OPN Testnet</a> · <a href="/sei">Sei Testnet</a> · <a href="/mantle">Mantle Sepolia Testnet</a> · <a href="/plasma">Plasma Testnet</a> · <a href="/xlayer">X Layer Testnet</a> · <a href="/zetachain">ZetaChain Testnet</a> · <a href="/telos">Telos Testnet</a> · <a href="/morph">Morph Hoodi Testnet</a> · <a href="/sonic">Sonic Testnet</a> · <a href="/cronos">Cronos Testnet</a> · <a href="/rise">Rise Testnet</a> · <a href="/irys">Irys Testnet</a> · <a href="/citrea">Citrea Testnet</a> · <a href="/story">Story Aeneid Testnet</a> · <a href="/xrpl-evm">XRPL EVM Testnet</a> · <a href="/plume">Plume Testnet</a> · <a href="/shardeum">Shardeum Testnet</a> · <a href="/autheo">Autheo Testnet</a> · <a href="/qday">QDay Testnet</a> · <a href="/zenith">Zenith EVM Testnet</a> · <a href="/flow">Flow EVM Testnet</a> · <a href="/gnosis">Gnosis Chiado Testnet</a> · <a href="/kaia">Kaia Kairos Testnet</a> · <a href="/xdc">XDC Apothem Testnet</a> · <a href="/rootstock">Rootstock Testnet</a> · <a href="/mode">Mode Sepolia Testnet</a> · <a href="/immutable">Immutable zkEVM Testnet</a> · <a href="/ronin">Ronin Saigon Testnet</a> · <a href="/cyber">Cyber Testnet</a> · <a href="/metal">Metal Testnet</a> · <a href="/qms">QMS Testnet</a> · <a href="/lightchain">Lightchain AI Testnet</a> · <a href="/flare">Flare Testnet Coston2</a> · <a href="/kava">Kava Testnet</a> · <a href="/stable">Stable Testnet</a> · <a href="/galactica">Galactica Testnet</a> · <a href="/arc">Arc Testnet</a> · <a href="/chiliz">Chiliz Spicy Testnet</a> · <a href="/fraxtal">Fraxtal Testnet</a> · <a href="/gravity">Gravity Testnet Longevity</a> · <a href="/jovay">Jovay Sepolia Testnet</a> · <a href="/conflux">Conflux eSpace Testnet</a> · <a href="/aurora">Aurora Testnet</a> · <a href="/sahara">Sahara AI Testnet</a> · <a href="/seismic">Seismic Testnet</a> · <a href="/rayls">Rayls Testnet</a> · <a href="/abstract">Abstract Testnet</a> · <a href="/crossfi">CrossFi Testnet</a> · <a href="/shape">Shape Sepolia</a> · <a href="/metis">Metis Sepolia Testnet</a> · <a href="/elysium">Elysium Testnet</a> · <a href="/zora">Zora Sepolia</a> · <a href="/bitcoin">Bitcoin Testnet</a> · <a href="/solana">Solana Devnet</a> · <a href="/sui">Sui Testnet</a> · <a href="/aptos">Aptos Testnet</a> · <a href="/near">NEAR Testnet</a> · <a href="/celestia">Celestia Mocha Testnet</a> · <a href="/cosmos">Cosmos Hub Testnet</a> · <a href="/tron">TRON Shasta &amp; Nile Testnets</a> · <a href="/avax">Avalanche P-Chain Fuji Testnet</a> · <a href="/movement">Movement Testnet</a> · <a href="/starknet">Starknet Sepolia</a> · <a href="/cardano">Cardano Preprod</a> · <a href="/xrpl">XRPL Testnet</a> · <a href="/stellar">Stellar Testnet</a>
+  </div>
+</div>
+{{FOOTER}}
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+</body>
+</html>

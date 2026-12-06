@@ -1,0 +1,498 @@
+<head-content>
+
+<title>Plasma Testnet Faucet | Claim Free XPL on Plasma Testnet</title>
+
+<meta name="description" content="Claim free XPL on Plasma Testnet from ZalalenA Faucet. No login or wallet balance required for stablecoin payments and dApp testing.">
+<meta name="keywords" content="Plasma Faucet, Plasma Testnet, Plasma Network Faucet, Free Plasma Testnet XPL, Claim Plasma Testnet XPL, Get Plasma Testnet XPL, Plasma Testnet Tokens, Request Plasma Testnet Tokens, PlasmaBFT Faucet, Stablecoin Blockchain Testing, Smart Contract Testing, Wallet Testing, dApp Testing, No Login Faucet, No Wallet Balance Required, Instant Token Claim, Free Testnet Tokens, plasma testnet faucet">
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="Plasma Testnet Faucet | Claim Free XPL on Plasma Testnet">
+
+<meta property="og:description" content="Claim free XPL on Plasma Testnet from ZalalenA Faucet. No login or wallet balance required for stablecoin payments and dApp testing.">
+
+<meta property="og:type" content="website">
+
+<meta property="og:url" content="https://faucet.zalalena.com/plasma">
+
+<meta property="og:image" content="https://drive.zalalena.com/logo-plasma.png">
+
+<link rel="canonical" href="https://faucet.zalalena.com/plasma">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit" async defer></script>
+
+<!-- SCHEMA: WEB APPLICATION -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Plasma Testnet Faucet",
+  "url": "https://faucet.zalalena.com/plasma",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "description": "ZalalenA Faucet provides free XPL for Plasma Testnet so developers, testers, learners, and ecosystem users can pay stablecoin gas, try sub-second PlasmaBFT transactions, and explore Plasma without login, wallet balance, or real assets.",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="{{ asset('/assets/faucet.css') }}">
+<link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+
+</head-content>
+
+<body-content>
+
+<div class="container">
+
+<img class="logo" src="https://drive.zalalena.com/logo-plasma.png" alt="Plasma Testnet Faucet no login testnet token claim logo">
+
+<h1>Plasma Testnet Faucet</h1>
+
+<p class="subtitle">Claim Free XPL for High-Performance Stablecoin & Payment Testing on Plasma</p>
+
+<p class="micro-top">No login • No balance • Instant claim</p>
+
+<div id="faucet-status" class="network-status"></div>
+
+<div class="card">
+
+<div id="stats" class="stats">Loading stats...</div>
+
+<input id="wallet" placeholder="Enter wallet address">
+
+<div class="captcha-box">
+<div class="h-captcha"
+id="claimCaptcha"
+data-sitekey="{{HCAPTCHA_SITEKEY}}"
+data-callback="setClaimToken"
+data-theme="dark"></div>
+</div>
+
+<button id="btn">Claim Free Plasma Testnet XPL</button>
+
+</div>
+
+<div id="status" class="status"></div>
+<div class="community-comments" data-comments-network="plasma">
+  <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel-plasma">
+    <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+    <span class="comments-count" aria-live="polite"></span>
+  </button>
+
+  <div id="comments-panel-plasma" class="comments-panel" hidden>
+    <div class="comments-panel-head">
+      <p>Community</p>
+      <button class="comments-close" type="button" aria-label="Close comments">×</button>
+    </div>
+
+    <div class="comments-list" aria-live="polite"></div>
+
+    <div class="comments-compose">
+      <button class="comments-compose-toggle" type="button">Leave a message</button>
+
+      <form class="comments-form" hidden>
+        <label>
+          <span>Name</span>
+          <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+        </label>
+
+        <label>
+          <span>Email <small>(optional)</small></span>
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+          <em>Optional. Only used if we need to reply.</em>
+        </label>
+
+        <label>
+          <span>Message</span>
+          <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea>
+        </label>
+
+        <button class="comments-send" type="submit">Send</button>
+        <p class="comments-form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section>
+
+<div class="rules-card">
+  <h2>Plasma Faucet Rules</h2>
+  <ul>
+    <li>Each wallet can claim free XPL on Plasma Testnet up to <b>10 times per day</b></li>
+    <li>There is a <b>60 minute cooldown</b> between successful claims</li>
+    <li>Captcha verification is required before token delivery</li>
+    <li>The XPL distributed here is testnet gas only and has no monetary value</li>
+    <li>Spam, abuse, or automated draining may result in restriction</li>
+  </ul>
+</div>
+
+<p>
+These rules help keep the faucet available for more users. The goal is simple: make Plasma testnet gas easy to access while keeping distribution fair.
+</p>
+
+<p>
+You do not need to create an account, connect a social profile, share a private key, or hold any wallet balance before claiming. A public EVM wallet address and captcha verification are enough.
+</p>
+
+</section>
+
+<section>
+
+<h2>What Makes Plasma Testnet Unique?</h2>
+
+<p>
+Plasma Testnet serves as the live experimentation environment for Plasma, a high-performance, EVM-compatible blockchain purpose-built for global stablecoin settlements and instantaneous transactions. Utilizing a customized PlasmaBFT consensus design, the network achieves sub-second finality and ultra-low cost operations designed specifically for next-gen payment systems.
+</p>
+
+<p>
+Unlike general-purpose chains weighed down by congestion, Plasma focuses heavily on efficient asset transfers and frictionless web3 checkout experiences. It handles high-throughput demands effortlessly while preserving full EVM execution capabilities.
+</p>
+
+<p>
+The testnet environment enables developers, financial application builders, and community testers to explore lightning-fast settlement flows, test smart contracts, and evaluate stablecoin mechanics without risking real capital.
+</p>
+
+</section>
+
+<section>
+
+<h2>What is a Plasma Testnet Faucet?</h2>
+
+<p>
+A Plasma Testnet faucet is a distribution service that sends free native XPL tokens to your designated testnet address. The faucet itself acts as an external bridge providing the asset required to cover network execution and transfer gas fees.
+</p>
+
+<p>
+Even on an optimized, payment-first network like Plasma, executing contracts or moving assets requires gas. Without testnet XPL, your wallet cannot initiate operations on the ledger.
+</p>
+
+<p>
+ZalalenA Faucet eliminates onboarding friction by supplying test tokens instantly, letting you dive right into Plasma's high-speed ecosystem without complex requirements or asset bridging.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Use ZalalenA Faucet?</h2>
+
+<p>
+Our platform is built around absolute simplicity: a streamlined way to get gas for Plasma Testnet. Users can open the portal, enter a public address, clear the security challenge, and receive test funds immediately.
+</p>
+
+<p>
+The service accommodates diverse web3 users—from developers deploying payment gateways to everyday learners exploring sub-second blockchain finality and high-throughput application mechanics.
+</p>
+
+<p>
+Integrated captcha verifications and hourly cooldown limits protect the faucet reserves, ensuring that automated scripts cannot drain the balance and tokens remain available to human users all day long.
+</p>
+
+</section>
+
+<section>
+
+<h2>How to Claim Free Plasma Testnet XPL</h2>
+
+<p>
+Input your Plasma-compatible wallet address, complete the hCaptcha validation challenge, and click the claim button. Once verified, the faucet transfers free testnet XPL directly to your account.
+</p>
+
+<p>
+As soon as the tokens arrive, you can use them to fund gas fees across Plasma Testnet. These assets are restricted entirely to development and testing, carrying no real financial market value.
+</p>
+
+<p>
+You are free to test payment flows, interact with smart contracts, or explore high-speed application features instantly.
+</p>
+
+</section>
+
+<section>
+
+<h2>What Can You Do After Receiving Plasma Testnet XPL?</h2>
+
+<p>
+With testnet XPL in your balance, you can fully test out Plasma's high-performance network mechanics. Typical use cases include executing rapid test transfers, experimenting with stablecoin routing architecture, deploying EVM smart contracts, or testing checkout modules.
+</p>
+
+<p>
+Developers can verify system behaviors under high-speed transaction streams, ensuring performance standards are met prior to mainnet deployment.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Your Plasma Testnet XPL Claim Failed</h2>
+
+<p><b>Cooldown active:</b> Your wallet must wait for the 60 minute cooldown period to pass before submitting a new request.</p>
+
+<p><b>Captcha failed:</b> Refresh the page and complete the security verification challenge again.</p>
+
+<p><b>Invalid address:</b> Confirm that you have inputted a proper, valid EVM-compatible wallet address.</p>
+
+<p><b>Wrong network selected:</b> Ensure your wallet network toggle points to Plasma Testnet instead of Plasma Mainnet or other chains.</p>
+
+<p><b>Temporary delay:</b> Heavy public traffic or brief system queue congestion can occasionally cause slight delivery lags.</p>
+
+</section>
+
+<section>
+
+<h2>Are Plasma Testnet Tokens Free?</h2>
+
+<p>
+Yes. The XPL tokens distributed through ZalalenA Faucet are completely free to claim and use for network evaluations. They have zero monetary value and cannot be traded on mainnet exchanges.
+</p>
+
+<p>
+Providing free test tokens removes entry barriers, allowing anyone to build, test, and experience Plasma's lightning-fast payment infrastructure.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Does the Faucet Use Cooldown?</h2>
+
+<p>
+Cooldown limits ensure token distribution remains fair across the global ecosystem. Without rules in place, automated scripts could sweep the reserve pools dry in seconds.
+</p>
+
+<p>
+The cooldown duration strikes a balance—protecting network resources while ensuring continuous, uninterrupted access for genuine builders and learners.
+</p>
+
+</section>
+
+<section>
+
+<h2>How Long Does Delivery Take?</h2>
+
+<p>
+Thanks to Plasma's rapid consensus finality, successful claims typically process and reflect in your wallet within seconds. 
+</p>
+
+<p>
+If your balance does not update instantly, refresh your wallet extension and double-check that you are viewing the correct testnet network.
+</p>
+
+</section>
+
+<section>
+
+<h2>Common Plasma Testnet Faucet Errors</h2>
+
+<p><b>Balance not visible:</b> Confirm your wallet view is set to Plasma Testnet rather than alternative chains.</p>
+
+<p><b>Request rejected:</b> Check active cooldown parameters, verify address input, and clear the captcha test again.</p>
+
+<p><b>Token not delivered yet:</b> Allow a brief moment for the node network to finalize propagation and refresh your extension.</p>
+
+<p><b>Wrong address:</b> Use your standard public EVM address, avoiding private keys or mismatched chain formats.</p>
+
+</section>
+
+<section>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq-item">
+<div class="faq-question">What is a Plasma Testnet faucet?</div>
+<div class="faq-answer">
+<p>A Plasma Testnet faucet is a utility service that distributes free testnet XPL tokens for exploring and testing applications on Plasma Network, such as ZalalenA Faucet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Why do I need XPL on this testnet?</div>
+<div class="faq-answer">
+<p>You need XPL to pay gas fees for executing transactions and smart contract calls on Plasma Testnet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Is the XPL real?</div>
+<div class="faq-answer">
+<p>No. These are simulated testnet tokens with no monetary worth and cannot be used on production mainnet networks.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need login to claim?</div>
+<div class="faq-answer">
+<p>No. You only need a public EVM wallet address and a valid security captcha check.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need wallet balance before claiming?</div>
+<div class="faq-answer">
+<p>No. A brand new wallet with zero funds can successfully pull test tokens from the faucet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">How often can I claim?</div>
+<div class="faq-answer">
+<p>Each wallet can submit up to 10 claims daily, subject to a 60 minute cooldown interval between successful requests.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Why was my claim rejected?</div>
+<div class="faq-answer">
+<p>Claims can be blocked due to active cooldown limits, captcha check errors, invalid address strings, or rate protection rules.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Which wallet can I use?</div>
+<div class="faq-answer">
+<p>Any standard EVM-compatible wallet configured to support Plasma Testnet can be utilized.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Can I use it for airdrops?</div>
+<div class="faq-answer">
+<p>You can use it to explore supported platform features, though testnet activity does not guarantee any mainnet airdrop allocation.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Is it safe to use?</div>
+<div class="faq-answer">
+<p>Yes. Only your public wallet address is required. Never share your private keys or backup seed phrases anywhere.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">What can I do after receiving the tokens?</div>
+<div class="faq-answer">
+<p>You can run test transactions, explore payment dApps, deploy smart contracts, and evaluate sub-second finality speeds.</p>
+</div>
+</div>
+
+</section>
+
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+
+</div>
+
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+
+</body-content>

@@ -1,0 +1,284 @@
+<footer class="footer">
+
+<div class="footer-main">
+
+<div class="footer-menu">
+<span>•</span>
+<a href="/privacy-policy">Privacy Policy</a>
+<span>•</span>
+<a href="/terms-and-conditions">Terms & Conditions</a>
+<span>•</span>
+<a href="/disclaimer">Disclaimer</a>
+</div>
+
+<img
+class="footer-logo"
+src="https://drive.zalalena.com/ZalalenA-Pavicon.png"
+alt="ZalalenA Logo">
+
+<div class="footer-title">
+<a href="/">ZalalenA Faucet</a>
+</div>
+
+<div class="footer-tagline">
+Simple Access to Testnet Tokens
+</div>
+
+<div class="footer-supported">
+Supported by
+<a href="https://zalalena.com">ZalalenA Multimedia</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<div class="copyright">
+© <span id="year"></span> All rights reserved.
+</div>
+<div class="precision">Precision Over Noise</div>
+</div>
+
+</footer>
+
+<!-- POPUP -->
+<div id="gate">
+
+  <div class="verify-root">
+
+    <div class="clock">
+      <div class="hand hour" id="hour"></div>
+      <div class="hand minute" id="minute"></div>
+      <div class="hand second" id="second"></div>
+    </div>
+
+    <div class="title">Secure Access</div>
+
+    <div class="subtitle">
+      Verifying your session before loading content.
+    </div>
+
+    <div class="turnstile-wrap is-loading">
+      <div class="gate-captcha-loading" aria-hidden="true">
+        <span></span>
+      </div>
+      <div id="gate-captcha"></div>
+    </div>
+
+    <div class="desc">
+      No friction • Real users • Protected system
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function updateClock(){
+  const now = new Date()
+  const sec = now.getSeconds()
+  const min = now.getMinutes()
+  const hr = now.getHours()
+  const second = document.getElementById("second")
+  const minute = document.getElementById("minute")
+  const hour = document.getElementById("hour")
+  if(!second || !minute || !hour) return
+  second.style.transform = "translateX(-50%) rotate(" + (sec*6) + "deg)"
+  minute.style.transform = "translateX(-50%) rotate(" + (min*6 + sec*0.1) + "deg)"
+  hour.style.transform = "translateX(-50%) rotate(" + ((hr%12)*30 + min*0.5) + "deg)"
+}
+setInterval(updateClock,1000)
+updateClock()
+
+function loadAds(){
+  if(window.adsLoaded) return
+  window.adsLoaded = true
+  var s = document.createElement("script")
+  s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7568135841651356"
+  s.async=true
+  s.crossOrigin="anonymous"
+  document.head.appendChild(s)
+}
+
+function showGate(){
+  const gate = document.getElementById("gate")
+  if(gate) gate.style.display = "flex"
+}
+
+function hideGate(){
+  const gate = document.getElementById("gate")
+  if(gate) gate.style.display = "none"
+}
+
+function gateNetwork(){
+  const slug = window.location.pathname.split("/").filter(Boolean)[0] || ""
+  return /^[a-z0-9-]{1,40}$/i.test(slug) ? slug.toLowerCase() : ""
+}
+
+let currentGateChallenge = null
+let gateWidgetId = null
+const gateCaptchaScripts = {}
+
+function setGateCaptchaLoading(active){
+  const wrap = document.querySelector("#gate .turnstile-wrap")
+  if(!wrap) return
+  wrap.classList.toggle("is-loading", !!active)
+}
+
+function gateProviderReady(mode){
+  if(mode === 2) return window.hcaptcha && typeof window.hcaptcha.render === "function"
+  return window.turnstile && typeof window.turnstile.render === "function"
+}
+
+function gateProviderScript(mode){
+  if(mode === 2){
+    return {
+      key: "hcaptcha",
+      base: "https://js.hcaptcha.com/1/api.js",
+      src: "https://js.hcaptcha.com/1/api.js?render=explicit"
+    }
+  }
+
+  return {
+    key: "turnstile",
+    base: "https://challenges.cloudflare.com/turnstile/v0/api.js",
+    src: "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+  }
+}
+
+function ensureGateProvider(mode){
+  if(gateProviderReady(mode)) return
+
+  if(window.ZalalenaCaptchaLoader){
+    window.ZalalenaCaptchaLoader.loadProvider(mode === 2 ? "hcaptcha" : "turnstile").catch(function(){})
+    return
+  }
+
+  const script = gateProviderScript(mode)
+
+  if(gateCaptchaScripts[script.key]) return
+
+  const existing = Array.prototype.some.call(
+    document.querySelectorAll("script[src]"),
+    function(node){
+      return String(node.src || "").indexOf(script.base) === 0
+    }
+  )
+
+  if(existing){
+    gateCaptchaScripts[script.key] = true
+    return
+  }
+
+  const node = document.createElement("script")
+  node.src = script.src
+  node.async = true
+  node.defer = true
+  document.head.appendChild(node)
+  gateCaptchaScripts[script.key] = true
+}
+
+function renderGateCaptcha(challenge){
+  const target = document.getElementById("gate-captcha")
+  if(!target) return
+  const mode = Number(challenge.captchaMode || 1)
+
+  if(!gateProviderReady(mode)){
+    setGateCaptchaLoading(true)
+    ensureGateProvider(mode)
+    setTimeout(function(){ renderGateCaptcha(challenge) }, 250)
+    return
+  }
+
+  setGateCaptchaLoading(false)
+  target.innerHTML = ""
+  gateWidgetId = null
+
+  if(mode === 2){
+    gateWidgetId = window.hcaptcha.render(target, {
+      sitekey: challenge.sitekey,
+      callback: onGateSuccess,
+      theme: "dark"
+    })
+    return
+  }
+
+  gateWidgetId = window.turnstile.render(target, {
+    sitekey: challenge.sitekey,
+    callback: onGateSuccess,
+    theme: "dark"
+  })
+}
+
+async function loadGateChallenge(){
+  const url = "/gate-challenge?network=" + encodeURIComponent(gateNetwork())
+  const res = await fetch(url, { method: "GET", credentials: "same-origin" })
+  const data = await res.json()
+  if(!data.success) throw new Error("gate-challenge-failed")
+  currentGateChallenge = data
+  renderGateCaptcha(data)
+}
+
+async function safeLoadAds(){
+  try{
+    const res = await fetch("/check-verified", { method: "GET", credentials: "same-origin" })
+    const data = await res.json()
+    if(data.verified){
+      hideGate()
+      loadAds()
+    }else{
+      showGate()
+      await loadGateChallenge()
+    }
+  }catch(e){
+    showGate()
+  }
+}
+
+function onGateSuccess(token){
+  if(!currentGateChallenge || !currentGateChallenge.challengeId){
+    safeLoadAds()
+    return
+  }
+
+  fetch("/verify-pass",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    credentials:"same-origin",
+    body:JSON.stringify({
+      token: token,
+      challengeId: currentGateChallenge.challengeId
+    })
+  })
+  .then(r=>r.json())
+  .then(async res=>{
+    if(res.success){
+      localStorage.setItem("verified","1")
+      localStorage.setItem("verified_time", Date.now())
+      hideGate()
+      await safeLoadAds()
+      return
+    }
+    await loadGateChallenge()
+  })
+  .catch(function(){
+    loadGateChallenge()
+  })
+}
+
+function initGate(){
+  safeLoadAds()
+}
+
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", initGate)
+}else{
+  initGate()
+}
+
+const yearEl = document.getElementById("year")
+if(yearEl){
+  yearEl.textContent = new Date().getFullYear()
+}
+</script>
+
+

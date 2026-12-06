@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z9P2V7QSZV"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-Z9P2V7QSZV');
+</script>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+XRP Ledger Faucet | Claim Free Native Test XRP on XRP Ledger (XRPL) Testnet
+</title>
+<meta
+  name="description"
+  content="Claim free native test XRP for the XRP Ledger (XRPL) Testnet. Fund a classic r-address for Payments, TrustSet transactions, issued assets, DEX, NFT, and wallet integration testing."
+>
+
+<meta
+  name="keywords"
+  content="XRP Ledger faucet, XRPL Testnet faucet, native XRP Testnet, classic r-address, XRPL Payment, TrustSet, trust line, XRPL DEX, XRP Ledger NFT, Xaman Testnet, xrpl.js, XRPL EVM difference"
+>
+
+<meta
+  name="robots"
+  content="index, follow"
+>
+
+<meta
+  property="og:type"
+  content="website"
+>
+
+<meta
+  property="og:title"
+  content="XRP Ledger Faucet | Claim Free Native Test XRP on XRP Ledger (XRPL) Testnet"
+>
+
+<meta
+  property="og:description"
+  content="Fund a native XRP Ledger Testnet account for XRP Payments, trust lines, issued assets, DEX, NFTs, and wallet testing. This is not the XRPL EVM Testnet faucet."
+>
+
+<meta
+  property="og:url"
+  content="https://faucet.zalalena.com/xrpl"
+>
+
+<meta
+  property="og:image"
+  content="https://drive.zalalena.com/logo-xrpl.png"
+>
+
+<meta
+  name="twitter:card"
+  content="summary_large_image"
+>
+
+<meta
+  name="twitter:title"
+  content="XRP Ledger Faucet | Claim Free Native Test XRP on XRP Ledger (XRPL) Testnet"
+>
+
+<meta
+  name="twitter:description"
+  content="Claim native Testnet XRP for the XRP Ledger. Use a classic r-address for ledger-native transactions, not an EVM 0x address."
+>
+
+<link
+  rel="canonical"
+  href="https://faucet.zalalena.com/xrpl"
+>
+
+<!-- FAVICON -->
+
+<link
+  rel="icon"
+  type="image/x-icon"
+  href="https://faucet.zalalena.com/icon.ico"
+>
+
+<link
+  rel="apple-touch-icon"
+  href="https://faucet.zalalena.com/fav.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="https://faucet.zalalena.com/icon.ico"
+>
+
+<!-- FONT -->
+
+<link
+  rel="preconnect"
+  href="https://fonts.googleapis.com"
+>
+
+<link
+  rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin
+>
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+  rel="stylesheet"
+>
+
+<!-- CSS -->
+
+<link
+  rel="stylesheet"
+href="{{NONEVM_CSS}}"
+>
+<link
+  rel="stylesheet"
+  href="{{ asset('/assets/comments.css') }}"
+>
+
+<!-- HCAPTCHA -->
+
+<script
+  src="https://js.hcaptcha.com/1/api.js"
+  async
+  defer
+></script>
+
+<!-- SCHEMA -->
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"XRP Ledger (XRPL) Testnet Faucet",
+  "url":"https://faucet.zalalena.com/xrpl",
+  "applicationCategory":"DeveloperApplication",
+  "operatingSystem":"All",
+  "brand":{
+    "@type":"Brand",
+    "name":"ZalalenA Faucet"
+  },
+  "provider":{
+    "@type":"Organization",
+    "name":"ZalalenA Faucet",
+    "url":"https://faucet.zalalena.com"
+  },
+  "description":"ZalalenA Faucet provides native test XRP for XRP Ledger Testnet accounts to test ledger-native Payments, trust lines, issued assets, DEX, NFT, and wallet integrations without real assets.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  }
+}
+</script>
+
+</head>
+
+<body>
+
+{{HEADER}}
+
+<div class="container">
+
+  <!-- HERO -->
+
+  <img
+    class="logo"
+    src="https://drive.zalalena.com/logo-xrpl.png"
+    alt="XRP Ledger Testnet logo"
+  >
+
+  <h1>
+    XRP Ledger (XRPL) Testnet Faucet
+  </h1>
+
+  <p class="subtitle">
+  Free native Testnet XRP for ledger-native payments, trust lines, DEX, and wallet testing
+</p>
+
+  <p class="micro-top">
+    No login • No balance • Instant claim
+  </p>
+
+    <div
+      id="network-status"
+      class="network-status"
+    ></div>
+
+  <!-- CARD -->
+
+  <div class="card">
+
+    <div
+      id="stats"
+      class="stats"
+    >
+      Loading stats...
+    </div>
+
+    <input
+      id="wallet"
+      placeholder="Enter wallet address"
+      autocomplete="off"
+      spellcheck="false"
+    >
+
+    <div class="captcha-box">
+
+      <div
+        class="h-captcha"
+        id="claimCaptcha"
+        data-sitekey="{{HCAPTCHA_SITEKEY}}"
+        data-callback="setClaimToken"
+        data-theme="dark"
+      ></div>
+
+    </div>
+
+    <button id="btn">
+    Claim native Testnet XRP
+  </button>
+
+  </div>
+
+  <div
+  id="status"
+  class="status"
+></div>
+
+<div class="community-comments" data-comments-network="xrpl">
+  <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel">
+    <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+    <span class="comments-count" aria-live="polite"></span>
+  </button>
+
+  <div id="comments-panel" class="comments-panel" hidden>
+    <div class="comments-panel-head">
+      <p>Community</p>
+      <button class="comments-close" type="button" aria-label="Close comments">×</button>
+    </div>
+
+    <div class="comments-list" aria-live="polite"></div>
+
+    <div class="comments-compose">
+      <button class="comments-compose-toggle" type="button">Leave a message</button>
+
+      <form class="comments-form" hidden>
+        <label>
+          <span>Name</span>
+          <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+        </label>
+
+        <label>
+          <span>Email <small>(optional)</small></span>
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+          <em>Optional. Only used if we need to reply.</em>
+        </label>
+
+        <label>
+          <span>Message</span>
+          <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea>
+        </label>
+
+        <button class="comments-send" type="submit">Send</button>
+        <p class="comments-form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+  <!-- CONTENT -->
+
+  <section>
+    <div class="rules-card">
+      <h2>XRP Ledger (XRPL) Faucet Rules</h2>
+      <ul>
+        <li>Each public classic address can claim native Testnet XRP up to <b>10 times per day</b>.</li>
+        <li>There is a <b>60 minute cooldown</b> between successful claims.</li>
+        <li>Captcha verification is required before a faucet transaction is submitted.</li>
+        <li>Testnet XRP is for testing only and has no monetary value.</li>
+        <li>Automated draining, repeated abuse, or attempts to bypass limits may be restricted.</li>
+      </ul>
+    </div>
+    <p>This faucet funds the native XRP Ledger Testnet, not an EVM network. Send only the public classic address beginning with <code>r</code> from the Testnet account you intend to use. Never submit Secret Numbers, a family seed, a private key, recovery words, an Xaman signing request, or an EVM <code>0x</code> address.</p>
+    <p>Limits protect a shared source account and leave Testnet XRP available for account funding, payment testing, issued-asset workflows, and genuine integration work.</p>
+  </section>
+
+  <section>
+    <h2>What This Faucet Funds: Native XRP Ledger Testnet</h2>
+    <p>The XRP Ledger (XRPL) is a ledger-native network with its own account model and transaction types. This page sends Testnet XRP to a classic <code>r...</code> account for native actions such as <code>Payment</code>, <code>TrustSet</code>, <code>OfferCreate</code>, escrow, payment channels, NFTs, and other XRPL transactions.</p>
+    <p>XRPL Testnet is separate from Mainnet. Testnet balances, account state, issued assets, offers, transaction hashes, and ledger history never become Mainnet data. Treat every Testnet balance as disposable development value.</p>
+    <p>Use this page with XRPL-aware tools such as Xaman in Testnet mode, xrpl.js, an XRPL explorer, and an <code>xrpld</code> Testnet endpoint. It is intended for the protocol's native JSON transaction format rather than Solidity or Ethereum RPC calls.</p>
+  </section>
+
+  <section>
+    <h2>XRPL Native vs. XRPL EVM Testnet</h2>
+    <p>There are two different faucet pages because they serve different ledgers. <a href="/xrpl-evm">XRPL EVM Testnet</a> is an EVM-compatible sidechain for Ethereum-style <code>0x...</code> accounts, Solidity contracts, MetaMask-style wallets, and EVM RPC. Its test balance is for that sidechain only.</p>
+    <p>This page is for the XRP Ledger mainchain Testnet. It uses classic <code>r...</code> addresses, native XRPL transaction types, XRP in drops, account sequence numbers, trust lines for issued assets, and XRPL ledger explorers. An EVM address will not work here, and a classic XRPL address will not receive an EVM faucet payout.</p>
+    <p>The networks are independent. They have different validators, rules, account state, RPC interfaces, explorers, and balances. Moving value between compatible networks requires the appropriate bridge workflow; a faucet claim on one page does not appear automatically on the other.</p>
+  </section>
+
+  <section>
+    <h2>How Native XRPL Accounts Work</h2>
+    <p>An XRPL account is identified by an address and has an XRP balance, a sequence number, and ledger state. A new valid address becomes an account when it is funded with enough XRP. That balance also supports transaction fees and the ledger's reserve requirements.</p>
+    <p>Unlike a generic token balance, an issued asset on XRPL is held through a trust line between the holder and issuer. Claiming XRP from this faucet does not create a trust line, issue a token, or grant access to an issuer. Those are separate actions your application must create and verify.</p>
+    <p>For reliable tests, record the submitted address, transaction hash, validated ledger result, delivered amount, and current sequence number. That information is more useful than a wallet screenshot when diagnosing an integration.</p>
+  </section>
+
+  <section>
+    <h2>How to Claim Native Testnet XRP</h2>
+    <p>First switch your XRPL wallet to Testnet. Copy the public classic address beginning with <code>r</code>, paste it above, complete captcha, and submit the request. The faucet submits a native XRPL <code>Payment</code> to that address after its protections pass.</p>
+    <p>After a successful claim, open the returned Testnet explorer link and verify the recipient, transaction hash, fee, and validated result. Then refresh the same Testnet account in your wallet or query it through an XRPL Testnet endpoint.</p>
+    <p>Never paste a seed or Xaman Secret Numbers. The faucet only needs the public recipient address. Confirm the first and last characters before claiming, especially when you switch between multiple wallet accounts.</p>
+  </section>
+
+  <section>
+    <h2>What to Test After Funding</h2>
+    <p>Use native Testnet XRP to test a direct Payment, destination handling, transaction signing, fee display, sequence management, validation status, and explorer links. A new-account test can also confirm that your onboarding recognises a funded <code>AccountRoot</code>.</p>
+    <p>For issued-asset work, create a <code>TrustSet</code> transaction before attempting to receive an issuer's token. For exchange work, test offers and partial fills with the XRPL DEX. For NFT work, test the relevant XRPL NFT transaction flow and read the validated metadata rather than relying only on a local UI state.</p>
+    <p>Also test failures: an unfunded sender, stale sequence, rejected signing request, incorrect Testnet endpoint, missing trust line, insufficient reserve, expired last-ledger sequence, and a transaction result that is validated but not successful.</p>
+  </section>
+
+  <section>
+    <h2>Common Native XRPL Faucet Issues</h2>
+    <p><b>Invalid recipient:</b> This page accepts a classic XRPL <code>r...</code> address, not an EVM <code>0x...</code> address, seed, Secret Numbers, token issuer, or transaction hash.</p>
+    <p><b>Wrong network:</b> Testnet XRP appears only in an XRPL Testnet wallet, Testnet RPC endpoint, and Testnet explorer. It is not visible in Mainnet or XRPL EVM Testnet.</p>
+    <p><b>Cooldown or verification:</b> Wait for the displayed cooldown and complete captcha again. Repeated submissions do not accelerate an on-ledger payment.</p>
+    <p><b>Balance is not visible:</b> Compare the destination address in the validated transaction with the wallet account currently selected. Wallet and RPC refreshes can lag behind the ledger.</p>
+  </section>
+
+  <section>
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-question">Is this the XRPL EVM faucet?</div>
+      <div class="faq-answer">
+        <p>No. This is the ledger-native XRP Ledger Testnet faucet for classic r-addresses. Use the separate XRPL EVM faucet for EVM 0x addresses and Solidity testing.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Does this create a trust line or issue a token?</div>
+      <div class="faq-answer">
+        <p>No. It sends native XRP only. Trust lines and issued-asset workflows require their own XRPL transactions.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Can I use Testnet XRP on Mainnet?</div>
+      <div class="faq-answer">
+        <p>No. Testnet XRP has no monetary value and cannot pay Mainnet fees or be traded as Mainnet XRP.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Why does a new account need XRP?</div>
+      <div class="faq-answer">
+        <p>Funding creates the ledger account and supplies XRP for reserves and future transaction fees. The required reserve can change with network rules.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">What does a successful claim prove?</div>
+      <div class="faq-answer">
+        <p>It proves that a native Testnet Payment was validated for the submitted classic address. It does not prove that an unrelated trust line, issuer, EVM contract, bridge, or application flow will work.</p>
+      </div>
+    </div>
+  </section>
+
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+
+</div>
+
+{{FOOTER}}
+
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "zalalena-bitcoin-testnet4-faucet",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check config/network.js && node --check services/bitcoin.js && node --check services/monitor.js && node --check routes/pages.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "description": "",
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "bitcoinjs-lib": "^7.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "ecpair": "^3.0.0",
+    "express": "^5.2.1",
+    "node-cron": "^4.2.1",
+    "node-fetch": "^2.7.0",
+    "tiny-secp256k1": "^2.2.3"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "zalalena-faucet-public",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Open-source reference implementations for multi-network testnet faucets.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "check": "node scripts/check-syntax.js",
+    "check:services": "npm run check --prefix evm && npm run check --prefix nonevm"
+  }
+}

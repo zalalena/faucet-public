@@ -1,0 +1,590 @@
+<header class="header">
+
+  <div class="nav">
+
+    <!-- Logo -->
+    <div class="logo">
+      <a href="https://faucet.zalalena.com">
+        <img
+          src="https://drive.zalalena.com/ZalalenA-Faucet.webp"
+          alt="ZalalenA Faucet">
+      </a>
+    </div>
+
+    <!-- ===================== -->
+    <!-- DESKTOP NAVIGATION -->
+    <!-- ===================== -->
+
+    <nav class="menu-desktop">
+
+      <a href="https://faucet.zalalena.com">
+        Home
+      </a>
+
+      <a href="https://faucet.zalalena.com/guides/">
+        Guides
+      </a>
+
+      <button
+        class="nav-faucets-btn"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="faucetDrawer"
+        aria-expanded="false"
+        onclick="toggleFaucetDrawer()">
+        Faucets
+      </button>
+
+      <a href="https://faucet.zalalena.com/about-us/">
+        About Us
+      </a>
+
+      <a href="https://faucet.zalalena.com/contact-us/">
+        Contact Us
+      </a>
+
+      <a href="https://faucet.zalalena.com/help-center/">
+        Help Center
+      </a>
+
+      <a
+        href="https://faucet.zalalena.com/donate/"
+        class="donate-btn">
+
+        💛 Donate
+
+      </a>
+
+    </nav>
+
+    <button
+      class="search-toggle"
+      type="button"
+      aria-label="Search faucets"
+      aria-controls="faucetSearch"
+      aria-expanded="false"
+      onclick="toggleSearch()">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="11" cy="11" r="6"></circle>
+        <path d="m16 16 4 4"></path>
+      </svg>
+    </button>
+
+    <!-- Hamburger -->
+
+    <div
+      class="hamburger"
+      role="button"
+      tabindex="0"
+      aria-label="Toggle menu"
+      onclick="toggleMenu(event)">
+
+      <span></span>
+      <span></span>
+      <span></span>
+
+    </div>
+
+  </div>
+
+  <!-- ===================== -->
+  <!-- SEPARATE FAUCET PANEL -->
+  <!-- ===================== -->
+
+  <div class="faucet-drawer-backdrop" id="faucetDrawer" hidden>
+    <div class="faucet-drawer" role="dialog" aria-modal="true" aria-label="All Faucet Networks">
+      <div class="faucet-drawer-head">
+        <div>
+          <span class="faucet-drawer-title">Faucet Networks</span>
+          <span class="faucet-drawer-sub">All networks (100)</span>
+        </div>
+        <button class="faucet-drawer-close" type="button" aria-label="Close faucets" onclick="closeFaucetDrawer()">&times;</button>
+      </div>
+
+      <div class="faucet-filter-bar" role="tablist" aria-label="Network categories">
+        <button type="button" class="faucet-chip active" data-filter="all" onclick="setFaucetFilter('all', this)">All</button>
+        <button type="button" class="faucet-chip" data-filter="evm" onclick="setFaucetFilter('evm', this)">EVM</button>
+        <button type="button" class="faucet-chip" data-filter="nonevm" onclick="setFaucetFilter('nonevm', this)">Non-EVM</button>
+        <button type="button" class="faucet-chip" data-filter="popular" onclick="setFaucetFilter('popular', this)">🔥 Popular</button>
+      </div>
+
+      <div class="faucet-network-grid" id="faucetNetworkGrid">
+        <a href="/sepolia" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-sepolia.png">Ethereum Sepolia</a>
+        <a href="/bsc" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-bsc.png">BNB Smart Chain Testnet</a>
+        <a href="/opbnb" data-cat="evm" data-logo="https://drive.zalalena.com/logo-opbnb.png">opBNB Testnet</a>
+        <a href="/base" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-base.png">Base Sepolia</a>
+        <a href="/arbitrum" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-arbitrum.png">Arbitrum Sepolia</a>
+        <a href="/avalanche" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-avalanche.png">Avalanche Fuji</a>
+        <a href="/lenscan" data-cat="evm" data-logo="https://drive.zalalena.com/logo-lenscan.png">Lens Chain Testnet</a>
+        <a href="/optimism" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-optimism.png">Optimism Sepolia</a>
+        <a href="/polygon" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-polygon.png">Polygon Amoy</a>
+        <a href="/hyperliquid" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-hype.png">HyperEVM Testnet</a>
+        <a href="/zksync" data-cat="evm" data-logo="https://drive.zalalena.com/logo-zksync.png">ZKsync Era Sepolia Testnet</a>
+        <a href="/celo" data-cat="evm" data-logo="https://drive.zalalena.com/logo-celo.png">Celo Sepolia</a>
+        <a href="/berachain" data-cat="evm" data-logo="https://drive.zalalena.com/logo-berachain.png">Berachain Bepolia</a>
+        <a href="/monad" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-monad.png">Monad Testnet</a>
+        <a href="/soneium" data-cat="evm" data-logo="https://drive.zalalena.com/logo-soneium.png">Soneium Minato</a>
+        <a href="/megaeth" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-megaeth.png">MegaETH Testnet</a>
+        <a href="/robinhood" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-robinhood.png">Robinhood Chain Testnet</a>
+        <a href="/0g-galileo" data-cat="evm" data-logo="https://drive.zalalena.com/logo-galileo.png">0G Galileo Testnet</a>
+        <a href="/pharos" data-cat="evm" data-logo="https://drive.zalalena.com/logo-pharos.png">Pharos Testnet</a>
+        <a href="/humanity" data-cat="evm" data-logo="https://drive.zalalena.com/logo-humanity.png">Humanity Testnet</a>
+        <a href="/somnia" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-somnia.png">Somnia Shannon Testnet</a>
+        <a href="/gensyn" data-cat="evm" data-logo="https://drive.zalalena.com/logo-gensyn.png">Gensyn Testnet</a>
+        <a href="/fluent" data-cat="evm" data-logo="https://drive.zalalena.com/logo-fluent.png">Fluent Testnet</a>
+        <a href="/neura" data-cat="evm" data-logo="https://drive.zalalena.com/logo-neura.png">Neura Testnet</a>
+        <a href="/hoodi" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-hoodi.png">Ethereum Hoodi Testnet</a>
+        <a href="/hpp" data-cat="evm" data-logo="https://drive.zalalena.com/logo-hpp.png">HPP Sepolia</a>
+        <a href="/t-rex" data-cat="evm" data-logo="https://drive.zalalena.com/logo-trex.png">T-Rex Testnet</a>
+        <a href="/giwa" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-giwa.png">Giwa Sepolia</a>
+        <a href="/ink" data-cat="evm" data-logo="https://drive.zalalena.com/logo-ink.png">Ink Sepolia</a>
+        <a href="/unichain" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-unichain.png">Unichain Sepolia</a>
+        <a href="/worldchain" data-cat="evm" data-logo="https://drive.zalalena.com/logo-world.png">World Chain Sepolia</a>
+        <a href="/linea" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-linea.png">Linea Sepolia</a>
+        <a href="/kiteai" data-cat="evm" data-logo="https://drive.zalalena.com/logo-kiteai.png">Kite AI Testnet</a>
+        <a href="/opn" data-cat="evm" data-logo="https://drive.zalalena.com/logo-opn.png">OPN Testnet</a>
+        <a href="/sei" data-cat="evm" data-logo="https://drive.zalalena.com/logo-sei.png">Sei Testnet</a>
+        <a href="/mantle" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-mantle.png">Mantle Sepolia Testnet</a>
+        <a href="/plasma" data-cat="evm" data-logo="https://drive.zalalena.com/logo-plasma.png">Plasma Testnet</a>
+        <a href="/xlayer" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-xlayer.png">X Layer Testnet</a>
+        <a href="/zetachain" data-cat="evm" data-logo="https://drive.zalalena.com/logo-zetachain.png">ZetaChain Testnet</a>
+        <a href="/telos" data-cat="evm" data-logo="https://drive.zalalena.com/logo-telos.png">Telos Testnet</a>
+        <a href="/morph" data-cat="evm" data-logo="https://drive.zalalena.com/logo-morph.png">Morph Hoodi Testnet</a>
+        <a href="/sonic" data-cat="evm" data-logo="https://drive.zalalena.com/logo-sonic.png">Sonic Testnet</a>
+        <a href="/cronos" data-cat="evm" data-logo="https://drive.zalalena.com/logo-cronos.png">Cronos Testnet</a>
+        <a href="/rise" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-rise.png">Rise Testnet</a>
+        <a href="/irys" data-cat="evm" data-logo="https://drive.zalalena.com/logo-irys.png">Irys Testnet</a>
+        <a href="/citrea" data-cat="evm" data-logo="https://drive.zalalena.com/logo-citrea.png">Citrea Testnet</a>
+        <a href="/story" data-cat="evm" data-logo="https://drive.zalalena.com/logo-story.png">Story Aeneid Testnet</a>
+        <a href="/xrpl-evm" data-cat="evm" data-logo="https://drive.zalalena.com/logo-xrpl.png">XRPL EVM Testnet</a>
+        <a href="/plume" data-cat="evm" data-logo="https://drive.zalalena.com/logo-plume.png">Plume Testnet</a>
+        <a href="/shardeum" data-cat="evm" data-logo="https://drive.zalalena.com/logo-shardeum.png">Shardeum Testnet</a>
+        <a href="/autheo" data-cat="evm" data-logo="https://drive.zalalena.com/logo-autheo.png">Autheo Testnet</a>
+        <a href="/qday" data-cat="evm" data-logo="https://drive.zalalena.com/logo-qday.png">QDay Testnet</a>
+        <a href="/zenith" data-cat="evm" data-logo="https://drive.zalalena.com/logo-zenith.png">Zenith EVM Testnet</a>
+        <a href="/flow" data-cat="evm" data-logo="https://drive.zalalena.com/logo-flow.png">Flow EVM Testnet</a>
+        <a href="/gnosis" data-cat="evm" data-logo="https://drive.zalalena.com/logo-gnosis.png">Gnosis Chiado Testnet</a>
+        <a href="/kaia" data-cat="evm" data-logo="https://drive.zalalena.com/logo-kaia.png">Kaia Kairos Testnet</a>
+        <a href="/xdc" data-cat="evm" data-logo="https://drive.zalalena.com/logo-xdc.png">XDC Apothem Testnet</a>
+        <a href="/rootstock" data-cat="evm" data-logo="https://drive.zalalena.com/logo-rootstock.png">Rootstock Testnet</a>
+        <a href="/mode" data-cat="evm" data-logo="https://drive.zalalena.com/logo-mode.png">Mode Sepolia Testnet</a>
+        <a href="/immutable" data-cat="evm" data-logo="https://drive.zalalena.com/logo-immutable.png">Immutable zkEVM Testnet</a>
+        <a href="/ronin" data-cat="evm" data-logo="https://drive.zalalena.com/logo-ronin.png">Ronin Saigon Testnet</a>
+        <a href="/cyber" data-cat="evm" data-logo="https://drive.zalalena.com/logo-cyber.png">Cyber Testnet</a>
+        <a href="/metal" data-cat="evm" data-logo="https://drive.zalalena.com/logo-metal.png">Metal Testnet</a>
+        <a href="/qms" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-qms.png">QMS Testnet</a>
+        <a href="/lightchain" data-cat="evm" data-logo="https://drive.zalalena.com/logo-lightchain.png">Lightchain AI Testnet</a>
+        <a href="/flare" data-cat="evm" data-logo="https://drive.zalalena.com/logo-flare.png">Flare Testnet Coston2</a>
+        <a href="/kava" data-cat="evm" data-logo="https://drive.zalalena.com/logo-kava.png">Kava Testnet</a>
+        <a href="/stable" data-cat="evm" data-logo="https://drive.zalalena.com/logo-stable.png">Stable Testnet</a>
+        <a href="/galactica" data-cat="evm" data-logo="https://drive.zalalena.com/logo-galactica.png">Galactica Testnet</a>
+        <a href="/arc" data-cat="evm popular" data-logo="https://drive.zalalena.com/logo-arc.png">Arc Testnet</a>
+        <a href="/chiliz" data-cat="evm" data-logo="https://drive.zalalena.com/logo-chiliz.png">Chiliz Spicy Testnet</a>
+        <a href="/fraxtal" data-cat="evm" data-logo="https://drive.zalalena.com/logo-fraxtal.png">Fraxtal Testnet</a>
+        <a href="/gravity" data-cat="evm" data-logo="https://drive.zalalena.com/logo-gravity.png">Gravity Testnet Longevity</a>
+        <a href="/jovay" data-cat="evm" data-logo="https://drive.zalalena.com/logo-jovay.png">Jovay Sepolia Testnet</a>
+        <a href="/conflux" data-cat="evm" data-logo="https://drive.zalalena.com/logo-conflux.png">Conflux eSpace Testnet</a>
+        <a href="/aurora" data-cat="evm" data-logo="https://drive.zalalena.com/logo-aurora.png">Aurora Testnet</a>
+        <a href="/sahara" data-cat="evm" data-logo="https://drive.zalalena.com/logo-sahara.png">Sahara AI Testnet</a>
+        <a href="/seismic" data-cat="evm" data-logo="https://drive.zalalena.com/logo-seismic.png">Seismic Testnet</a>
+        <a href="/rayls" data-cat="evm" data-logo="https://drive.zalalena.com/logo-rayls.png">Rayls Testnet</a>
+        <a href="/abstract" data-cat="evm" data-logo="https://drive.zalalena.com/logo-abstract.png">Abstract Testnet</a>
+        <a href="/crossfi" data-cat="evm" data-logo="https://drive.zalalena.com/logo-crossfi.png">CrossFi Testnet</a>
+        <a href="/shape" data-cat="evm" data-logo="https://drive.zalalena.com/logo-shape.png">Shape Sepolia</a>
+        <a href="/metis" data-cat="evm" data-logo="https://drive.zalalena.com/logo-metis.png">Metis Sepolia Testnet</a>
+        <a href="/elysium" data-cat="evm" data-logo="https://drive.zalalena.com/logo-elysium.png">Elysium Testnet</a>
+        <a href="/zora" data-cat="evm" data-logo="https://drive.zalalena.com/logo-zora.png">Zora Sepolia</a>
+        <a href="/bitcoin" data-cat="nonevm popular" data-logo="https://drive.zalalena.com/logo-bitcoin.png">Bitcoin Testnet</a>
+        <a href="/solana" data-cat="nonevm popular" data-logo="https://drive.zalalena.com/logo-solana.png">Solana Devnet</a>
+        <a href="/sui" data-cat="nonevm popular" data-logo="https://drive.zalalena.com/logo-sui.png">SUI Testnet</a>
+        <a href="/aptos" data-cat="nonevm popular" data-logo="https://drive.zalalena.com/logo-aptos.png">Aptos Testnet</a>
+        <a href="/near" data-cat="nonevm popular" data-logo="https://drive.zalalena.com/logo-near.png">NEAR Testnet</a>
+        <a href="/celestia" data-cat="nonevm popular" data-logo="https://drive.zalalena.com/logo-celestia.png">Celestia Mocha Testnet</a>
+        <a href="/cosmos" data-cat="nonevm popular" data-logo="https://drive.zalalena.com/logo-cosmos.png">Cosmos Hub Testnet</a>
+        <a href="/tron" data-cat="nonevm popular" data-logo="https://drive.zalalena.com/logo-tron.png">TRON Shasta &amp; Nile Testnets</a>
+        <a href="/avax" data-cat="nonevm popular" data-logo="https://drive.zalalena.com/logo-avalanche.png">Avalanche P-Chain Fuji Testnet</a>
+        <a href="/movement" data-cat="nonevm" data-logo="https://drive.zalalena.com/logo-movement.png">Movement Testnet</a>
+        <a href="/starknet" data-cat="nonevm popular" data-logo="https://drive.zalalena.com/logo-starknet.png">Starknet Sepolia</a>
+        <a href="/cardano" data-cat="nonevm" data-logo="https://drive.zalalena.com/logo-cardano.png">Cardano Preprod</a>
+        <a href="/xrpl" data-cat="nonevm" data-logo="https://drive.zalalena.com/logo-xrpl.png">XRPL Testnet</a>
+        <a href="/stellar" data-cat="nonevm" data-logo="https://drive.zalalena.com/logo-stellar.png">Stellar Testnet</a>
+        <a href="/ton" data-cat="nonevm" data-logo="https://drive.zalalena.com/logo-ton.png">TON Testnet</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== -->
+  <!-- SEARCH DIALOG -->
+  <!-- ===================== -->
+
+  <div class="search-dialog" id="faucetSearch" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search faucets">
+      <div class="search-panel-head">
+        <label for="faucetSearchInput">Find a faucet</label>
+        <button class="search-close" type="button" aria-label="Close search" onclick="closeSearch()">&times;</button>
+      </div>
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="6"></circle>
+          <path d="m16 16 4 4"></path>
+        </svg>
+        <input
+          id="faucetSearchInput"
+          type="text"
+          placeholder="Search by network or testnet"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false">
+        <button class="search-clear" id="faucetSearchClear" type="button" aria-label="Clear search" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3 6h18"></path>
+            <path d="M8 6V4h8v2"></path>
+            <path d="M19 6l-1 14H6L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="search-results" id="faucetSearchResults" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- ===================== -->
+  <!-- MOBILE MENU (TERPISAH DARI FAUCETS) -->
+  <!-- ===================== -->
+
+  <div
+    class="menu-mobile mobile-scope"
+    id="menuMobile">
+
+    <div class="mobile-main-menu">
+
+      <a href="https://faucet.zalalena.com">
+        Home
+      </a>
+
+      <a href="https://faucet.zalalena.com/guides/">
+        Guides
+      </a>
+
+      <button
+        type="button"
+        class="mobile-faucets-trigger"
+        onclick="openFaucetsFromMobile()">
+        Faucets
+      </button>
+
+    </div>
+
+    <div class="mobile-footer-menu">
+
+      <a href="https://faucet.zalalena.com/about-us/">
+        About Us
+      </a>
+
+      <a href="https://faucet.zalalena.com/contact-us/">
+        Contact Us
+      </a>
+
+      <a href="https://faucet.zalalena.com/help-center/">
+        Help Center
+      </a>
+
+      <a
+        href="https://faucet.zalalena.com/donate/"
+        class="donate-mobile">
+
+        💛 Donate
+
+      </a>
+
+    </div>
+
+  </div>
+
+</header>
+
+<div class="header-spacer"></div>
+
+<script>
+const FAUCET_ITEMS=[...document.querySelectorAll("#faucetNetworkGrid a")].map(link=>({
+  name:link.textContent.trim(),
+  href:link.href,
+  cats:(link.getAttribute("data-cat")||"").split(/\s+/).filter(Boolean),
+  logo:(link.getAttribute("data-logo")||"").trim()
+}));
+
+let activeFaucetFilter="all";
+
+function createNetworkBadge(item){
+  if(!item.logo) return null;
+
+  const img=document.createElement("img");
+  img.src=item.logo;
+  img.alt="";
+  img.loading="lazy";
+  img.className="faucet-item-logo";
+  img.addEventListener("error",()=>img.remove(),{once:true});
+  return img;
+}
+
+function updateFaucetCounter(count){
+  const sub=document.querySelector(".faucet-drawer-sub");
+  if(!sub) return;
+
+  const label=activeFaucetFilter==="all"
+    ? "All networks"
+    : activeFaucetFilter==="evm"
+    ? "EVM networks"
+    : activeFaucetFilter==="nonevm"
+    ? "Non-EVM networks"
+    : "Popular networks";
+
+  sub.textContent=`${label} (${count})`;
+}
+
+function renderFaucetDrawerGrid(){
+  const grid=document.getElementById("faucetNetworkGrid");
+  grid.replaceChildren();
+
+  const filtered=FAUCET_ITEMS.filter(item=>
+    activeFaucetFilter==="all"||item.cats.includes(activeFaucetFilter)
+  );
+
+  updateFaucetCounter(filtered.length);
+
+  filtered.forEach(item=>{
+    const link=document.createElement("a");
+    link.href=item.href;
+    link.className="faucet-item-card";
+
+    const name=document.createElement("span");
+    name.className="faucet-item-name";
+    name.textContent=item.name;
+
+    const badge=createNetworkBadge(item);
+    if(badge){
+      link.append(badge,name);
+    }else{
+      link.append(name);
+    }
+
+    grid.append(link);
+  });
+}
+
+function setFaucetFilter(filter,btn){
+  activeFaucetFilter=filter;
+  document.querySelectorAll(".faucet-chip").forEach(chip=>{
+    chip.classList.toggle("active",chip===btn);
+  });
+  renderFaucetDrawerGrid();
+}
+
+function hideMobileMenu(){
+  const menu=document.getElementById("menuMobile");
+  const hamburger=document.querySelector(".hamburger");
+  if(menu) menu.classList.remove("show");
+  if(hamburger) hamburger.classList.remove("active");
+}
+
+function openFaucetDrawer(){
+  closeSearch();
+  hideMobileMenu();
+
+  const drawer=document.getElementById("faucetDrawer");
+  drawer.hidden=false;
+  document.body.classList.add("faucet-drawer-open");
+  const desktopBtn=document.querySelector(".nav-faucets-btn");
+  if(desktopBtn) desktopBtn.setAttribute("aria-expanded","true");
+
+  renderFaucetDrawerGrid();
+}
+
+function closeFaucetDrawer(){
+  const drawer=document.getElementById("faucetDrawer");
+  hideMobileMenu();
+  if(drawer.hidden) return;
+  drawer.hidden=true;
+  document.body.classList.remove("faucet-drawer-open");
+  const desktopBtn=document.querySelector(".nav-faucets-btn");
+  if(desktopBtn) desktopBtn.setAttribute("aria-expanded","false");
+}
+
+function toggleFaucetDrawer(){
+  const drawer=document.getElementById("faucetDrawer");
+  if(drawer.hidden){
+    openFaucetDrawer();
+  }else{
+    closeFaucetDrawer();
+  }
+}
+
+function openFaucetsFromMobile(){
+  openFaucetDrawer();
+}
+
+function toggleMenu(event){
+  if(event) event.stopPropagation();
+
+  const menu=document.getElementById("menuMobile");
+  const hamburger=document.querySelector(".hamburger");
+  if(!menu || !hamburger) return;
+
+  const willOpen=!menu.classList.contains("show");
+
+  if(willOpen){
+    closeFaucetDrawer();
+    closeSearch();
+  }
+
+  menu.classList.toggle("show",willOpen);
+  hamburger.classList.toggle("active",willOpen);
+}
+
+function toggleSearch(){
+  const dialog=document.getElementById("faucetSearch");
+
+  if(dialog.hidden){
+    openSearch();
+  }else{
+    closeSearch();
+  }
+}
+
+function syncSearchClear(){
+  const input=document.getElementById("faucetSearchInput");
+  const clearBtn=document.getElementById("faucetSearchClear");
+  clearBtn.hidden=input.value.length===0;
+}
+
+function clearSearchInput(){
+  const input=document.getElementById("faucetSearchInput");
+  input.value="";
+  syncSearchClear();
+  renderFaucetResults();
+  input.focus();
+}
+
+function openSearch(){
+  closeFaucetDrawer();
+  const dialog=document.getElementById("faucetSearch");
+  const input=document.getElementById("faucetSearchInput");
+
+  hideMobileMenu();
+  input.value="";
+  syncSearchClear();
+  dialog.hidden=false;
+  document.body.classList.add("search-open");
+  document.querySelector(".search-toggle").setAttribute("aria-expanded","true");
+  renderFaucetResults();
+  requestAnimationFrame(()=>input.focus());
+}
+
+function closeSearch(){
+  const dialog=document.getElementById("faucetSearch");
+  const button=document.querySelector(".search-toggle");
+
+  dialog.hidden=true;
+  document.body.classList.remove("search-open");
+  button.setAttribute("aria-expanded","false");
+}
+
+function createSearchArrowIcon(){
+  const svgNS="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(svgNS,"svg");
+  svg.setAttribute("viewBox","0 0 24 24");
+  svg.setAttribute("aria-hidden","true");
+  svg.classList.add("search-result-icon");
+
+  const path1=document.createElementNS(svgNS,"path");
+  path1.setAttribute("d","M7 17L17 7");
+
+  const path2=document.createElementNS(svgNS,"path");
+  path2.setAttribute("d","M7 7h10v10");
+
+  svg.append(path1,path2);
+  return svg;
+}
+
+function renderFaucetResults(){
+  const input=document.getElementById("faucetSearchInput");
+  const results=document.getElementById("faucetSearchResults");
+  const query=input.value.trim().toLowerCase();
+
+  results.replaceChildren();
+
+  if(!query){
+    const empty=document.createElement("p");
+    empty.className="search-empty";
+    empty.textContent="Type a network or testnet name to search.";
+    results.append(empty);
+    return;
+  }
+
+  const faucets=FAUCET_ITEMS.filter(faucet=>faucet.name.toLowerCase().includes(query));
+
+  if(!faucets.length){
+    const empty=document.createElement("p");
+    empty.className="search-empty";
+    empty.textContent="No faucet found.";
+    results.append(empty);
+    return;
+  }
+
+  faucets.forEach(faucet=>{
+    const link=document.createElement("a");
+    link.href=faucet.href;
+
+    const badge=createNetworkBadge(faucet);
+
+    const label=document.createElement("span");
+    label.className="search-result-name";
+    label.textContent=faucet.name;
+
+    if(badge){
+      link.append(badge,label,createSearchArrowIcon());
+    }else{
+      link.append(label,createSearchArrowIcon());
+    }
+
+    results.append(link);
+  });
+}
+
+document.getElementById("faucetSearchInput").addEventListener("input",()=>{
+  syncSearchClear();
+  renderFaucetResults();
+});
+
+document.getElementById("faucetSearchClear").addEventListener("click",clearSearchInput);
+
+document.getElementById("faucetSearch").addEventListener("click",event=>{
+  if(event.target===event.currentTarget) closeSearch();
+});
+
+document.getElementById("faucetDrawer").addEventListener("click",event=>{
+  if(event.target===event.currentTarget) closeFaucetDrawer();
+});
+
+document.addEventListener("click",event=>{
+  const menu=document.getElementById("menuMobile");
+  const hamburger=document.querySelector(".hamburger");
+  if(!menu || !hamburger) return;
+  if(!menu.classList.contains("show")) return;
+
+  if(!menu.contains(event.target) && !hamburger.contains(event.target)){
+    hideMobileMenu();
+  }
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    if(!document.getElementById("faucetSearch").hidden) closeSearch();
+    if(!document.getElementById("faucetDrawer").hidden) closeFaucetDrawer();
+    hideMobileMenu();
+  }
+});
+
+renderFaucetDrawerGrid();
+</script>

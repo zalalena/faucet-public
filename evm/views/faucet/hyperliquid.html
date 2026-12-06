@@ -1,0 +1,459 @@
+<head-content>
+
+<title>Hyperliquid Faucet | Claim Free HYPE on HyperEVM Testnet</title>
+
+<meta name="description" content="Claim free HYPE on HyperEVM Testnet from ZalalenA Faucet. No login or wallet balance required for transactions, Solidity, and dApp testing.">
+<meta name="keywords" content="Hyperliquid Faucet, Hyperliquid Testnet Faucet, HyperEVM Faucet, HyperEVM Testnet, Free HYPE, Claim HYPE, HYPE Faucet, Hyperliquid HYPE, HyperEVM Gas, HYPE Testnet, MetaMask, Solidity deployment, dApp testing, hyperevm testnet faucet, faucet hyperliquid, hyperliquid testnet, hyperliquid faucet testnet, hyperevm testnet explorer">
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="Hyperliquid Faucet | Claim Free HYPE on HyperEVM Testnet">
+
+<meta property="og:description" content="Claim free HYPE on HyperEVM Testnet from ZalalenA Faucet. No login or wallet balance required for transactions, Solidity, and dApp testing.">
+
+<meta property="og:type" content="website">
+
+<meta property="og:url" content="https://faucet.zalalena.com/hyperliquid">
+
+<meta property="og:image" content="https://drive.zalalena.com/logo-hype.png">
+
+<link rel="canonical" href="https://faucet.zalalena.com/hyperliquid">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit" async defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Hyperliquid Faucet",
+  "url": "https://faucet.zalalena.com/hyperliquid",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "description": "ZalalenA Hyperliquid Faucet provides free HYPE for HyperEVM Testnet so developers, testers, and Hyperliquid users can pay testnet gas, deploy Solidity contracts, test wallets, and validate dApps before production without login, wallet balance, or real funds.",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<link rel="stylesheet" href="{{ asset('/assets/faucet.css') }}">
+<link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+
+</head-content>
+
+<body-content>
+
+<div class="container">
+
+<img class="logo" src="https://drive.zalalena.com/logo-hype.png" alt="Hyperliquid Faucet HYPE HyperEVM Testnet token claim logo">
+
+<h1>Hyperliquid Faucet</h1>
+
+<p class="subtitle">Free HYPE for HyperEVM Testnet Gas</p>
+
+<p class="micro-top">No login • No Balance • Instant claim</p>
+
+<div id="faucet-status" class="network-status"></div>
+
+<div class="card">
+
+<div id="stats" class="stats">Loading stats...</div>
+
+<input id="wallet" placeholder="Enter wallet address">
+
+<div class="captcha-box">
+<div class="h-captcha"
+id="claimCaptcha"
+data-sitekey="{{HCAPTCHA_SITEKEY}}"
+data-callback="setClaimToken"
+data-theme="dark"></div>
+</div>
+
+<button id="btn">Claim Free HYPE on HyperEVM Testnet</button>
+
+</div>
+
+<div id="status" class="status"></div>
+<div class="community-comments" data-comments-network="hyperliquid">
+  <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel-hyperliquid">
+    <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+    <span class="comments-count" aria-live="polite"></span>
+  </button>
+
+  <div id="comments-panel-hyperliquid" class="comments-panel" hidden>
+    <div class="comments-panel-head">
+      <p>Community</p>
+      <button class="comments-close" type="button" aria-label="Close comments">×</button>
+    </div>
+
+    <div class="comments-list" aria-live="polite"></div>
+
+    <div class="comments-compose">
+      <button class="comments-compose-toggle" type="button">Leave a message</button>
+
+      <form class="comments-form" hidden>
+        <label>
+          <span>Name</span>
+          <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+        </label>
+
+        <label>
+          <span>Email <small>(optional)</small></span>
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+          <em>Optional. Only used if we need to reply.</em>
+        </label>
+
+        <label>
+          <span>Message</span>
+          <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea>
+        </label>
+
+        <button class="comments-send" type="submit">Send</button>
+        <p class="comments-form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section>
+
+<div class="rules-card">
+  <h2>Hyperliquid Faucet Rules</h2>
+  <ul>
+    <li>Each wallet can claim free HYPE on HyperEVM Testnet up to <b>10 times per day</b></li>
+    <li>There is a <b>60 minute cooldown</b> between successful claims</li>
+    <li>Captcha verification is required before HYPE delivery</li>
+    <li>The HYPE distributed here is testnet gas only and has no monetary value</li>
+    <li>Spam, scripted abuse, or automated draining may result in restriction</li>
+  </ul>
+</div>
+
+<p>
+This Hyperliquid Faucet is built for users who need HYPE to move quickly on HyperEVM Testnet. The faucet keeps access simple while protecting the balance from automated abuse, so developers and testers can keep their workflow moving.
+</p>
+
+<p>
+Submit a public EVM wallet address, complete captcha verification, and receive HYPE for testnet activity. You do not need mainnet funds, an account, a wallet balance, or private information.
+</p>
+
+</section>
+
+<section>
+
+<h2>Claim Free HYPE for HyperEVM Testnet</h2>
+
+<p>
+HYPE is the native gas token used on HyperEVM Testnet. You need it whenever you send transactions, deploy Solidity contracts, test wallet flows, or interact with applications running on the Hyperliquid EVM environment.
+</p>
+
+<p>
+ZalalenA Hyperliquid Faucet sends a small amount of testnet HYPE directly to your wallet so you can start testing without leaving the page to search for another faucet.
+</p>
+
+<p>
+The claim flow is intentionally lightweight: paste an EVM address, pass captcha, and use the received HYPE for HyperEVM Testnet activity.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Choose This Hyperliquid Faucet</h2>
+
+<p>
+This faucet focuses on practical Hyperliquid testnet access. It is useful when you want to connect MetaMask, test an EVM wallet, run a deployment script, or interact with a dApp that requires HYPE for gas.
+</p>
+
+<p>
+The page is designed for action, not documentation. Developers can get HYPE, return to their terminal or dashboard, and continue testing contracts, transactions, and app behavior on HyperEVM Testnet.
+</p>
+
+<p>
+Cooldown limits, captcha checks, and request monitoring help keep the faucet available for real users instead of letting a few automated clients drain the supply.
+</p>
+
+</section>
+
+<section>
+
+<h2>What Can You Do With HYPE?</h2>
+
+<p>
+After receiving HYPE, you can send test transactions, pay HyperEVM gas, deploy Solidity contracts, approve test tokens, call smart contract functions, and validate dApp flows before production.
+</p>
+
+<p>
+HYPE lets you test the parts of an application that only appear when real wallet actions happen: signatures, transaction prompts, gas behavior, confirmations, explorer links, failed transactions, and retry flows.
+</p>
+
+<p>
+Because this is testnet HYPE, mistakes stay inside a testing environment and do not put real funds at risk.
+</p>
+
+</section>
+
+<section>
+
+<h2>HYPE for Smart Contract Testing</h2>
+
+<p>
+Solidity developers can use HyperEVM Testnet to deploy contracts, run scripts, verify contract interactions, and test how their code behaves with live RPC responses.
+</p>
+
+<p>
+Use HYPE as gas while you test constructor arguments, token logic, contract calls, event indexing, frontend reads, backend workers, and integration paths that depend on transaction execution.
+</p>
+
+<p>
+This makes the faucet useful for prototypes, QA passes, demos, and early product checks before a production release.
+</p>
+
+</section>
+
+<section>
+
+<h2>HYPE for Wallet Testing</h2>
+
+<p>
+HyperEVM Testnet works with EVM wallets such as MetaMask and other custom-network compatible wallets. Once your wallet is connected to the testnet, HYPE is used to pay gas for test actions.
+</p>
+
+<p>
+Wallet teams and application builders can use the faucet to test address input, balance display, transaction prompts, network switching, pending states, and explorer handoffs.
+</p>
+
+</section>
+
+<section>
+
+<h2>HYPE for dApp Development</h2>
+
+<p>
+A dApp is not fully tested until users can connect a wallet and submit transactions. Free HYPE gives builders the gas they need to check those flows on HyperEVM Testnet without using production assets.
+</p>
+
+<p>
+You can test minting, approvals, swaps, dashboards, contract reads, transaction retries, and user-facing error states with a wallet that behaves like it would in a real EVM environment.
+</p>
+
+</section>
+
+<section>
+
+<h2>Who Should Use This Faucet?</h2>
+
+<p>
+This faucet is for smart contract developers, frontend teams, wallet testers, QA engineers, dApp builders, ecosystem explorers, and Hyperliquid users who need HYPE for testnet activity.
+</p>
+
+<p>
+It is also helpful for beginners who want to learn how HyperEVM transactions work through a normal EVM wallet without buying tokens or bridging real funds.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Your HYPE Claim Failed</h2>
+
+<p><b>Cooldown active:</b> Your wallet may need to wait until the 60 minute cooldown ends before another claim.</p>
+
+<p><b>Captcha failed:</b> Refresh the page, complete captcha again, and submit a new request.</p>
+
+<p><b>Invalid address:</b> Use a valid public EVM wallet address that starts with 0x.</p>
+
+<p><b>Network mismatch:</b> Make sure your wallet is configured for HyperEVM Testnet when checking the received HYPE.</p>
+
+<p><b>Temporary delay:</b> Faucet queue load or RPC conditions may delay transaction delivery for a short time.</p>
+
+</section>
+
+<section>
+
+<h2>Common Hyperliquid Faucet Questions</h2>
+
+<div class="faq-item">
+<div class="faq-question">What is Hyperliquid Faucet?</div>
+<div class="faq-answer">
+<p>Hyperliquid Faucet is a service that sends free HYPE for HyperEVM Testnet so users can pay testnet gas and try wallet, contract, and dApp actions.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">What is HYPE?</div>
+<div class="faq-answer">
+<p>HYPE is the native gas token used on HyperEVM. On this page, the HYPE you claim is for testnet use only.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">What is HyperEVM Testnet?</div>
+<div class="faq-answer">
+<p>HyperEVM Testnet is the EVM-compatible testing environment for Hyperliquid where users can test transactions, contracts, wallets, and applications before production.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need mainnet funds?</div>
+<div class="faq-answer">
+<p>No. You only need a public EVM wallet address and captcha verification to claim testnet HYPE.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Can I use MetaMask?</div>
+<div class="faq-answer">
+<p>Yes. MetaMask and other EVM wallets that support custom networks can be used with HyperEVM Testnet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Can I deploy smart contracts?</div>
+<div class="faq-answer">
+<p>Yes. Use HYPE as testnet gas when deploying Solidity contracts or running deployment scripts on HyperEVM Testnet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Can I test dApps?</div>
+<div class="faq-answer">
+<p>Yes. HYPE can be used to test dApp transactions, wallet prompts, approvals, confirmations, and user flows on HyperEVM Testnet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Why was my request rejected?</div>
+<div class="faq-answer">
+<p>A request may be rejected because of cooldown limits, captcha failure, invalid address format, repeated requests, or temporary faucet limits.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Why is my transaction pending?</div>
+<div class="faq-answer">
+<p>Pending transactions can happen when the faucet queue is busy or the RPC is slower than usual. Wait a short time, then refresh your wallet or explorer view.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">How often can I claim?</div>
+<div class="faq-answer">
+<p>Each wallet can claim up to 10 times per day, with a 60 minute cooldown between successful claims.</p>
+</div>
+</div>
+
+</section>
+
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+
+</div>
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+
+</body-content>

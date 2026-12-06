@@ -1,0 +1,81 @@
+<head-content>
+<title>Guides | Learn Testnet and Web3 Basics | ZalalenA Faucet</title>
+<meta name="description" content="Learn practical Web3 and testnet basics with ZalalenA Faucet guides: wallets, networks, gas, explorers, EVM, Bitcoin UTXO, and non-EVM testnet workflows.">
+<meta name="keywords" content="testnet guides, Web3 wallet guide, EVM testnet guide, Bitcoin Testnet4 guide, blockchain explorer guide, ZalalenA Faucet guides">
+<link rel="canonical" href="https://faucet.zalalena.com/guides">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"ZalalenA Faucet Guides","description":"Learning guides for using Web3 testnets, wallets, explorers, and faucet tokens.","url":"https://faucet.zalalena.com/guides"}
+</script>
+</head-content>
+
+<div class="page page--guides">
+
+<main class="guides-page">
+  <section class="guides-hero">
+    <p class="guides-kicker">Learning Guides</p>
+    <h1>A practical starting point for testnets.</h1>
+    <p>Short notes on wallets, testnet gas, explorers, and the small details that make a first claim go smoothly. For a problem with a claim, use Help Center.</p>
+    <div class="guides-actions">
+      <a class="guides-button" href="/help-center">Open Help Center</a>
+      <a class="guides-button secondary" href="/">Browse faucets</a>
+    </div>
+  </section>
+
+  <section class="guides-section">
+    <div class="guides-heading">
+      <h2>Start with the essentials</h2>
+      <p>These are the things worth knowing before you send your first testnet transaction.</p>
+    </div>
+    <div class="guides-grid">
+      <article class="guides-card"><h3>Testnet vs mainnet</h3><p>Testnet tokens are for trying things safely. They have no monetary value and never move to mainnet.</p><a href="#testnet-basics">Read the note →</a></article>
+      <article class="guides-card"><h3>Wallet and address basics</h3><p>Use a public receiving address from the correct wallet and network. Keep every private secret private.</p><a href="#wallet-basics">Read the note →</a></article>
+      <article class="guides-card"><h3>Gas and transactions</h3><p>Native testnet tokens pay for blockchain actions. A wallet can take a moment to show a confirmed transfer.</p><a href="#transaction-basics">Read the note →</a></article>
+    </div>
+  </section>
+
+  <section class="guides-section" id="testnet-basics">
+    <div class="guides-heading"><h2>Testnet basics</h2><p>A testnet is a separate network where you can learn and test without using real funds.</p></div>
+    <div class="guides-steps">
+      <article class="guides-step"><h3>Separate network</h3><p>It has its own balance, transaction history, and explorer.</p></article>
+      <article class="guides-step"><h3>Test token</h3><p>Its native token pays for testnet activity. It is not an investment or a mainnet asset.</p></article>
+      <article class="guides-step"><h3>Familiar workflow</h3><p>You still sign transactions, pay gas, and wait for confirmation.</p></article>
+      <article class="guides-step"><h3>Good place to learn</h3><p>Use it to try a wallet, dApp, contract, or transaction flow before production.</p></article>
+    </div>
+    <div class="guides-note"><strong>Remember:</strong> a token stays on the network where it was issued. It cannot be converted to mainnet value through ZalalenA Faucet.</div>
+  </section>
+
+  <section class="guides-section" id="wallet-basics">
+    <div class="guides-heading"><h2>Wallet and address basics</h2><p>A wallet shows your public accounts and signs transactions. A faucet needs only the public receiving address.</p></div>
+    <details class="guides-details" open><summary>Public address vs private secret</summary><div><p>A public address is safe to paste into a faucet and can receive a transaction. A seed phrase, recovery phrase, private key, password, or secret key controls funds and must never be shared. If a person or site asks for a secret to send faucet tokens, stop immediately.</p></div></details>
+    <details class="guides-details"><summary>Why the same-looking address can still be wrong</summary><div><p>EVM, Aptos, Movement, and Starknet can all use an address beginning with <code>0x</code>, but they are different ecosystems. Select the target network before copying the address or checking a balance.</p></div></details>
+    <details class="guides-details"><summary>Non-EVM wallet models</summary><div><p>Bitcoin, Solana, Cosmos, Cardano, TON, and other non-EVM networks use their own address rules. See the <a href="/help-center#wallets">Help Center wallet guide</a> before you claim.</p></div></details>
+  </section>
+
+  <section class="guides-section" id="transaction-basics">
+    <div class="guides-heading"><h2>Transactions and explorers</h2><p>A successful claim creates or broadcasts a transaction. Your wallet and the blockchain do not always update at the same time.</p></div>
+    <div class="guides-grid">
+      <article class="guides-card"><span class="guides-icon">TX</span><h3>Broadcast</h3><p>The transaction is sent to the target network. It may be pending before a block confirms it.</p><a href="/help-center#after-claim">Track a transaction →</a></article>
+      <article class="guides-card"><span class="guides-icon">✓</span><h3>Confirmation</h3><p>The network has included the transaction. Your wallet may need another moment to refresh.</p><a href="/help-center#after-claim">Learn what to check →</a></article>
+      <article class="guides-card"><span class="guides-icon">⌕</span><h3>Explorer</h3><p>An explorer shows the transaction hash, recipient, amount, status, and network independently of your wallet.</p><a href="/help-center#after-claim">Use the explorer guide →</a></article>
+    </div>
+  </section>
+
+  <section class="guides-section">
+    <div class="guides-heading"><h2>Choose a starting network</h2><p>Start with the ecosystem that matches your project and wallet.</p></div>
+    <div class="guides-grid">
+      <article class="guides-card"><span class="guides-icon">EVM</span><h3>EVM testnets</h3><p>Try wallet switching, Solidity deployment, contract calls, and transaction status with a <code>0x</code> address.</p><a href="/sepolia">Open Ethereum Sepolia →</a></article>
+      <article class="guides-card"><span class="guides-icon">BTC</span><h3>Bitcoin Testnet4</h3><p>Learn about UTXOs, transaction IDs, mempool visibility, confirmations, and tBTC.</p><a href="/bitcoin">Open Bitcoin Testnet →</a></article>
+      <article class="guides-card"><span class="guides-icon">≋</span><h3>Non-EVM ecosystems</h3><p>Use the dedicated wallet and address format for Solana, TON, Cardano, Cosmos, Stellar, XRPL, and more.</p><a href="/help-center#wallets">Compare wallet formats →</a></article>
+    </div>
+  </section>
+
+  <section class="guides-footer">
+    <h2>Need operational help instead?</h2>
+    <p>For a failed claim, wallet-address format, reward policy, maintenance, security rule, or transaction tracking question, the Help Center has the current service guidance.</p>
+    <a class="guides-button" href="/help-center">Go to Help Center</a>
+  </section>
+</main>
+</div>

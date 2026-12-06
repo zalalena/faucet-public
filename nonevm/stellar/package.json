@@ -1,0 +1,26 @@
+{
+  "name": "zalalena-stellar-testnet-faucet",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test test/**/*.test.js",
+    "test:integration": "node test/stellar-testnet.integration.js",
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "description": "",
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.0.0",
+    "better-sqlite3": "^12.9.0",
+    "bip39": "^3.1.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "ed25519-hd-key": "^2.0.0",
+    "express": "^5.2.1",
+    "node-cron": "^4.2.1",
+    "node-fetch": "^2.7.0"
+  }
+}

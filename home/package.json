@@ -1,0 +1,9 @@
+{
+  "name": "zalalena-home",
+  "private": true,
+  "scripts": {
+    "sitemap": "node scripts/generate-sitemap.js",
+    "check": "node --check server.js"
+  },
+  "license": "MIT"
+}

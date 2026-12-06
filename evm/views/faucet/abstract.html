@@ -1,0 +1,434 @@
+<head-content>
+
+<title>Abstract Faucet | Claim Free Testnet ETH on Abstract Testnet</title>
+
+<meta name="description" content="Use the Abstract Faucet to claim free testnet ETH for Abstract smart accounts, consumer dApps, and EVM contracts. No login or wallet balance required.">
+<meta name="keywords" content="Abstract Testnet Faucet, Abstract Faucet, Abstract ETH Faucet, Abstract Sepolia Faucet, Free Abstract ETH, Claim Abstract Testnet ETH, Get Abstract ETH, Abstract Testnet ETH, Free Abstract Testnet Tokens, Request Abstract Testnet Tokens, Testnet Faucet, Smart Contract Testing, Wallet Testing, dApp Testing, No Login Faucet, No Wallet Balance Required, Instant Token Claim, Free Testnet Tokens, abstract faucet, faucet eth abstract, abstract sepolia, how to get free abstract eth, where to get abstract eth, zkSync testnet faucet, consumer crypto testnet">
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="Abstract Faucet | Claim Free ETH on Abstract Testnet">
+
+<meta property="og:description" content="Claim free ETH on Abstract Testnet from ZalalenA Faucet. No login or wallet balance required for smart accounts, contracts, and consumer dApps.">
+
+<meta property="og:type" content="website">
+
+<meta property="og:url" content="https://faucet.zalalena.com/abstract">
+
+<meta property="og:image" content="https://drive.zalalena.com/logo-abstract.png">
+
+<link rel="canonical" href="https://faucet.zalalena.com/abstract">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit" async defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Abstract Testnet Faucet",
+  "url": "https://faucet.zalalena.com/abstract",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "description": "ZalalenA Faucet provides free ETH for Abstract Testnet so developers, testers, learners, and ecosystem users can pay testnet gas for smart accounts, consumer dApps, and EVM contracts without login, wallet balance, or real assets.",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="{{ asset('/assets/faucet.css') }}">
+<link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+
+</head-content>
+
+<body-content>
+
+<div class="container">
+
+<img class="logo" src="https://drive.zalalena.com/logo-abstract.png" alt="Abstract Testnet Faucet no login testnet token claim logo" onerror="this.style.display='none'">
+
+<h1>Abstract Testnet Faucet</h1>
+
+<p class="subtitle">Abstract Faucet for Smart Accounts, Consumer Apps, and EVM Testing</p>
+
+<p class="micro-top">No login • No balance • Instant claim</p>
+
+<div id="faucet-status" class="network-status"></div>
+
+<div class="card">
+
+<div id="stats" class="stats">Loading stats...</div>
+
+<input id="wallet" placeholder="Enter your Abstract wallet address">
+
+<div class="captcha-box">
+<div class="h-captcha"
+id="claimCaptcha"
+data-sitekey="{{HCAPTCHA_SITEKEY}}"
+data-callback="setClaimToken"
+data-theme="dark"></div>
+</div>
+
+<button id="btn">Claim Free ETH on Abstract Testnet</button>
+
+</div>
+
+<div id="status" class="status"></div>
+
+<div class="community-comments" data-comments-network="abstract">
+  <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel">
+    <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+    <span class="comments-count" aria-live="polite"></span>
+  </button>
+
+  <div id="comments-panel" class="comments-panel" hidden>
+    <div class="comments-panel-head">
+      <p>Community</p>
+      <button class="comments-close" type="button" aria-label="Close comments">×</button>
+    </div>
+
+    <div class="comments-list" aria-live="polite"></div>
+
+    <div class="comments-compose">
+      <button class="comments-compose-toggle" type="button">Leave a message</button>
+
+      <form class="comments-form" hidden>
+        <label>
+          <span>Name</span>
+          <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+        </label>
+
+        <label>
+          <span>Email <small>(optional)</small></span>
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+          <em>Optional. Only used if we need to reply.</em>
+        </label>
+
+        <label>
+          <span>Message</span>
+          <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea>
+        </label>
+
+        <button class="comments-send" type="submit">Send</button>
+        <p class="comments-form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section>
+
+<div class="rules-card">
+  <h2>Abstract Faucet Rules</h2>
+  <ul>
+    <li>Each wallet can claim free ETH on Abstract Testnet up to <b>10 times per day</b></li>
+    <li>There is a <b>60 minute cooldown</b> between successful claims</li>
+    <li>Captcha verification is required before token delivery</li>
+    <li>The ETH distributed here is testnet gas only and has no monetary value</li>
+    <li>Spam, abuse, or automated draining may result in restriction</li>
+  </ul>
+</div>
+
+<p>
+These limits reserve faucet capacity for people who are actually testing an Abstract application. A clean public address and a completed captcha are all that is needed; never provide a seed phrase, private key, or wallet signature to receive test ETH.
+</p>
+
+<p>
+Abstract Testnet uses the same EVM-style address format as Ethereum. The balance belongs to the Abstract network, however, so it will not appear on Ethereum Sepolia or another chain just because the address is identical.
+</p>
+
+</section>
+
+<section>
+
+<h2>Abstract Testnet Network Settings</h2>
+
+<p><b>Network:</b> Abstract Testnet</p>
+<p><b>Chain ID:</b> 11124</p>
+<p><b>RPC URL:</b> https://api.testnet.abs.xyz</p>
+<p><b>Native gas token:</b> ETH</p>
+<p><b>Explorer:</b> https://sepolia.abscan.org</p>
+
+</section>
+
+<section>
+
+<h2>What Makes Abstract Different?</h2>
+
+<p>
+Abstract is an Ethereum-connected ZK Stack network designed around consumer applications. Its testnet is useful when a product needs familiar EVM contracts together with an experience that can be built around smart accounts, onboarding, and high-frequency app interactions.
+</p>
+
+<p>
+Use this environment to exercise the complete journey: create or connect a wallet, submit transactions, deploy Solidity contracts, inspect receipts, and validate the way a frontend handles low-fee network activity before exposing users to a production chain.
+</p>
+
+<p>
+ETH is the native testnet gas asset. Even if an app revolves around collectibles, social features, games, or embedded wallets, the account still needs ETH to publish state-changing transactions.
+</p>
+
+</section>
+
+<section>
+
+<h2>Good Tests to Run With Abstract ETH</h2>
+
+<p>
+Start with a small transfer to verify that your wallet has the correct network selected. Then test contract deployment, function calls, emitted events, and error handling through your normal toolchain.
+</p>
+
+<p>
+Teams can also test onboarding flows: an empty wallet receiving its first gas funds, a sponsored or unsponsored action, transaction-status messaging, and explorer links shown after confirmation.
+</p>
+
+<p>
+For app QA, test repeated actions and failed calls as well as happy paths. A testnet lets you learn how your interface responds without placing real funds at risk.
+</p>
+
+</section>
+
+<section>
+
+<h2>How to Claim ETH on Abstract Testnet</h2>
+
+<p>
+Copy the public address of the wallet you use for Abstract, paste it above, complete the captcha, and submit the claim. Keep the page open until the response confirms the request.
+</p>
+
+<p>
+After delivery, add or switch to Abstract Testnet in your wallet. Check the network name and Chain ID 11124 before looking for the balance. An explorer search for the same address can help confirm the transfer while a wallet is still refreshing.
+</p>
+
+</section>
+
+<section>
+
+<h2>Troubleshooting an Abstract Claim</h2>
+
+<p><b>Cooldown message:</b> A recent successful claim for that wallet must complete the 60-minute waiting period.</p>
+
+<p><b>ETH is missing:</b> Confirm that the wallet is showing Abstract Testnet, not Ethereum, Abstract mainnet, or a different L2.</p>
+
+<p><b>Invalid address:</b> Enter a public 0x EVM address. Never paste a recovery phrase or a private key.</p>
+
+<p><b>Captcha error:</b> Reload the page and perform the verification again before submitting.</p>
+
+<p><b>Delayed transaction:</b> The request may be queued briefly during peak faucet traffic. Refresh your wallet or inspect the address on the testnet explorer.</p>
+
+</section>
+
+<section>
+
+<h2>From Ethereum Tooling to Abstract</h2>
+
+<p>
+Abstract Testnet accepts the familiar Ethereum developer workflow. Configure an RPC endpoint in Foundry, Hardhat, ethers, viem, or a wallet, select chain 11124, and use an ETH-funded account to submit calls. The testnet is a practical staging environment for a codebase that needs to remain EVM-friendly while targeting Abstract.
+</p>
+
+<p>
+Keep environment variables separate from mainnet settings. A deployment address, nonce, and balance on Abstract Testnet are independent from addresses and balances on every other EVM network.
+</p>
+
+</section>
+
+<section>
+
+<h2>Safe Testnet Habits</h2>
+
+<p>
+Use disposable testing accounts when appropriate, label them clearly, and keep secrets outside browser forms. Store contract addresses with their network name so a frontend never points an Abstract Testnet user toward a contract deployed elsewhere.
+</p>
+
+<p>
+Before asking others to test your application, fund a new address from this faucet and repeat the onboarding flow. That is the fastest way to catch an unclear network switch, missing gas explanation, or broken transaction status.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why the Faucet Has Limits</h2>
+
+<p>
+A faucet balance is a shared development resource. Cooldowns and captchas reduce automated collection so an engineer debugging an integration can still obtain enough ETH for normal work. If you are doing high-volume testing, use a controlled test wallet and plan the required gas rather than repeatedly requesting small claims.
+</p>
+
+</section>
+
+<section>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq-item">
+<div class="faq-question">Is Abstract Testnet ETH real money?</div>
+<div class="faq-answer">
+<p>No. It is a test asset for gas on Abstract Testnet and has no monetary value.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Can I use an Ethereum address?</div>
+<div class="faq-answer">
+<p>Yes. Use a normal public EVM address, then select Abstract Testnet in the wallet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need an account on this site?</div>
+<div class="faq-answer">
+<p>No. The faucet asks only for a public address and captcha verification.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Why do consumer app tests need ETH?</div>
+<div class="faq-answer">
+<p>Contract calls and other state-changing activity consume network gas, including actions triggered through an app interface.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Can testnet activity guarantee rewards?</div>
+<div class="faq-answer">
+<p>No. Testnet usage is for technical testing and does not promise any airdrop or future benefit.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Which explorer should I use?</div>
+<div class="faq-answer">
+<p>Use the Abstract Testnet explorer at sepolia.abscan.org to inspect addresses and transactions.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Can I bridge this ETH to another chain?</div>
+<div class="faq-answer">
+<p>No. Faucet ETH is intended for Abstract Testnet activity only and should not be treated as transferable value.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">How long does delivery take?</div>
+<div class="faq-answer">
+<p>Most requests are sent in seconds, although network or faucet load can add a short delay.</p>
+</div>
+</div>
+
+</section>
+
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+
+</div>
+
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+
+</body-content>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z9P2V7QSZV">
+    </script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-Z9P2V7QSZV');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUI Faucet | Claim Free SUI on SUI Testnet</title>
+    <meta name="description" content="Request free SUI test coins for Move packages, wallets, object transactions, and practical dApp quality assurance on the public SUI Testnet.">
+    <meta name="keywords" content="SUI faucet, SUI Testnet, free SUI test coins, Move development, Sui wallet testing, Sui object model">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SUI Faucet | Claim Free SUI on SUI Testnet">
+    <meta property="og:description" content="Free test coins for Sui Move development, object transactions, wallet checks, and dApp QA.">
+    <meta property="og:url" content="https://faucet.zalalena.com/sui">
+    <meta property="og:image" content="https://drive.zalalena.com/logo-sui.png">
+    <meta property="og:site_name" content="ZalalenA Faucet">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SUI Faucet | Claim Free SUI on SUI Testnet">
+    <meta name="twitter:description" content="Free Sui test coins for Move development, wallets, and dApp QA.">
+    <meta name="twitter:image" content="https://drive.zalalena.com/logo-sui.png">
+    <link rel="canonical" href="https://faucet.zalalena.com/sui">
+    <link rel="icon" type="image/x-icon" href="https://faucet.zalalena.com/icon.ico">
+    <link rel="apple-touch-icon" href="https://faucet.zalalena.com/fav.png">
+    <link rel="shortcut icon" href="https://faucet.zalalena.com/icon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{NONEVM_CSS}}">
+    <link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+    <script src="https://js.hcaptcha.com/1/api.js" async defer>
+    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SUI Faucet","url":"https://faucet.zalalena.com/sui","applicationCategory":"DeveloperApplication","operatingSystem":"All","provider":{"@type":"Organization","name":"ZalalenA Faucet","url":"https://faucet.zalalena.com"},"description":"A free Sui test-coin service for Move development, object transactions, wallet testing, and dApp quality assurance.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+</head>
+<body>
+  {{HEADER}}
+  <div class="container">
+    <img class="logo" src="https://drive.zalalena.com/logo-sui.png" alt="SUI Testnet Faucet no login token claim logo">
+    <h1>SUI Testnet Faucet</h1>
+    <p class="subtitle">SUI Faucet for Move Smart Contract and dApp Testing</p>
+    <p class="micro-top">No login • No balance • Instant claim</p>
+    <div id="network-status" class="network-status">
+    </div>
+    <div class="card">
+      <div id="stats" class="stats">Loading stats...</div>
+      <input id="wallet" placeholder="Enter wallet address" autocomplete="off" spellcheck="false">
+      <div class="captcha-box">
+        <div class="h-captcha" id="claimCaptcha" data-sitekey="{{HCAPTCHA_SITEKEY}}" data-callback="setClaimToken" data-theme="dark">
+        </div>
+      </div>
+      <button id="btn">Claim Free SUI on SUI Testnet</button>
+    </div>
+    <div id="status" class="status">
+    </div>
+    <div class="community-comments" data-comments-network="sui">
+      <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel">
+        <span class="comments-icon-slot" aria-hidden="true">
+          <img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async">
+        </span>
+        <span class="comments-count" aria-live="polite">
+        </span>
+      </button>
+      <div id="comments-panel" class="comments-panel" hidden>
+        <div class="comments-panel-head">
+          <p>Community</p>
+          <button class="comments-close" type="button" aria-label="Close comments">×</button>
+        </div>
+        <div class="comments-list" aria-live="polite">
+        </div>
+        <div class="comments-compose">
+          <button class="comments-compose-toggle" type="button">Leave a message</button>
+          <form class="comments-form" hidden>
+            <label>
+              <span>Name</span>
+              <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+            </label>
+            <label>
+              <span>Email <small>(optional)</small>
+            </span>
+            <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+            <em>Optional. Only used if we need to reply.</em>
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note">
+            </textarea>
+          </label>
+          <button class="comments-send" type="submit">Send</button>
+          <p class="comments-form-status" aria-live="polite">
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <section>
+    <div class="rules-card">
+      <h2>Claim rules and safe use</h2>
+      <ul>
+        <li>One public wallet address may receive test coins up to <b>10 times per day</b>.</li>
+        <li>A successful request starts a <b>60-minute cooldown</b> for that address.</li>
+        <li>Complete the captcha before delivery; automated or abusive activity may be limited.</li>
+        <li>Coins issued here are for testing only, carry no monetary value, and are not mainnet SUI.</li>
+        <li>Only a public address is needed. Never share a seed phrase, private key, or recovery code.</li>
+      </ul>
+    </div>
+    <p>A <strong>SUI faucet</strong> is practical infrastructure for the first minutes of a build. It gives a new address enough test currency to pay transaction costs, so a developer can inspect the same journey a future user will see. Rate limits make that shared resource last for individual learners, teams, and automated QA environments.</p>
+    <p>The public <strong>SUI Testnet</strong> is a rehearsal space, not an investment venue. Its assets cannot be redeemed, sold as mainnet assets, or used outside the selected network. Treat them as disposable development fuel and keep all real funds, production credentials, and mainnet decisions separate from this workflow.</p>
+  </section>
+  <section>
+    <h2>Start with the address that will sign</h2>
+    <p>Open a Sui-compatible wallet, select the test network, copy its public address, and paste it above. Complete the captcha once, then wait for the status message. A <strong>SUI faucet</strong> request should be made to the address that will actually approve the next transaction; funding one account while an application connects to another creates a misleading “missing balance” problem.</p>
+    <p>After delivery, refresh the wallet or view the address in an explorer configured for <strong>SUI Testnet</strong>. Check both the address and the network selector before retrying. A mainnet view cannot display test coins, and requesting additional funds will not solve a wallet that is simply pointed at the wrong environment.</p>
+    <p>This careful first check establishes a clean baseline. Record the receiving address and the transaction digest if one is provided. Those non-secret details allow a teammate to reproduce an issue without access to a wallet or any sensitive recovery material.</p>
+  </section>
+  <section>
+    <h2>Why Sui development is object-based</h2>
+    <p>On Sui, coins, packages, NFTs, and much of an application's state are objects. Each object has an identifier, a version, and rules describing who may use it. The value from this <strong>SUI faucet</strong> becomes a gas coin object that a wallet or SDK can select when it builds a transaction.</p>
+    <p>This differs from treating a balance as one anonymous number. A reliable test should ask which gas object was selected, which package is being called, and whether the required object belongs to the signer. On <strong>SUI Testnet</strong>, those questions can be answered safely before a product touches a live network.</p>
+    <p>A successful funding request therefore proves only that gas is available. It does not make a package ID valid, grant ownership of an application object, or override a Move function's checks. Separating those concepts keeps debugging focused and makes product messages more useful for users.</p>
+  </section>
+  <section>
+    <h2>A practical Move package workflow</h2>
+    <p>Use the <strong>SUI faucet</strong> to fund a fresh test address, then publish a small Move package or choose an existing deployment. Save the resulting package ID in your project configuration. Package IDs are environment-specific: a value copied from another network is not repaired by adding more gas.</p>
+    <p>Next, call a read-only function if available and then execute the state-changing function your interface uses. Confirm that the SDK endpoint, wallet network, module name, function name, type arguments, and object inputs all refer to <strong>SUI Testnet</strong>. This sequence verifies configuration before you combine multiple operations in one transaction.</p>
+    <p>Finally, inspect transaction effects rather than stopping at a wallet approval prompt. Effects show whether objects were created, mutated, transferred, or deleted. That evidence tells you whether the Move logic succeeded and whether the UI is rendering the outcome from current chain data.</p>
+  </section>
+  <section>
+    <h2>Owned objects and shared objects need different tests</h2>
+    <p>An address-owned object is controlled by one account. A shared object is available to multiple participants, subject to the package's rules. Funding an address through a <strong>SUI faucet</strong> pays for execution; it does not turn the caller into an owner or give the caller permission to change shared state.</p>
+    <p>Build separate test cases for both paths. For an owned object, test the intended holder and an unrelated address. For a shared object, test the expected action, invalid input, and any concurrency-sensitive flow. The visibility and execution model on <strong>SUI Testnet</strong> makes it a useful place to observe how a client handles these distinctions.</p>
+    <p>Present clear errors in the interface. “Not authorized for this object” is far more helpful than implying that a user needs another faucet request. Good copy prevents needless retries and helps support teams distinguish a gas shortage from a permission failure.</p>
+  </section>
+  <section>
+    <h2>Test the complete wallet experience</h2>
+    <p>A mature <strong>SUI faucet</strong> workflow tests more than the happy path. Begin with a zero-balance address, request funds, connect the same account, approve a transaction, and refresh the result. Then repeat with a rejected signature, an invalid address, a disconnected wallet, and an intentionally incorrect network selection.</p>
+    <p>Also test timing. Wallet extensions, RPC providers, and indexers may update at different speeds. On <strong>SUI Testnet</strong>, the application should show a pending state, avoid presenting stale ownership data as final, and refresh chain information at the moment it matters. Never tell users a transaction has finished merely because the request was submitted.</p>
+    <p>These small scenarios reveal the friction that specifications often miss: unclear network labels, a disabled retry button, an old object reference, or a page that silently retains a previous account. Fixing them in testing protects both the first-time user and the support team.</p>
+  </section>
+  <section>
+    <h2>Diagnose transaction failures methodically</h2>
+    <p>If a transaction fails after a <strong>SUI faucet</strong> claim, inspect its actual inputs before requesting more coins. Confirm the selected gas coin is sufficient, the package ID belongs to the current environment, and the object IDs and type arguments match the function you intend to call. A Move abort is application feedback, not a funding error.</p>
+    <p>A stale mutable object is another common cause. An object may change after a transaction is prepared but before the user signs it. Reload the object, rebuild the transaction with the latest reference, and try again on <strong>SUI Testnet</strong>. Reusing an old payload repeatedly rarely produces a different result.</p>
+    <p>When asking for help, share a transaction digest, public address, the visible error, and the selected network. Do not send private keys, recovery phrases, screenshots containing secrets, or a wallet export. A good diagnostic trail is specific enough to investigate and safe enough to share.</p>
+  </section>
+  <section>
+    <h2>Use test coins responsibly in automated QA</h2>
+    <p>A <strong>SUI faucet</strong> can support continuous testing, but automation should respect cooldowns and request only what a scenario requires. Reuse a controlled test account where appropriate, budget the transactions in a suite, and stop immediately when a request is rejected. Retrying a claim in a tight loop is unreliable and harms availability for other builders.</p>
+    <p>For repeatable <strong>SUI Testnet</strong> checks, record the RPC endpoint, package ID, function, test wallet address, expected effects, and transaction digest. Keep test-only configuration out of production deployments. That separation prevents a release from accidentally calling a test package or displaying a test-network transaction to a mainnet user.</p>
+    <p>Teams should also add assertions around visible states: loading, wallet unavailable, insufficient gas, signature rejected, execution failed, and execution confirmed. The goal is not simply to make a transaction pass; it is to make every realistic outcome understandable.</p>
+  </section>
+  <section>
+    <h2>Security boundaries for every claim</h2>
+    <p>The <strong>SUI faucet</strong> only needs a public receiving address. It cannot legitimately require a wallet password, private key, seed phrase, remote-access session, or signature to send test coins. Any request for these items is a warning sign, regardless of how convincing the message or website appears.</p>
+    <p>Keep development and personal wallets separated when possible. Label the wallet clearly as <strong>SUI Testnet</strong>, use test-only accounts for demos, and verify the destination before publishing a package or transferring an object. These habits reduce the chance of mixing environments and make it easier to discard experimental state later.</p>
+    <p>Remember that a test chain is still a public system. Avoid placing customer data, proprietary documents, or secrets in transaction fields or object metadata. Testing should reproduce behavior with safe sample data, not expose information that was never meant to be public.</p>
+  </section>
+  <section>
+    <h2>Release checklist for Sui applications</h2>
+    <p>Before shipping a new integration, perform one final path from an empty account. Use the <strong>SUI faucet</strong>, verify the funded address, publish or select the intended package, execute the real user action, and inspect the final effects. This compact exercise confirms that setup documentation, wallet connection, gas handling, and the product flow agree.</p>
+    <p>Review the network, RPC URL, package ID, module and function names, object IDs, ownership assumptions, and UI status messages. Validate error handling for insufficient gas and invalid inputs, then test a deliberately rejected signature. A release candidate that survives those cases on <strong>SUI Testnet</strong> is much less likely to surprise its first users.</p>
+    <p>Keep the checklist alongside your code and update it when the contract interface changes. Clear, repeatable validation is the practical bridge between a working developer demo and software that other people can confidently use.</p>
+  </section>
+  <section>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item">
+      <div class="faq-question">Are the coins real SUI?</div>
+      <div class="faq-answer">
+        <p>No. They are test coins with no monetary value and cannot be used as mainnet SUI.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Why is my balance not visible?</div>
+      <div class="faq-answer">
+        <p>Refresh the wallet and make sure it shows the same public address on the Sui test network. Network or account mismatches are more common than failed delivery.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Can I claim without a login?</div>
+      <div class="faq-answer">
+        <p>Yes. Submit a public address and complete the captcha; never share wallet secrets.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Why did my Move call fail after funding?</div>
+      <div class="faq-answer">
+        <p>Check the package, function, object inputs, ownership, current object version, and transaction effects. Gas alone does not validate application logic.</p>
+      </div>
+    </div>
+  </section>
+  <div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+</div>
+{{FOOTER}}
+<script src="{{ asset('/assets/faucet.js') }}">
+</script>
+<script src="{{ asset('/assets/comments.js') }}">
+</script>
+</body>
+</html>

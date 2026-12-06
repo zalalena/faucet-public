@@ -1,0 +1,906 @@
+/* ================= HEADER ================= */
+
+.header{
+width:100%;
+background:#000;
+position:fixed;
+top:0;
+left:0;
+z-index:9999;
+}
+
+.header-spacer{
+height:64px;
+}
+
+.header .nav{
+max-width:980px;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:14px 20px;
+}
+
+.header .logo img{
+height:38px;
+}
+
+.header .menu-desktop{
+display:flex;
+gap:22px;
+align-items:center;
+}
+
+.header .menu-desktop a,
+.header .nav-faucets-btn{
+color:#9ca3af;
+font-size:13px;
+text-decoration:none;
+position:relative;
+transition:0.25s;
+}
+
+.header .nav-faucets-btn{
+display:inline-flex;
+align-items:center;
+gap:4px;
+padding:0;
+border:0;
+background:transparent;
+cursor:pointer;
+}
+
+.header .menu-desktop a:hover,
+.header .nav-faucets-btn:hover,
+.header .nav-faucets-btn[aria-expanded="true"]{
+color:#fff;
+}
+
+.header .menu-desktop a::after,
+.header .nav-faucets-btn::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-6px;
+width:0%;
+height:2px;
+background:#facc15;
+transition:0.25s;
+}
+
+.header .menu-desktop a:hover::after,
+.header .nav-faucets-btn:hover::after,
+.header .nav-faucets-btn[aria-expanded="true"]::after{
+width:100%;
+}
+
+.header .menu-desktop .donate-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:8px 16px;
+border:1px solid #facc15;
+border-radius:999px;
+background:transparent;
+color:#facc15;
+font-size:13px;
+font-weight:500;
+line-height:1;
+text-decoration:none;
+transition:all .25s ease;
+}
+
+.header .menu-desktop .donate-btn:hover{
+background:#facc15;
+border-color:#facc15;
+color:#000;
+}
+
+.header .menu-desktop .donate-btn::after{
+display:none;
+}
+
+.header .search-toggle{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:32px;
+height:32px;
+margin-left:14px;
+padding:0;
+border:0;
+background:transparent;
+color:#fff;
+cursor:pointer;
+transition:color .2s ease;
+}
+
+.header .search-toggle:hover,
+.header .search-toggle:focus-visible{
+color:#facc15;
+outline:none;
+}
+
+.header .search-toggle svg{
+width:28px;
+height:28px;
+fill:none;
+stroke:currentColor;
+stroke-linecap:round;
+stroke-width:2;
+}
+
+.search-input-wrap svg{
+width:18px;
+height:18px;
+fill:none;
+stroke:currentColor;
+stroke-linecap:round;
+stroke-width:2;
+flex-shrink:0;
+}
+
+.header .hamburger{
+display:none;
+flex-direction:column;
+gap:5px;
+cursor:pointer;
+}
+
+/* ================= SEPARATE FAUCET PANEL ================= */
+
+.faucet-drawer-backdrop{
+position:fixed;
+inset:0;
+display:flex;
+align-items:flex-start;
+justify-content:center;
+padding:76px 20px 24px;
+background:rgba(0,0,0,.75);
+z-index:10001;
+}
+
+.faucet-drawer-backdrop[hidden]{
+display:none;
+}
+
+.faucet-drawer{
+width:min(840px,100%);
+max-height:calc(100dvh - 100px);
+display:flex;
+flex-direction:column;
+min-height:0;
+padding:16px 18px 18px;
+border:1px solid #222;
+border-radius:12px;
+background:#111;
+}
+
+.faucet-drawer-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+padding-bottom:12px;
+border-bottom:1px solid #222;
+flex-shrink:0;
+}
+
+.faucet-drawer-title{
+display:block;
+color:#fff;
+font-size:15px;
+font-weight:600;
+line-height:1.3;
+}
+
+.faucet-drawer-sub{
+display:block;
+margin-top:2px;
+color:#9ca3af;
+font-size:12px;
+line-height:1.3;
+}
+
+.faucet-drawer-close{
+width:28px;
+height:28px;
+padding:0;
+border:0;
+background:transparent;
+color:#9ca3af;
+font-size:22px;
+line-height:1;
+cursor:pointer;
+flex-shrink:0;
+}
+
+.faucet-drawer-close:hover,
+.faucet-drawer-close:focus-visible{
+color:#fff;
+outline:none;
+}
+
+.faucet-filter-bar{
+display:flex;
+align-items:center;
+gap:8px;
+padding:12px 0;
+min-height:56px;
+flex-shrink:0;
+overflow-x:auto;
+scrollbar-width:none;
+}
+
+.faucet-filter-bar::-webkit-scrollbar{
+display:none;
+}
+
+.faucet-chip{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+padding:7px 14px;
+border:1px solid #2a2a2a;
+border-radius:999px;
+background:#181818;
+color:#9ca3af;
+font-size:12px;
+font-weight:500;
+line-height:1.2;
+white-space:nowrap;
+cursor:pointer;
+transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+
+.faucet-chip:hover{
+color:#fff;
+border-color:#444;
+}
+
+.faucet-chip.active{
+background:#facc15;
+border-color:#facc15;
+color:#000;
+}
+
+.faucet-network-grid{
+flex:1;
+min-height:0;
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+grid-auto-rows:max-content;
+align-content:start;
+gap:8px;
+overflow-y:auto;
+overscroll-behavior:contain;
+padding-right:4px;
+padding-bottom:16px;
+}
+
+.faucet-item-card{
+display:flex;
+align-items:center;
+gap:10px;
+padding:10px 12px;
+background:#141414;
+border:1px solid #242424;
+border-radius:10px;
+color:#d1d5db;
+font-size:13px;
+text-decoration:none;
+transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+
+.faucet-item-card:hover,
+.faucet-item-card:focus-visible{
+background:#1a1a1a;
+border-color:#facc15;
+color:#fff;
+outline:none;
+}
+
+.faucet-item-logo{
+width:20px;
+height:20px;
+object-fit:contain;
+flex-shrink:0;
+border-radius:4px;
+}
+
+.faucet-item-name{
+flex:1;
+min-width:0;
+font-size:13px;
+line-height:1.35;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+
+.faucet-network-grid::-webkit-scrollbar{
+width:5px;
+}
+
+.faucet-network-grid::-webkit-scrollbar-track{
+background:#111;
+}
+
+.faucet-network-grid::-webkit-scrollbar-thumb{
+background:#333;
+border-radius:999px;
+}
+
+.faucet-network-grid::-webkit-scrollbar-thumb:hover{
+background:#facc15;
+}
+
+/* ================= SEARCH DIALOG ================= */
+
+.search-dialog{
+position:fixed;
+inset:0;
+display:flex;
+align-items:flex-start;
+justify-content:center;
+padding:76px 20px 20px;
+background:rgba(0,0,0,.6);
+z-index:10000;
+}
+
+.search-dialog[hidden]{
+display:none;
+}
+
+.search-panel{
+width:min(480px,100%);
+max-height:calc(100dvh - 96px);
+overflow:auto;
+padding:12px;
+border:1px solid #222;
+border-radius:10px;
+background:#111;
+}
+
+.search-panel-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:14px;
+color:#9ca3af;
+font-size:13px;
+font-weight:400;
+}
+
+.search-close{
+width:24px;
+height:24px;
+padding:0;
+border:0;
+background:transparent;
+color:#9ca3af;
+font-size:22px;
+line-height:1;
+cursor:pointer;
+}
+
+.search-close:hover,
+.search-close:focus-visible{
+color:#fff;
+outline:none;
+}
+
+.search-input-wrap{
+display:flex;
+align-items:center;
+gap:10px;
+padding:0 12px;
+border:1px solid #222;
+border-radius:8px;
+color:#9ca3af;
+background:#0b0b0b;
+}
+
+.search-input-wrap:focus-within{
+border-color:#facc15;
+color:#facc15;
+}
+
+.search-input-wrap input{
+width:100%;
+min-width:0;
+padding:13px 0;
+border:0;
+outline:0;
+background:transparent;
+color:#fff;
+font:inherit;
+}
+
+.search-input-wrap input::placeholder{
+color:#6b7280;
+}
+
+/* Styling Tombol Sampah Hapus */
+.search-clear{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:28px;
+height:28px;
+padding:0;
+border:0;
+background:transparent;
+color:#9ca3af;
+cursor:pointer;
+flex-shrink:0;
+transition:color .2s ease;
+}
+
+.search-clear[hidden]{
+display:none;
+}
+
+.search-clear:hover,
+.search-clear:focus-visible{
+color:#ef4444;
+outline:none;
+}
+
+.search-clear svg{
+width:16px;
+height:16px;
+fill:none;
+stroke:currentColor;
+stroke-linecap:round;
+stroke-linejoin:round;
+stroke-width:2;
+}
+
+/* Hasil Pencarian, Logo & Ikon Panah Miring (↗) */
+.search-results{
+max-height:50vh;
+margin-top:8px;
+overflow-y:auto;
+}
+
+.search-results a{
+display:flex;
+align-items:center;
+justify-content:flex-start;
+gap:8px;
+padding:10px 12px;
+border-radius:6px;
+color:#d1d5db;
+font-size:13px;
+text-decoration:none;
+transition:background .2s ease,color .2s ease;
+}
+
+.search-results a:hover,
+.search-results a:focus-visible{
+background:#1a1a1a;
+color:#fff;
+outline:none;
+}
+
+.search-results .faucet-item-logo{
+width:18px;
+height:18px;
+}
+
+.search-result-name{
+min-width:0;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+
+.search-result-icon{
+width:14px;
+height:14px;
+flex-shrink:0;
+fill:none;
+stroke:currentColor;
+stroke-linecap:round;
+stroke-linejoin:round;
+stroke-width:2;
+color:#facc15;
+transition:transform .2s ease,opacity .2s ease;
+}
+
+.search-results a:hover .search-result-icon,
+.search-results a:focus-visible .search-result-icon{
+transform:translate(2px,-2px);
+opacity:0.9;
+}
+
+.search-empty{
+margin:12px;
+color:#9ca3af;
+font-size:13px;
+}
+
+/* ================= HAMBURGER & MOBILE MENU ================= */
+
+.header .hamburger span{
+width:26px;
+height:3px;
+background:#fff;
+border-radius:2px;
+transition:0.3s ease;
+}
+
+.header .hamburger.active span:nth-child(1){
+transform:rotate(45deg) translate(5px,5px);
+}
+
+.header .hamburger.active span:nth-child(2){
+opacity:0;
+}
+
+.header .hamburger.active span:nth-child(3){
+transform:rotate(-45deg) translate(6px,-6px);
+}
+
+.header .menu-mobile{
+display:none;
+position:absolute;
+top:64px;
+right:14px;
+background:#111;
+border:1px solid #222;
+border-radius:10px;
+width:205px;
+max-height:80dvh;
+overflow-y:auto;
+z-index:9999;
+}
+
+.header .menu-mobile a,
+.header .mobile-faucets-trigger{
+display:block;
+width:100%;
+padding:15px 12px;
+color:#9ca3af;
+font-size:13px;
+text-align:center;
+text-decoration:none;
+transition:0.25s;
+}
+
+.header .mobile-faucets-trigger{
+border:0;
+border-top:1px solid #222;
+background:transparent;
+cursor:pointer;
+}
+
+.header .menu-mobile a:hover,
+.header .mobile-faucets-trigger:hover{
+background:#1a1a1a;
+color:#fff;
+}
+
+.header .menu-mobile.show{
+display:block;
+}
+
+.mobile-main-menu{
+display:block;
+}
+
+.mobile-footer-menu{
+margin-top:6px;
+padding-top:6px;
+border-top:1px solid #222;
+}
+
+.mobile-footer-menu a{
+display:block;
+}
+
+.donate-mobile{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+margin:8px 12px;
+padding:10px 12px;
+border:none;
+border-radius:0;
+background:transparent;
+color:#facc15;
+font-size:13px;
+font-weight:500;
+line-height:1;
+text-align:center;
+transition:all .25s ease;
+}
+
+.donate-mobile:hover{
+background:transparent;
+color:#facc15;
+opacity:0.85;
+}
+
+.header .menu-mobile .donate-mobile{
+display:flex;
+width:max-content;
+margin:8px auto;
+color:#facc15;
+}
+
+.header .menu-mobile .donate-mobile:hover{
+background:transparent;
+color:#facc15;
+opacity:0.85;
+}
+
+@media(max-width:900px) and (min-width:769px){
+  .faucet-network-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:768px){
+  .header .menu-desktop{
+    display:none;
+  }
+  .header .hamburger{
+    display:flex;
+  }
+  .header .search-toggle{
+    margin-left:auto;
+    margin-right:14px;
+  }
+  .header .menu-mobile{
+    width:205px;
+    right:14px;
+  }
+  .faucet-drawer-backdrop{
+    padding:64px 12px 12px;
+  }
+  .faucet-drawer{
+    width:100%;
+    height:calc(100dvh - 76px);
+    max-height:calc(100dvh - 76px);
+    min-height:0;
+    padding:14px;
+    border-radius:12px;
+  }
+  .faucet-network-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  .faucet-item-card{
+    gap:8px;
+    padding:10px;
+  }
+  .faucet-item-logo{
+    width:18px;
+    height:18px;
+  }
+  .faucet-item-name{
+    font-size:12px;
+  }
+  .search-dialog{
+    padding:68px 14px 14px;
+  }
+  .search-panel{
+    max-height:calc(100dvh - 82px);
+  }
+}
+
+.footer{
+width:100%;
+margin-top:70px;
+}
+
+.footer-main{
+background:#000;
+text-align:center;
+padding:40px 20px 30px;
+}
+
+.footer-menu{
+margin-bottom:24px;
+font-size:13px;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:8px;
+}
+
+.footer-menu a{
+color:#9ca3af;
+text-decoration:none;
+transition:0.25s;
+}
+
+.footer-menu a:hover{
+color:#fff;
+}
+
+.footer-logo{
+width:34px;
+margin:0 auto 12px;
+display:block;
+}
+
+.footer-title{
+font-size:14px;
+margin-bottom:4px;
+}
+
+.footer-title a{
+color:#fff;
+text-decoration:none;
+}
+
+.footer-tagline{
+color:#9ca3af;
+font-size:11px;
+margin-bottom:8px;
+}
+
+.footer-supported{
+color:#6b7280;
+font-size:10px;
+font-style:italic;
+}
+
+.footer-bottom{
+background:#0b0b0b;
+text-align:center;
+padding:18px 10px;
+}
+
+.copyright{
+color:#9ca3af;
+font-size:13px;
+}
+
+.precision{
+color:#6b7280;
+font-size:11px;
+}
+
+.precision,
+.precision a,
+.footer-supported,
+.footer-supported a{
+color:#6b7280;
+text-decoration:none;
+}
+
+.precision a:hover,
+.footer-supported a:hover{
+opacity:0.8;
+}
+
+#gate{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:none;
+align-items:center;
+justify-content:center;
+z-index:2147483647;
+pointer-events:auto;
+background:rgba(0,0,0,0.65);
+}
+
+#gate .verify-root{
+background:#000;
+padding:24px 18px;
+border-radius:14px;
+border:2px solid rgba(255,255,255,0.6);
+max-width:360px;
+width:94%;
+box-sizing:border-box;
+text-align:center;
+box-shadow:0 0 25px rgba(0,0,0,0.6),0 0 8px rgba(255,255,255,0.08);
+}
+
+#gate .clock{
+width:80px;
+height:80px;
+border:1px solid rgba(255,255,255,0.6);
+border-radius:50%;
+position:relative;
+margin:0 auto 20px;
+}
+
+#gate .hand{
+position:absolute;
+bottom:50%;
+left:50%;
+transform-origin:bottom;
+}
+
+#gate .hour{width:2px;height:20px;background:#facc15;}
+#gate .minute{width:2px;height:28px;background:#ffffff;}
+#gate .second{width:1px;height:34px;background:#ef4444;}
+
+#gate .clock::after{
+content:"";
+position:absolute;
+width:4px;
+height:4px;
+background:#ffffff;
+border-radius:50%;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+#gate .title{
+font-size:15px;
+margin-bottom:10px;
+color:#fff;
+}
+
+#gate .subtitle{
+font-size:12px;
+color:#9ca3af;
+margin-bottom:18px;
+}
+
+#gate .turnstile-wrap{
+margin:18px 0;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:78px;
+width:100%;
+max-width:100%;
+overflow:hidden;
+position:relative;
+}
+
+#gate .turnstile-wrap iframe{
+max-width:100% !important;
+}
+
+#gate .gate-captcha-loading{
+display:none;
+width:32px;
+height:32px;
+align-items:center;
+justify-content:center;
+}
+
+#gate .turnstile-wrap.is-loading .gate-captcha-loading{
+display:flex;
+}
+
+#gate .gate-captcha-loading span{
+width:18px;
+height:18px;
+border:2px solid rgba(250,204,21,0.25);
+border-top-color:#facc15;
+border-radius:50%;
+animation:gateCaptchaSpin 0.8s linear infinite;
+}
+
+@keyframes gateCaptchaSpin{
+to{transform:rotate(360deg);}
+}
+
+@media (max-width:360px){
+#gate .turnstile-wrap > div,
+#gate .turnstile-wrap iframe{
+transform:scale(0.9);
+transform-origin:center center;
+}
+}
+
+#gate .desc{
+font-size:11px;
+color:#facc15;
+margin-top:10px;
+}

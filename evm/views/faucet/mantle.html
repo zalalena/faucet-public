@@ -1,0 +1,498 @@
+<head-content>
+
+<title>Mantle Sepolia Faucet | Claim Free MNT on Mantle Testnet</title>
+
+<meta name="description" content="Claim free MNT on Mantle Sepolia Testnet from ZalalenA Faucet. No login or wallet balance required for modular L2 and dApp testing.">
+<meta name="keywords" content="Mantle Faucet, Mantle Testnet, Mantle Sepolia, Mantle Sepolia Faucet, Free Mantle Sepolia MNT, Claim Mantle Sepolia MNT, Get Mantle Sepolia MNT, Mantle Testnet MNT, Free Mantle Testnet Tokens, Request Mantle Testnet Tokens, Mantle Sepolia Testnet, Modular L2 Faucet, Testnet Faucet, Blockchain Testing, Smart Contract Testing, Wallet Testing, dApp Testing, No Login Faucet, No Wallet Balance Required, Instant Token Claim, Free Testnet Tokens">
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="Mantle Sepolia Faucet | Claim Free MNT on Mantle Sepolia Testnet">
+
+<meta property="og:description" content="Claim free MNT on Mantle Sepolia Testnet from ZalalenA Faucet. No login or wallet balance required for modular L2 and dApp testing.">
+
+<meta property="og:type" content="website">
+
+<meta property="og:url" content="https://faucet.zalalena.com/mantle">
+
+<meta property="og:image" content="https://drive.zalalena.com/logo-mantle.png">
+
+<link rel="canonical" href="https://faucet.zalalena.com/mantle">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit" async defer></script>
+
+<!-- SCHEMA: WEB APPLICATION -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Mantle Sepolia Faucet",
+  "url": "https://faucet.zalalena.com/mantle",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "description": "ZalalenA Faucet provides free MNT for Mantle Sepolia Testnet so developers, testers, learners, and ecosystem users can pay modular Layer 2 gas, try rollup transactions, and explore Mantle without login, wallet balance, or real assets.",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="{{ asset('/assets/faucet.css') }}">
+<link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+
+</head-content>
+
+<body-content>
+
+<div class="container">
+
+<img class="logo" src="https://drive.zalalena.com/logo-mantle.png" alt="Mantle Sepolia Faucet no login testnet token claim logo">
+
+<h1>Mantle Sepolia Faucet</h1>
+
+<p class="subtitle">Claim Free MNT for Modular Layer 2 Testing on Sepolia</p>
+
+<p class="micro-top">No login • No balance • Instant claim</p>
+
+<div id="faucet-status" class="network-status"></div>
+
+<div class="card">
+
+<div id="stats" class="stats">Loading stats...</div>
+
+<input id="wallet" placeholder="Enter wallet address">
+
+<div class="captcha-box">
+<div class="h-captcha"
+id="claimCaptcha"
+data-sitekey="{{HCAPTCHA_SITEKEY}}"
+data-callback="setClaimToken"
+data-theme="dark"></div>
+</div>
+
+<button id="btn">Claim Free Mantle Sepolia MNT</button>
+
+</div>
+
+<div id="status" class="status"></div>
+<div class="community-comments" data-comments-network="mantle">
+  <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel-mantle">
+    <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+    <span class="comments-count" aria-live="polite"></span>
+  </button>
+
+  <div id="comments-panel-mantle" class="comments-panel" hidden>
+    <div class="comments-panel-head">
+      <p>Community</p>
+      <button class="comments-close" type="button" aria-label="Close comments">×</button>
+    </div>
+
+    <div class="comments-list" aria-live="polite"></div>
+
+    <div class="comments-compose">
+      <button class="comments-compose-toggle" type="button">Leave a message</button>
+
+      <form class="comments-form" hidden>
+        <label>
+          <span>Name</span>
+          <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+        </label>
+
+        <label>
+          <span>Email <small>(optional)</small></span>
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+          <em>Optional. Only used if we need to reply.</em>
+        </label>
+
+        <label>
+          <span>Message</span>
+          <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea>
+        </label>
+
+        <button class="comments-send" type="submit">Send</button>
+        <p class="comments-form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section>
+
+<div class="rules-card">
+  <h2>Mantle Faucet Rules</h2>
+  <ul>
+    <li>Each wallet can claim free MNT on Mantle Sepolia up to <b>10 times per day</b></li>
+    <li>There is a <b>60 minute cooldown</b> between successful claims</li>
+    <li>Captcha verification is required before token delivery</li>
+    <li>The MNT distributed here is testnet gas only and has no monetary value</li>
+    <li>Spam, abuse, or automated draining may result in restriction</li>
+  </ul>
+</div>
+
+<p>
+These rules help keep the faucet available for more users. The goal is simple: make Mantle testnet gas easy to access while keeping distribution fair.
+</p>
+
+<p>
+You do not need to create an account, connect a social profile, share a private key, or hold any wallet balance before claiming. A public EVM wallet address and captcha verification are enough.
+</p>
+
+</section>
+
+<section>
+
+<h2>What Makes Mantle Sepolia Unique?</h2>
+
+<p>
+Mantle Sepolia Testnet serves as the experimental testing environment for Mantle, a high-performance Ethereum Layer 2 scaling solution. Mantle distinguishes itself through a unique modular architecture that combines optimistic rollup technology with a decoupled data availability layer, drastically cutting transaction costs while retaining robust Ethereum security.
+</p>
+
+<p>
+Unlike many traditional L2 networks that use ETH as their exclusive gas token, Mantle utilizes its native token (MNT) to power transaction fees across its network. This modular design gives developers unprecedented flexibility and scale.
+</p>
+
+<p>
+The Sepolia testnet environment allows builders, developers, and community members to test smart contracts, interact with modular dApps, and experience high-speed transaction execution safely without spending real-world assets.
+</p>
+
+</section>
+
+<section>
+
+<h2>What is a Mantle Sepolia Faucet?</h2>
+
+<p>
+A Mantle Sepolia faucet is an automated utility service designed to send free testnet MNT tokens directly to your web3 wallet address. The faucet itself acts as a gateway, supplying the necessary gas tokens to execute transactions on the network.
+</p>
+
+<p>
+Every deployment, token transfer, or smart contract interaction on Mantle requires MNT for gas fees. Without testnet tokens, your wallet cannot initiate operations on the network.
+</p>
+
+<p>
+ZalalenA Faucet streamlines this process by supplying test tokens instantly, enabling you to test features on Mantle Sepolia without complex bridging or initial asset requirements.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Use ZalalenA Faucet?</h2>
+
+<p>
+Our platform is built to provide the most direct and frictionless path to obtaining testnet gas. You can open the page, enter your wallet address, pass a quick security check, and receive test funds immediately.
+</p>
+
+<p>
+It is built to support a wide range of web3 users—from developers deploying modular architecture contracts to learners exploring Layer 2 rollups and community members participating in ecosystem activities.
+</p>
+
+<p>
+Built-in security features such as hCaptcha protection and cooldown timers prevent bot exploitation, ensuring a stable pool of tokens remains accessible to all human users.
+</p>
+
+</section>
+
+<section>
+
+<h2>How to Claim Free Mantle Sepolia MNT</h2>
+
+<p>
+Input your Mantle Sepolia wallet address, complete the hCaptcha verification challenge, and click the claim button. Once verified, the system transfers free testnet MNT straight to your wallet.
+</p>
+
+<p>
+Once the funds arrive, you can use them to pay network gas fees across Mantle Sepolia Testnet. These tokens are purely for testing and development purposes and carry no financial market value.
+</p>
+
+<p>
+You are free to experiment with dApps, test contract execution, or explore the modular capabilities of the network right away.
+</p>
+
+</section>
+
+<section>
+
+<h2>What Can You Do After Receiving Mantle Sepolia MNT?</h2>
+
+<p>
+With testnet MNT in your balance, you can freely explore the Mantle ecosystem. Common use cases include deploying smart contracts, testing modular data availability features, interacting with DeFi protocols, executing cross-chain tests, or experiencing high-speed transaction settlements.
+</p>
+
+<p>
+Developers can thoroughly test application behaviors under various conditions, ensuring everything runs smoothly before pushing code to production networks.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Your Mantle Sepolia MNT Claim Failed</h2>
+
+<p><b>Cooldown active:</b> Your wallet must wait for the 60 minute cooldown period to expire before submitting another request.</p>
+
+<p><b>Captcha failed:</b> Refresh the interface and complete the verification puzzle again.</p>
+
+<p><b>Invalid address:</b> Confirm that you have inputted a proper, valid EVM wallet address.</p>
+
+<p><b>Wrong network selected:</b> Ensure your wallet network toggle points to Mantle Sepolia Testnet and not Mantle Mainnet or Ethereum.</p>
+
+<p><b>Temporary delay:</b> High platform volume or unexpected network traffic can occasionally cause slight queue processing lags.</p>
+
+</section>
+
+<section>
+
+<h2>Are Mantle Sepolia Testnet Tokens Free?</h2>
+
+<p>
+Yes. The MNT tokens provided via ZalalenA Faucet are entirely free to claim and use for network evaluations. They are test assets with zero cash value and cannot be bridged to mainnet exchanges.
+</p>
+
+<p>
+Providing free test tokens helps remove financial barriers for anyone wanting to build, learn, or interact with Mantle's modular ecosystem.
+</p>
+
+</section>
+
+<section>
+
+<h2>Why Does the Faucet Use Cooldown?</h2>
+
+<p>
+Cooldown limits ensure that resources are distributed fairly across the global community. Without these rules, automated scripts could drain the pool instantly, leaving real users without gas.
+</p>
+
+<p>
+The cooldown duration is balanced to protect community access without hindering routine developer testing workflows throughout the day.
+</p>
+
+</section>
+
+<section>
+
+<h2>How Long Does Delivery Take?</h2>
+
+<p>
+Most claims process and show up in your wallet within a few seconds. Delivery duration can occasionally fluctuate if the network experiences heavy public congestion.
+</p>
+
+<p>
+If your balance does not update instantly, refresh your wallet extension and ensure you are viewing the correct network chain.
+</p>
+
+</section>
+
+<section>
+
+<h2>Common Mantle Sepolia Faucet Errors</h2>
+
+<p><b>Balance not visible:</b> Verify your wallet is displaying Mantle Sepolia Testnet instead of other chains.</p>
+
+<p><b>Request rejected:</b> Check cooldown status, verify your input address, and clear the captcha test again.</p>
+
+<p><b>Token not delivered yet:</b> Allow a brief moment for the node network to process and update your balance view.</p>
+
+<p><b>Wrong address:</b> Use your standard public EVM address, avoiding private keys or incompatible network formats.</p>
+
+</section>
+
+<section>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq-item">
+<div class="faq-question">What is a Mantle Sepolia faucet?</div>
+<div class="faq-answer">
+<p>A Mantle Sepolia faucet is a tool that distributes free testnet MNT tokens for testing applications on Mantle's Layer 2 network, such as ZalalenA Faucet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Why do I need MNT on this testnet?</div>
+<div class="faq-answer">
+<p>You need MNT to pay for gas fees when executing transactions and interacting with smart contracts on Mantle Sepolia.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Is the MNT real?</div>
+<div class="faq-answer">
+<p>No. These are simulated testnet tokens with no financial value and cannot be used on mainnet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need login to claim?</div>
+<div class="faq-answer">
+<p>No. You only need a public EVM wallet address and a valid captcha verification.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need wallet balance before claiming?</div>
+<div class="faq-answer">
+<p>No. A brand new wallet with zero funds can successfully collect tokens from the faucet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">How often can I claim?</div>
+<div class="faq-answer">
+<p>Each wallet can claim up to 10 times per day, with a 60 minute cooldown interval between successful requests.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Why was my claim rejected?</div>
+<div class="faq-answer">
+<p>Claims may be rejected due to active cooldown timers, captcha check failures, malformed addresses, or system rate limits.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Which wallet can I use?</div>
+<div class="faq-answer">
+<p>You can use any standard EVM-compatible wallet configured to support Mantle Sepolia Testnet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Can I use it for airdrops?</div>
+<div class="faq-answer">
+<p>You can use it to explore supported platform features, but testnet usage does not guarantee any mainnet airdrop distribution.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Is it safe to use?</div>
+<div class="faq-answer">
+<p>Yes. Only your public wallet address is required. Never disclose your private keys or backup seed phrases.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">What can I do after receiving the tokens?</div>
+<div class="faq-answer">
+<p>You can execute test transactions, deploy smart contracts, interact with modular dApps, and explore Mantle Sepolia network operations.</p>
+</div>
+</div>
+
+</section>
+
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+
+</div>
+
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+
+</body-content>

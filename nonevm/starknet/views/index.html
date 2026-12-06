@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z9P2V7QSZV"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-Z9P2V7QSZV');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starknet Faucet | Claim Free STRK on Starknet Sepolia</title>
+<meta name="description" content="Free STRK on Starknet Sepolia for Cairo contracts, account transactions, wallet testing, and dApp development. No login or balance required.">
+<meta name="keywords" content="Starknet Faucet, Starknet Sepolia, Starknet Sepolia Faucet, Starknet testnet STRK, Free Starknet STRK, Cairo testnet, Argent X, Braavos, No Login Faucet, No Wallet Balance Required, Instant Token Claim">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Starknet Faucet | Claim Free STRK on Starknet Sepolia">
+<meta property="og:description" content="Claim free STRK testnet tokens for Cairo development, account transactions, wallet QA, and dApp testing—no login or existing balance required.">
+<meta property="og:url" content="https://faucet.zalalena.com/starknet">
+<meta property="og:image" content="https://drive.zalalena.com/logo-starknet.png">
+<meta property="og:site_name" content="ZalalenA Faucet">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Starknet Faucet | Claim Free STRK on Starknet Sepolia">
+<meta name="twitter:description" content="Claim free STRK testnet tokens for Cairo development, account transactions, wallet QA, and dApp testing—no login or existing balance required.">
+<meta name="twitter:image" content="https://drive.zalalena.com/logo-starknet.png">
+<link rel="canonical" href="https://faucet.zalalena.com/starknet">
+<link rel="icon" type="image/x-icon" href="https://faucet.zalalena.com/icon.ico">
+<link rel="apple-touch-icon" href="https://faucet.zalalena.com/fav.png">
+<link rel="shortcut icon" href="https://faucet.zalalena.com/icon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{NONEVM_CSS}}">
+<link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Starknet Faucet",
+  "url":"https://faucet.zalalena.com/starknet",
+  "applicationCategory":"DeveloperApplication",
+  "operatingSystem":"All",
+  "brand":{"@type":"Brand","name":"ZalalenA Faucet"},
+  "provider":{"@type":"Organization","name":"ZalalenA Faucet","url":"https://faucet.zalalena.com"},
+  "description":"Claim free STRK testnet tokens for Cairo development, account transactions, wallet QA, and dApp testing—no login or existing balance required.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
+</head>
+<body>
+{{HEADER}}
+
+<div class="container">
+<img
+  class="logo"
+  src="https://drive.zalalena.com/logo-starknet.png"
+  alt="Starknet Sepolia logo"
+>
+
+<h1>
+  Starknet Sepolia Faucet
+</h1>
+
+<p class="subtitle">
+  Claim testnet STRK for Cairo development, smart-account testing, and Starknet Sepolia dApps.
+</p>
+
+<p class="micro-top">
+  No login • No balance • Instant claim
+</p>
+
+<div
+  id="network-status"
+  class="network-status"
+></div>
+
+<div class="card">
+
+  <div
+    id="stats"
+    class="stats"
+  >
+    Loading stats...
+  </div>
+
+  <input
+    id="wallet"
+    placeholder="Enter wallet address"
+    autocomplete="off"
+    spellcheck="false"
+  >
+
+    <div class="captcha-box">
+      <div
+        class="h-captcha"
+        id="claimCaptcha"
+        data-sitekey="{{HCAPTCHA_SITEKEY}}"
+        data-callback="setClaimToken"
+        data-theme="dark"
+      ></div>
+    </div>
+
+  <button id="btn">
+    Claim Starknet Sepolia STRK
+  </button>
+
+</div>
+
+<div
+  id="status"
+  class="status"
+></div>
+
+  <div class="community-comments" data-comments-network="starknet">
+    <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel">
+      <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+      <span class="comments-count" aria-live="polite"></span>
+    </button>
+
+    <div id="comments-panel" class="comments-panel" hidden>
+      <div class="comments-panel-head">
+        <p>Community</p>
+        <button class="comments-close" type="button" aria-label="Close comments">×</button>
+      </div>
+
+      <div class="comments-list" aria-live="polite"></div>
+
+      <div class="comments-compose">
+        <button class="comments-compose-toggle" type="button">Leave a message</button>
+
+        <form class="comments-form" hidden>
+          <label>
+            <span>Name</span>
+            <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+          </label>
+
+          <label>
+            <span>Email <small>(optional)</small></span>
+            <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+            <em>Optional. Only used if we need to reply.</em>
+          </label>
+
+          <label>
+            <span>Message</span>
+            <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea>
+          </label>
+
+          <button class="comments-send" type="submit">Send</button>
+          <p class="comments-form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="rules-card">
+      <h2>Funding a Starknet Sepolia Account</h2>
+      <ul>
+        <li>Each wallet can claim Starknet Sepolia STRK up to <b>10 times per day</b></li>
+        <li>There is a <b>60 minute cooldown</b> between successful claims</li>
+        <li>Captcha verification is required before token delivery</li>
+        <li>Starknet Sepolia STRK is a testnet token and has no monetary value</li>
+        <li>Spam, abuse, or automated draining may result in restriction</li>
+      </ul>
+    </div>
+    <p>Starknet Sepolia STRK gives developers gas for Cairo contracts, account transactions, wallets, dApps, games, bots, and automation. Claim limits help keep this faucet available for builders instead of allowing repeated automated requests to drain the balance.</p>
+    <p>Use only your public Starknet account address. ZalalenA Faucet does not require login, wallet balance, private keys, seed phrases, or wallet signatures.</p>
+  </section>
+
+  <section>
+    <h2>Starknet Accounts and Cairo Development</h2>
+    <p>Starknet Sepolia is the public environment for validating Cairo applications before mainnet release. Testnet STRK pays fees for account transactions, deploying contracts, invoking entrypoints, and testing wallet connections.</p>
+    <p>Starknet uses account contracts. A public address begins with <code>0x</code> and is a field element, not an Ethereum externally owned account. Fund the deployed account address that will sign your next Starknet transaction.</p>
+    <p>Testnet STRK works only on Starknet Sepolia. It is not real STRK, has no monetary value, and cannot be used on Ethereum Sepolia or Starknet mainnet.</p>
+  </section>
+
+  <section>
+    <h2>Claim to the Address That Will Sign</h2>
+    <p>Enter your public Starknet Sepolia account address, complete captcha verification, and click the claim button. If the request passes the faucet rules, testnet STRK is sent to that account.</p>
+    <p>After the claim, make sure Argent X, Braavos, or your chosen wallet is connected to Starknet Sepolia and displays the same address used for the request. A different account or network will not show the token even when the claim succeeds.</p>
+    <p>Never enter a private key, seed phrase, recovery password, transaction hash, or Ethereum address that is not a deployed Starknet account you control.</p>
+  </section>
+
+  <section>
+    <h2>First Starknet Workflow: Claim, Deploy, Invoke, Verify</h2>
+    <p><b>1.</b> Claim STRK, then confirm the same account address and inspect its balance in a Starknet Sepolia wallet or Voyager.</p>
+    <p><b>2.</b> Deploy a Cairo contract or select an existing Sepolia contract, and record its class hash and contract address before wiring it into a frontend.</p>
+    <p><b>3.</b> Execute the real account transaction or contract invocation your product needs with the intended account, calldata, and network.</p>
+    <p><b>4.</b> Inspect the transaction hash and receipt; repeat once with an intentional invalid calldata or account condition to verify application error handling.</p>
+  </section>
+
+  <section>
+    <h2>Starknet Sepolia Release Checklist</h2>
+    <p>Before releasing a Starknet integration, verify the selected Sepolia account address, RPC network, class hash, contract address, entrypoint, calldata, and account deployment status. Compare the address receiving the faucet claim with the address the wallet presents for signing.</p>
+    <p>Test an empty address, a funded account, account deployment, rejected signatures, wrong network selection, and stale UI data. Confirm that the interface displays a transaction hash and explains whether a problem is fee balance, account state, calldata, or contract execution.</p>
+  </section>
+
+  <section>
+    <h2>Starknet Claim and Transaction Troubleshooting</h2>
+    <p><b>Cooldown active:</b> Your account may need to wait until the 60 minute cooldown ends before claiming again.</p>
+    <p><b>Captcha failed:</b> Refresh the page and complete captcha verification again.</p>
+    <p><b>Invalid address:</b> Enter a non-zero Starknet field-element address up to 64 hexadecimal digits. A 64-digit address is valid when it is below the Starknet field limit.</p>
+    <p><b>Tokens not visible:</b> Confirm Starknet Sepolia and the same public account in your wallet, then inspect the returned Voyager transaction.</p>
+    <p><b>Temporary delay:</b> Faucet demand, RPC conditions, or testnet activity may delay delivery for a short time.</p>
+  </section>
+
+  <section>
+    <h2>Starknet Faucet Questions</h2>
+    <div class="faq-item"><div class="faq-question">What is a Starknet Sepolia faucet?</div><div class="faq-answer"><p>A Starknet Sepolia faucet sends free testnet STRK for Cairo development, Starknet dApps, wallets, bots, and automation.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Do I need login to claim?</div><div class="faq-answer"><p>No. You only need a public Starknet account address and captcha verification.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Do I need wallet balance before claiming?</div><div class="faq-answer"><p>No. A new Starknet account with zero balance can claim Starknet Sepolia STRK.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Can I use a 64-digit 0x address?</div><div class="faq-answer"><p>Yes, provided it is a non-zero Starknet field-element address. This faucet accepts valid 1–64 digit hexadecimal Starknet addresses.</p></div></div>
+    <div class="faq-item"><div class="faq-question">Does the faucet need my private key?</div><div class="faq-answer"><p>No. Only your public account address is required. Never share a private key or recovery phrase.</p></div></div>
+  </section>
+
+  <section>
+    <h2>Account Abstraction Testing on Starknet</h2>
+    <p>Every Starknet user interacts through an account contract. Test the first-user path with a fresh account: fund it, submit a transaction, inspect the receipt, and confirm that the wallet and application agree on the selected Sepolia address.</p>
+    <p>A successful faucet claim pays fees; it does not deploy an account contract, authorize a signer, or repair an application configured for another network.</p>
+  </section>
+
+  <section>
+    <h2>Class Hashes, Contract Addresses, and Network Scope</h2>
+    <p>Keep Starknet Sepolia class hashes and deployed contract addresses separate from mainnet and other testnets. A correct balance cannot make a class hash, entrypoint, or calldata from another deployment valid.</p>
+    <p>Record the faucet transaction hash alongside the deploy and invoke transaction hashes in QA notes. This gives support a traceable path without requesting any secret information.</p>
+  </section>
+
+  <section>
+    <h2>Testing a Starknet Application from a New Account</h2>
+    <p>Begin with a public Starknet Sepolia account that has no STRK. Claim from the faucet, confirm the account in the selected wallet, and inspect the resulting balance before submitting the next transaction.</p>
+    <p>Test a successful call and intentional failures such as wrong calldata, a missing deployment, a rejected signature, and the wrong network. A reliable UI identifies the real cause instead of asking users to repeatedly claim more funds.</p>
+  </section>
+
+  <section>
+    <h2>Fees, Nonces, and Transaction Receipts</h2>
+    <p>Testnet STRK pays Starknet transaction fees. A transaction can still fail because an account is undeployed, a nonce is stale, a signature is rejected, an entrypoint is wrong, or contract execution reverts.</p>
+    <p>Inspect the transaction receipt and execution result in Voyager before retrying. The faucet transaction hash is evidence of delivery, while the application receipt explains a later contract failure.</p>
+  </section>
+
+  <section>
+    <h2>Safe Testnet Handling</h2>
+    <p>Starknet Sepolia STRK from ZalalenA Faucet is free testnet gas with no monetary value. It cannot be traded or used on mainnet.</p>
+    <p>The faucet never requires a wallet connection, signature, login, private key, seed phrase, or recovery password. Only a public account address and captcha are required.</p>
+  </section>
+
+  <section>
+    <h2>Shared Faucet Access</h2>
+    <p>Cooldowns and request limits protect the faucet for developers, testers, automation workflows, and new users. They preserve the no-login, no-balance, instant-claim experience for legitimate Starknet Sepolia testing.</p>
+  </section>
+
+  <section>
+    <h2>Confirming a Starknet Claim</h2>
+    <p>Most successful claims are delivered after network confirmation. If the balance does not appear immediately, refresh the wallet, verify Starknet Sepolia is selected, and open the returned transaction link in Voyager.</p>
+  </section>
+
+  <section>
+    <h2>Keep Starknet Sepolia Separate from Ethereum Sepolia</h2>
+    <p>Both networks use hexadecimal addresses, but they are distinct networks. This faucet sends STRK through a Cairo ERC-20 contract on Starknet Sepolia; it does not fund Ethereum Sepolia.</p>
+  </section>
+
+  <section>
+    <h2>Cairo Contract Testing</h2>
+    <p>Use the claim to test Cairo deployments, invokes, event handling, wallet prompts, fee estimates, and transaction-state updates. Keep the selected account, contract address, and network visible throughout the flow.</p>
+  </section>
+
+  <section>
+    <h2>Explorer-First Support</h2>
+    <p>When troubleshooting, use the returned transaction hash in Voyager and compare the recipient account, token transfer, block status, and execution result. That is sufficient for support; private credentials are never needed.</p>
+  </section>
+
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+</div>
+
+{{FOOTER}}
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z9P2V7QSZV"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-Z9P2V7QSZV');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardano Preprod Faucet | Claim Free tADA on Cardano Preprod Testnet</title>
+<meta name="description" content="Claim free tADA on Cardano Preprod for eUTXO testing, wallet integration, transactions, native assets, and dApp development. No login or existing balance required.">
+<meta name="keywords" content="Cardano Preprod Faucet, Cardano Faucet, Cardano Testnet, tADA Faucet, Cardano Testnet Faucet, Cardano Preprod tADA, free tADA, Cardano eUTXO, Cardano wallet testing, Cardano development, Cardano testnet tokens">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cardano Preprod Faucet | Claim Free tADA on Cardano Preprod Testnet">
+<meta property="og:description" content="Claim free Cardano Preprod tADA for wallet testing, eUTXO transactions, native assets, and dApp development.">
+<meta property="og:url" content="https://faucet.zalalena.com/cardano">
+<meta property="og:image" content="https://drive.zalalena.com/logo-cardano.png">
+<meta property="og:site_name" content="ZalalenA Faucet">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cardano Preprod Faucet | Claim Free tADA">
+<meta name="twitter:description" content="Claim tADA for Cardano Preprod development and testing.">
+<meta name="twitter:image" content="https://drive.zalalena.com/logo-cardano.png">
+
+<link rel="canonical" href="https://faucet.zalalena.com/cardano">
+<link rel="icon" type="image/x-icon" href="https://faucet.zalalena.com/icon.ico">
+<link rel="apple-touch-icon" href="https://faucet.zalalena.com/fav.png">
+<link rel="shortcut icon" href="https://faucet.zalalena.com/icon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{NONEVM_CSS}}">
+<link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Cardano Preprod Faucet",
+  "url":"https://faucet.zalalena.com/cardano",
+  "applicationCategory":"DeveloperApplication",
+  "operatingSystem":"All",
+  "brand":{"@type":"Brand","name":"ZalalenA Faucet"},
+  "provider":{"@type":"Organization","name":"ZalalenA Faucet","url":"https://faucet.zalalena.com"},
+  "description":"Claim free tADA on Cardano Preprod for eUTXO testing, wallet integration, transactions, native assets, and dApp development.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
+</head>
+
+<body>
+{{HEADER}}
+
+<div class="container">
+
+<img class="logo" src="https://drive.zalalena.com/logo-cardano.png" alt="Cardano Preprod logo">
+
+<h1>Cardano Preprod Faucet</h1>
+
+<p class="subtitle">
+  Claim free tADA for Cardano Preprod wallet testing, eUTXO transactions, native assets, and dApp development.
+</p>
+
+<p class="micro-top">
+  No login • No balance • Instant claim
+</p>
+
+<div id="network-status" class="network-status"></div>
+
+<div class="card">
+  <div id="stats" class="stats">Loading stats...</div>
+
+  <input id="wallet" placeholder="Enter wallet address" autocomplete="off" spellcheck="false">
+
+  <div class="captcha-box">
+    <div class="h-captcha" id="claimCaptcha" data-sitekey="{{HCAPTCHA_SITEKEY}}" data-callback="setClaimToken" data-theme="dark"></div>
+  </div>
+
+  <button id="btn">Claim tADA</button>
+</div>
+
+<div id="status" class="status"></div>
+
+<div class="community-comments" data-comments-network="cardano">
+  <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel">
+    <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+    <span class="comments-count" aria-live="polite"></span>
+  </button>
+
+  <div id="comments-panel" class="comments-panel" hidden>
+    <div class="comments-panel-head">
+      <p>Community</p>
+      <button class="comments-close" type="button" aria-label="Close comments">×</button>
+    </div>
+
+    <div class="comments-list" aria-live="polite"></div>
+
+    <div class="comments-compose">
+      <button class="comments-compose-toggle" type="button">Leave a message</button>
+      <form class="comments-form" hidden>
+        <label><span>Name</span><input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser"></label>
+        <label><span>Email <small>(optional)</small></span><input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com"><em>Optional. Only used if we need to reply.</em></label>
+        <label><span>Message</span><textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea></label>
+        <button class="comments-send" type="submit">Send</button>
+        <p class="comments-form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="rules-card">
+    <h2>Cardano Preprod Faucet Rules</h2>
+    <ul>
+      <li>Submit a public Cardano <b>Preprod</b> payment address beginning with <code>addr_test1</code></li>
+      <li>Each wallet can claim tADA up to <b>10 times per day</b></li>
+      <li>There is a <b>60 minute cooldown</b> between successful claims</li>
+      <li>Captcha verification is required before a transaction is created</li>
+      <li>Requests that fail the faucet security checks are rejected before any tADA is sent</li>
+      <li>Preprod tADA has no monetary value and cannot be used on Cardano mainnet</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Why Use Cardano Preprod?</h2>
+  <p>Cardano Preprod is the public test network used for day-to-day development and final pre-launch validation. It follows the current mainnet protocol parameters while keeping test activity separate from mainnet value. A Preprod transaction, UTXO, address balance, native asset, and script state never transfers to mainnet.</p>
+  <p>Use Preprod when you need realistic transaction building, confirmation timing, wallet behaviour, protocol parameters, and public explorer visibility without spending real ADA. It is a useful environment for testing a complete product flow before release.</p>
+</section>
+
+<section>
+  <h2>What Is a Cardano Preprod Faucet?</h2>
+  <p>A Cardano Preprod faucet sends test ADA, called tADA, to a public Preprod payment address. tADA lets developers create and submit Cardano transactions, pay protocol fees, create required UTXO outputs, test native assets, and exercise wallet or dApp integrations.</p>
+  <p>ZalalenA Faucet accepts only a public destination address. It never needs your recovery phrase, wallet password, mnemonic, signing key, or browser-wallet approval. The faucet wallet signs its own outgoing Preprod transaction on the server after the claim passes the existing verification and security checks.</p>
+</section>
+
+<section>
+  <h2>Why Choose ZalalenA Cardano Preprod Faucet?</h2>
+  <p>The faucet is designed for practical development work: paste a valid <code>addr_test1...</code> address, complete captcha verification, and receive a confirmed transaction hash when the request is accepted. Cooldown, daily wallet limits, IP controls, reputation checks, monitoring, logging, and notifications help keep the shared balance available.</p>
+  <p>Every payout follows Cardano's transaction model. The faucet selects spendable UTXOs, builds a payment output in lovelace, calculates the current protocol fee, creates a change output where needed, signs with its backend wallet, submits to Preprod, and waits for confirmation before reporting success.</p>
+</section>
+
+<section>
+  <h2>How to Claim Free Cardano Preprod tADA</h2>
+  <p><b>1.</b> Open a Cardano wallet that supports Preprod and switch it to the Preprod network.</p>
+  <p><b>2.</b> Copy a public receive address beginning with <code>addr_test1</code>. Do not use a mainnet address beginning with <code>addr1</code>, a stake address, a transaction hash, or a recovery phrase.</p>
+  <p><b>3.</b> Paste the Preprod address above and complete hCaptcha.</p>
+  <p><b>4.</b> Submit the claim once. If it is accepted, open the CardanoScan transaction link and wait for the wallet balance to refresh.</p>
+</section>
+
+<section>
+  <h2>Understanding Cardano's eUTXO Model</h2>
+  <p>Cardano uses an extended UTXO model. Funds are held in unspent transaction outputs rather than a single mutable account balance. A payment transaction consumes selected input UTXOs and creates new outputs for the recipient and, normally, the sender's remaining change.</p>
+  <p>This is why a Cardano faucet must build and balance each transaction with current wallet UTXOs. The process has no account nonce and does not use an account-based transaction sequence. A confirmed faucet claim creates a new UTXO at your submitted Preprod address.</p>
+</section>
+
+<section>
+  <h2>What Can You Do After Receiving tADA?</h2>
+  <p>Use tADA to test ordinary payments, wallet connection, UTXO selection, change outputs, transaction signing, transaction confirmation, and explorer links. It is also needed alongside native assets because Cardano outputs holding assets require ADA.</p>
+  <p>For application development, you can test a CIP-30 browser wallet connection, construct a transaction with a Cardano SDK, attach transaction metadata, mint or transfer a test native asset, or interact with a validator on Preprod. Always test the same address, network, and protocol environment your application is configured to use.</p>
+</section>
+
+<section>
+  <h2>Why a Cardano Preprod Claim Can Fail</h2>
+  <p>A claim can be unavailable because the address is invalid or not a Preprod payment address, captcha verification was not completed, the wallet is still in cooldown, or a daily claim limit has been reached. Requests that do not pass the faucet's security checks are rejected before a transaction is created.</p>
+  <p>A successful faucet claim does not guarantee that a later application transaction will succeed. Your own transaction can still fail if it uses stale UTXOs, insufficient funds for its outputs and fee, a wrong network, invalid script data, an unavailable input, or a wallet that is connected to a different account.</p>
+</section>
+
+<section>
+  <h2>Are Cardano Preprod Tokens Free?</h2>
+  <p>Yes. tADA is a free test token for Cardano Preprod and has no market value. It cannot be sold as ADA, transferred to Cardano mainnet, used to pay a mainnet fee, or recovered as real ADA.</p>
+  <p>Keep enough tADA for development and return unused test funds to the testnet ecosystem when practical. Treat Preprod balances as testing resources, not as financial assets.</p>
+</section>
+
+<section>
+  <h2>Why Does the Faucet Use Cooldown?</h2>
+  <p>Cooldown and daily limits prevent a small number of wallets or automated scripts from draining the shared faucet balance. They allow more developers to test Cardano Preprod without requiring account registration or a wallet balance first.</p>
+  <p>Wait for the displayed cooldown to finish before making another claim. Repeated submissions do not accelerate delivery and can trigger the existing request protections.</p>
+</section>
+
+<section>
+  <h2>How Long Does a Cardano Preprod Claim Take?</h2>
+  <p>A request that passes verification is first built, signed, submitted, and then checked for Preprod confirmation. Confirmation normally depends on the current network and provider response, so it can take longer than a simple web request.</p>
+  <p>After success, use the returned transaction link to inspect the transaction independently. CardanoScan transaction URLs use <code>/transaction/&lt;transaction-hash&gt;</code>; wallet address pages use <code>/address/&lt;addr_test1...&gt;</code>.</p>
+</section>
+
+<section>
+  <h2>Common Cardano Preprod Faucet Errors</h2>
+  <p><b>Invalid address:</b> Use a public Cardano Preprod payment address beginning with <code>addr_test1</code>.</p>
+  <p><b>Wrong network:</b> A mainnet address, Preview address, stake address, or another chain's address cannot receive a Preprod faucet payout.</p>
+  <p><b>Cooldown:</b> Wait until the displayed cooldown has ended before claiming again from the same wallet.</p>
+  <p><b>Request unavailable:</b> Try again later from a regular connection. The faucet does not disclose security-rule details.</p>
+  <p><b>Balance not visible:</b> Confirm that your wallet is on Preprod and that it is displaying the same public address submitted to the faucet.</p>
+</section>
+
+<section>
+  <h2>Cardano Preprod Wallet and Explorer Checklist</h2>
+  <p>Before troubleshooting a claim, confirm that the wallet network is Preprod, the address begins with <code>addr_test1</code>, and the address exactly matches the one submitted. Wallet applications can display several accounts and receive addresses, so copying an address from the intended account matters.</p>
+  <p>After a successful claim, open the transaction in Preprod CardanoScan and inspect the recipient output. Explorer visibility is an independent way to confirm the transaction even if a wallet has not refreshed its balance yet.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item"><div class="faq-question">What is a Cardano Preprod faucet?</div><div class="faq-answer"><p>It sends free tADA to a public Cardano Preprod payment address so developers can test transactions, wallets, eUTXOs, native assets, and dApps.</p></div></div>
+  <div class="faq-item"><div class="faq-question">Why do I need Preprod tADA?</div><div class="faq-answer"><p>tADA covers Cardano transaction fees and is required in UTXO outputs used for payments, native assets, and application testing.</p></div></div>
+  <div class="faq-item"><div class="faq-question">Is Preprod tADA real money?</div><div class="faq-answer"><p>No. It has no monetary value and works only on Cardano Preprod. It cannot be used as ADA on mainnet.</p></div></div>
+  <div class="faq-item"><div class="faq-question">Do I need login or an existing tADA balance?</div><div class="faq-answer"><p>No. You need only a public Preprod address and captcha verification. A new Preprod wallet can claim if it meets the faucet rules.</p></div></div>
+  <div class="faq-item"><div class="faq-question">Which address should I submit?</div><div class="faq-answer"><p>Submit a public Preprod payment address beginning with <code>addr_test1</code>. Never submit a recovery phrase, mnemonic, signing key, stake address, mainnet address, transaction hash, or public account key.</p></div></div>
+  <div class="faq-item"><div class="faq-question">How often can I claim tADA?</div><div class="faq-answer"><p>Each wallet can claim up to 10 times per day, with a 60 minute cooldown between successful claims.</p></div></div>
+  <div class="faq-item"><div class="faq-question">Why is my balance not visible?</div><div class="faq-answer"><p>Switch the wallet and explorer to Preprod, then check the exact public address submitted to the faucet. Mainnet and Preview do not show Preprod UTXOs.</p></div></div>
+  <div class="faq-item"><div class="faq-question">Why does my application transaction fail after I receive tADA?</div><div class="faq-answer"><p>A faucet payout funds an address, but your transaction may still require current UTXOs, enough ADA for outputs and fees, valid script data, the right signer, and the correct network.</p></div></div>
+  <div class="faq-item"><div class="faq-question">Can I use tADA for an airdrop?</div><div class="faq-answer"><p>Use it for supported Preprod testing and exploration. Testnet activity does not guarantee an airdrop, reward, allowlist, or eligibility in another application.</p></div></div>
+  <div class="faq-item"><div class="faq-question">Is this faucet safe to use?</div><div class="faq-answer"><p>Yes. The faucet needs only a public address and captcha verification. Never give a recovery phrase, mnemonic, signing key, or wallet export to any faucet.</p></div></div>
+  <div class="faq-item"><div class="faq-question">What should I do after a successful claim?</div><div class="faq-answer"><p>Confirm the Preprod balance, keep the transaction hash if you need support, and test the exact wallet, payment, native asset, or dApp flow you are building.</p></div></div>
+  <div class="faq-item"><div class="faq-question">Does tADA create a native asset automatically?</div><div class="faq-answer"><p>No. tADA provides ADA for outputs and fees. A native-asset workflow still needs its own minting policy, transaction construction, and any required metadata.</p></div></div>
+  <div class="faq-item"><div class="faq-question">Can I use the same address on mainnet?</div><div class="faq-answer"><p>Preprod and mainnet are separate networks. A Preprod address and its UTXOs cannot receive or spend mainnet ADA.</p></div></div>
+  <div class="faq-item"><div class="faq-question">What does a successful faucet claim prove?</div><div class="faq-answer"><p>It proves that a tADA transaction was confirmed for the submitted Preprod address. It does not prove that an unrelated wallet, script, native asset, or dApp workflow will succeed.</p></div></div>
+</section>
+
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+
+</div>
+
+{{FOOTER}}
+
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z9P2V7QSZV"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-Z9P2V7QSZV');
+</script>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+  NEAR Faucet | Claim Free NEAR on NEAR Testnet
+</title>
+<meta
+  name="description"
+  content="Free NEAR Testnet tokens for account creation, access-key checks, storage deposits, and contract-call testing. No login or existing balance required."
+>
+
+<meta
+  name="keywords"
+  content="NEAR Faucet, NEAR Testnet, NEAR Testnet Faucet, Free NEAR Testnet Tokens, Claim NEAR Testnet Tokens, Get NEAR Testnet Tokens, NEAR Testnet Tokens, Free NEAR Testnet Tokens, Request NEAR Testnet Tokens, Testnet Faucet, Blockchain Testing, Smart Contract Testing, Wallet Testing, dApp Testing, No Login Faucet, No Wallet Balance Required, Instant Token Claim, Free Testnet Tokens, NEAR Smart Contract Testing, NEAR Account Testing"
+>
+<meta
+  name="robots"
+  content="index, follow"
+>
+
+<meta
+  property="og:type"
+  content="website"
+>
+
+<meta
+  property="og:title"
+  content="NEAR Faucet | Claim Free NEAR on NEAR Testnet"
+>
+
+<meta
+  property="og:description"
+  content="Claim free NEAR Testnet tokens with ZalalenA Faucet. No login, no wallet balance, and instant access to NEAR Testnet for smart contract development, dApp testing, and Web3 exploration."
+>
+
+<meta
+  property="og:url"
+  content="https://faucet.zalalena.com/near"
+>
+
+<meta
+  property="og:image"
+  content="https://drive.zalalena.com/logo-near.png"
+>
+
+<meta
+  property="og:site_name"
+  content="ZalalenA Faucet"
+>
+
+<meta
+  name="twitter:card"
+  content="summary_large_image"
+>
+
+<meta
+  name="twitter:title"
+  content="NEAR Faucet | Claim Free NEAR on NEAR Testnet"
+>
+
+<meta
+  name="twitter:description"
+  content="Free NEAR Testnet tokens for account, access-key, storage-deposit, and contract-call testing."
+>
+
+<meta
+  name="twitter:image"
+  content="https://drive.zalalena.com/logo-near.png"
+>
+
+<link
+  rel="canonical"
+  href="https://faucet.zalalena.com/near"
+>
+
+<link
+  rel="icon"
+  type="image/x-icon"
+  href="https://faucet.zalalena.com/icon.ico"
+>
+
+<link
+  rel="apple-touch-icon"
+  href="https://faucet.zalalena.com/fav.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="https://faucet.zalalena.com/icon.ico"
+>
+
+<link
+  rel="preconnect"
+  href="https://fonts.googleapis.com"
+>
+
+<link
+  rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin
+>
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+  rel="stylesheet"
+>
+
+<link
+  rel="stylesheet"
+href="{{NONEVM_CSS}}"
+>
+<link
+  rel="stylesheet"
+  href="{{ asset('/assets/comments.css') }}"
+>
+
+<script
+  src="https://js.hcaptcha.com/1/api.js"
+  async
+  defer
+></script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"NEAR Testnet Faucet",
+  "url":"https://faucet.zalalena.com/near",
+  "applicationCategory":"DeveloperApplication",
+  "operatingSystem":"All",
+  "brand":{
+    "@type":"Brand",
+    "name":"ZalalenA Faucet"
+  },
+  "provider":{
+    "@type":"Organization",
+    "name":"ZalalenA Faucet",
+    "url":"https://faucet.zalalena.com"
+  },
+  "description":"ZalalenA Faucet provides free NEAR Testnet tokens for smart contract testing, dApp testing, and testnet activities without login, wallet balance, or real assets.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  }
+}
+</script>
+
+</head>
+
+<body>
+
+{{HEADER}}
+
+<div class="container">
+
+<img
+  class="logo"
+  src="https://drive.zalalena.com/logo-near.png"
+  alt="NEAR Testnet logo"
+>
+
+<h1>
+  NEAR Testnet Faucet
+</h1>
+
+<p class="subtitle">
+  Free NEAR Testnet Tokens for Smart Contracts, dApps, and Wallet Testing
+</p>
+
+<p class="micro-top">
+  No login • No balance • Instant claim
+</p>
+
+<div
+  id="network-status"
+  class="network-status"
+></div>
+
+<div class="card">
+
+  <div
+    id="stats"
+    class="stats"
+  >
+    Loading stats...
+  </div>
+
+  <input
+    id="wallet"
+    placeholder="Enter wallet address"
+    autocomplete="off"
+    spellcheck="false"
+  >
+
+  <div class="captcha-box">
+
+      <div
+      class="h-captcha"
+      id="claimCaptcha"
+      data-sitekey="{{HCAPTCHA_SITEKEY}}"
+      data-callback="setClaimToken"
+      data-theme="dark"
+    ></div>
+
+  </div>
+
+  <button id="btn">
+    Claim NEAR Testnet tokens
+  </button>
+
+</div>
+
+<div
+  id="status"
+  class="status"
+></div>
+
+<div class="community-comments" data-comments-network="near">
+  <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel">
+    <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+    <span class="comments-count" aria-live="polite"></span>
+  </button>
+
+  <div id="comments-panel" class="comments-panel" hidden>
+    <div class="comments-panel-head">
+      <p>Community</p>
+      <button class="comments-close" type="button" aria-label="Close comments">×</button>
+    </div>
+
+    <div class="comments-list" aria-live="polite"></div>
+
+    <div class="comments-compose">
+      <button class="comments-compose-toggle" type="button">Leave a message</button>
+
+      <form class="comments-form" hidden>
+        <label>
+          <span>Name</span>
+          <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+        </label>
+
+        <label>
+          <span>Email <small>(optional)</small></span>
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+          <em>Optional. Only used if we need to reply.</em>
+        </label>
+
+        <label>
+          <span>Message</span>
+          <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea>
+        </label>
+
+        <button class="comments-send" type="submit">Send</button>
+        <p class="comments-form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section>
+
+<div class="rules-card">
+
+<h2>Funding a NEAR Account for Contract Testing</h2>
+
+<ul>
+<li>Each account can claim NEAR Testnet tokens up to <b>10 times per day</b></li>
+<li>There is a <b>60 minute cooldown</b> between successful claims</li>
+<li>Captcha verification is required before token delivery</li>
+<li>NEAR Testnet tokens are testnet tokens and have no monetary value</li>
+<li>Spam, abuse, or automated draining may result in restriction</li>
+</ul>
+
+</div>
+
+<p>
+NEAR Testnet tokens are shared by developers testing smart contracts, accounts, wallets, dApps, bots, and automation. The claim limits keep the faucet available for more users instead of letting repeated automated requests consume the balance.
+</p>
+
+<p>
+Use only your public NEAR account ID. ZalalenA Faucet does not require login, wallet balance, private keys, seed phrases, or wallet signatures.
+</p>
+
+</section>
+
+<section>
+
+<h2>Named Accounts, Implicit Accounts, and Testnet NEAR</h2>
+
+<p>
+NEAR Testnet is a public environment for testing NEAR accounts and contracts before a mainnet release. Testnet NEAR pays transaction gas and is also relevant to storage deposits required by many contracts and account-related workflows.
+</p>
+
+<p>
+NEAR is not just a generic wallet-address flow. An app can use a named account such as <code>project.testnet</code>, an implicit account, full-access keys, and restricted function-call keys. Test those account and permission paths alongside contract calls and receipts.
+</p>
+
+<p>
+NEAR Testnet tokens only work on NEAR Testnet. They are not real NEAR, have no monetary value, and cannot be traded as mainnet assets.
+</p>
+
+</section>
+
+<section>
+
+<h2>Fund the Exact Account That Will Sign</h2>
+
+<p>
+A NEAR Testnet faucet sends free NEAR Testnet tokens to a NEAR account ID so the wallet can pay gas on NEAR Testnet.
+</p>
+
+<p>
+On NEAR, gas is needed for transactions such as contract calls, storage deposits, account actions, token transfers, and interacting with dApps.
+</p>
+
+<p>
+ZalalenA Faucet gives users a direct way to get NEAR Testnet tokens without buying tokens, bridging assets, or setting up a complicated account process.
+</p>
+
+</section>
+
+<section>
+
+<h2>Access Keys, Attached Deposits, and Storage Rules</h2>
+
+<p>
+Use Testnet NEAR to create or fund a test account, sign a contract call, attach a deposit, exercise storage registration, and observe receipts and final execution status.
+</p>
+
+<p>
+For NEP-141 token flows, test the contract's storage requirement and receiver behavior as well as the native NEAR balance. Funding the account does not automatically register it with a token contract.
+</p>
+
+<p>
+If a call fails after a claim, check the receiver account, method arguments, attached deposit, storage balance, and access-key permission. Those are application conditions, not faucet failures.
+</p>
+
+</section>
+
+<section>
+
+<h2>Claiming to a Named or Implicit Account</h2>
+
+<p>
+Enter your public NEAR Testnet account ID, complete captcha verification, and click the claim button. If the request passes the faucet rules, NEAR Testnet tokens are sent to your wallet.
+</p>
+
+<p>
+After the claim, make sure your wallet is connected to NEAR Testnet. A mainnet view will not show testnet tokens even when the claim succeeds.
+</p>
+
+<p>
+Use the tokens for smart contract calls, dApp testing, storage deposits, account actions, token transfers, bots, automation, and supported NEAR Testnet activity.
+</p>
+
+</section>
+
+<section>
+
+<h2>First NEAR Workflow: Fund, Register, Call, Inspect Receipts</h2>
+
+<p>
+Use a fresh named or implicit Testnet account and confirm that the account shown by the wallet is the exact recipient used in the faucet request.
+</p>
+
+<p><b>1.</b> Claim NEAR to the account that will sign the application call, then verify the funding transaction and selected network.</p>
+<p><b>2.</b> If the flow uses NEP-141 tokens, perform the required storage-registration step before testing the recipient path.</p>
+<p><b>3.</b> Call the intended contract method with its real arguments, gas setting, attached deposit, and the least-privilege access key your product expects.</p>
+<p><b>4.</b> Inspect the final execution outcome and receipts, then repeat a controlled failure such as a disallowed function-call key or missing storage registration.</p>
+
+</section>
+
+<section>
+
+<h2>NEAR Testnet Release Checklist</h2>
+<p>Before release, verify the active Testnet account ID, wallet account, RPC network, contract ID, method, arguments, gas, attached deposit, and key permissions. The account receiving faucet NEAR must be the account that signs the call. A named account and implicit account should be treated as distinct user identities in the product.</p>
+<p>Test native NEAR gas and contract state separately. Confirm storage registration for NEP-141 recipients, method-level permission for function-call keys, receipt outcomes, and contract errors. Test a wallet rejection, wrong network, missing storage deposit, invalid method argument, and an RPC delay so the frontend does not label every failure as an unavailable faucet balance.</p>
+<p>Save the transaction hash, account, receiver contract, and final receipt result for each QA scenario. These details let a team locate the exact Testnet action and verify whether the failure came from signing, broadcast, contract execution, storage rules, or client rendering.</p>
+</section>
+
+<section>
+
+<h2>Testing a NEAR Contract from a New Testnet Account</h2>
+
+<p>Use a new NEAR Testnet account and claim to the exact account ID the application will call from. A named account such as <code>project.testnet</code> and an implicit account are different recipients. Check the address in the wallet before signing; otherwise a user can successfully fund one account while the application tries to spend gas from another.</p>
+
+<p>Test full-access keys and function-call keys independently. A function-call key may be restricted to a contract, method set, and allowance. The account can hold enough NEAR while the requested action still fails because the key lacks permission. A useful application reports that authorization problem directly instead of telling the user to obtain more test tokens.</p>
+
+<p>Contract calls often require an attached deposit or storage balance in addition to network gas. Build test cases for zero deposit, the expected deposit, and an invalid amount. For NEP-141 tokens, test storage registration before a transfer. A faucet claim funds native NEAR; it does not automatically register a recipient with a token contract or create application-specific state.</p>
+
+<p>Follow the outcome through receipts. A submitted NEAR transaction can lead to contract execution in later receipts, so the UI should distinguish a wallet-approved request, a broadcast transaction, and a final successful or failed execution. Display the transaction hash, final status, and useful contract message so a user knows whether to retry a method, adjust a deposit, or wait for network data.</p>
+
+<p>Test contract deployment, upgrades, and ordinary method calls on the same Testnet network. Confirm the account that owns the contract, selected contract ID, method name, arguments, gas, and attached deposit. A mismatch in any one of those values can fail after a valid faucet claim; recording them with the hash makes the issue reproducible.</p>
+
+<p>Run a clean acceptance flow before release: empty account, faucet claim, wallet connection, access-key check, storage registration where needed, contract call, receipt inspection, and an intentional rejected scenario. This validates the user journey from receiving Testnet gas through the first successful NEAR application action without relying on hidden state in an administrator wallet.</p>
+
+</section>
+
+<section>
+
+<h2>NEAR Testnet: Accounts, Keys, and Storage Deposits</h2>
+
+<p>NEAR uses account IDs and access keys, not only a generic wallet address. Test a named account such as <code>project.testnet</code> or the exact implicit account your app supports, then verify contract calls, attached deposits, receipts, and function-call key permissions.</p>
+
+<p>Testnet NEAR covers gas, but a contract may also require storage registration or an attached deposit. If a call fails after a successful claim, check the network, receiver account, method arguments, storage requirement, and key permissions before making another faucet request.</p>
+
+</section>
+
+<section>
+
+<h2>NEAR Claim and Account-Selection Troubleshooting</h2>
+
+<p><b>Cooldown active:</b> Your account may need to wait until the 60 minute cooldown ends before claiming again.</p>
+<p><b>Captcha failed:</b> Refresh the page and complete captcha verification again.</p>
+<p><b>Invalid address:</b> Make sure you entered a valid public NEAR account ID.</p>
+<p><b>Wrong network selected:</b> Your wallet may be showing NEAR Mainnet instead of NEAR Testnet.</p>
+<p><b>Temporary delay:</b> Faucet demand, RPC conditions, or testnet activity may delay delivery for a short time.</p>
+
+</section>
+
+<section>
+
+<h2>Native NEAR Is Not a Contract Token Balance</h2>
+
+<p>
+NEAR Testnet tokens from ZalalenA Faucet are free native testnet funds. They have no monetary value and cannot be used on NEAR Mainnet.
+</p>
+
+<p>
+Native NEAR can pay gas and provide an attached or storage deposit, but it does not register an account with a NEP-141 contract or create the contract state an application expects.
+</p>
+
+</section>
+
+<section>
+
+<h2>Fair Access for Account and Contract Testing</h2>
+
+<p>
+Cooldown keeps one account or script from claiming too often. This matters because NEAR Testnet tokens are used by many developers, testers, bots, automation workflows, and users exploring account-based dApps.
+</p>
+
+<p>
+The waiting period protects the faucet balance without adding login, social account, or wallet-balance requirements.
+</p>
+
+</section>
+
+<section>
+
+<h2>Confirming Funding Before a Contract Call</h2>
+
+<p>
+Most successful claims are delivered within seconds. Delivery can take longer when the faucet is busy or NEAR Testnet is experiencing temporary delays.
+</p>
+
+<p>
+If the balance does not appear immediately, refresh your wallet and confirm that it is connected to NEAR Testnet.
+</p>
+
+</section>
+
+<section>
+
+<h2>Diagnosing Keys, Deposits, Storage, and Receipts</h2>
+
+<p><b>Account has funds but cannot sign:</b> Confirm that the selected key is allowed for the receiver contract and method. A function-call key can be restricted even when the account has NEAR.</p>
+<p><b>Token transfer or call fails after funding:</b> Check the attached deposit and any storage-registration requirement. NEP-141 storage state belongs to the contract and is not created by a faucet transfer.</p>
+<p><b>Wallet approved the request but the feature did not finish:</b> Inspect the final execution outcome and receipts. A top-level transaction can be accepted while a later contract receipt fails.</p>
+<p><b>Claim is not visible:</b> Confirm the exact named or implicit account on NEAR Testnet, then inspect the transaction hash before retrying. Never provide a private key or recovery phrase.</p>
+
+</section>
+
+<section>
+
+<h2>NEAR Testnet: Account IDs, Keys, Contracts, and Receipts</h2>
+
+<p>NEAR Testnet begins with an account ID rather than only a generic wallet address. A named account can look like <code>project.testnet</code>, while an implicit account is derived from a public key. The faucet must fund the exact Testnet account the application will use; a wallet that switches accounts will not display the first account's claimed NEAR.</p>
+
+<p>NEAR accounts can have full-access keys and restricted function-call keys. A full-access key can sign broad account actions; a function-call key can be limited to one contract, selected methods, and an allowance. Testnet NEAR lets a team test both balance requirements and this permission model before release.</p>
+
+<p>Contracts can require more than gas. A call can attach a deposit, a token workflow can require storage registration, and an account action can affect storage usage. Native NEAR from this faucet pays a transaction fee, but it does not automatically satisfy a contract's storage-balance or attached-deposit requirement.</p>
+
+<p>Test a complete flow with a fresh Testnet account: claim NEAR, connect the intended wallet, sign a contract call, inspect its outcome, and follow the receipts it creates. A frontend should distinguish a submitted transaction from a final successful contract execution and show the hash and final status.</p>
+
+<p>For NEP-141 work, native NEAR and a fungible-token balance are different states. A user may have enough NEAR for gas but still need storage registration before receiving a token. Test receiver account, attached deposit, and transfer-call behavior as application requirements.</p>
+
+<p>Use the same network in the wallet, RPC, explorer, and contract ID. Mainnet and Testnet account data are separate. Record the account ID, contract ID, method, deposit, and transaction hash when reproducing an issue.</p>
+
+<p>Faucet NEAR is disposable Testnet gas for account onboarding, access-key permissions, contract methods, storage registration, token transfers, and receipt handling. It removes the initial gas barrier but does not replace validation of contract logic.</p>
+
+</section>
+
+<section>
+<h2>Tracing NEAR Deposits, Keys, and Receipts</h2>
+<p>NEAR Testnet funding should be checked against the account that will actually sign the contract call. Named accounts are readable identifiers, while implicit accounts are derived from a public key; both can hold NEAR, but the wallet selection and access key determine whether a later action can be authorized. Confirm the account ID in the wallet, the receiver account ID in the transaction, and the signer shown by the explorer before attributing an error to the faucet.</p>
+<p>Many NEAR contract actions include an attached deposit as well as gas. An attached deposit is application input, not a replacement for having enough NEAR to pay execution. Storage-heavy flows may also require a storage deposit or registration step. Test these values individually: send a zero-deposit call where it should fail, send the required amount where it should succeed, and inspect the outcome returned by the contract. That turns an ambiguous wallet error into a documented product rule.</p>
+<p>Transactions on NEAR can produce several receipts as they move between contracts. A top-level transaction being accepted does not by itself mean that every cross-contract promise delivered the intended result. Follow the execution outcome and receipts in the explorer, then check the receiving contract's state or emitted logs. This is particularly important for callbacks, marketplaces, token transfers, and any workflow where the final user-facing status depends on another contract response.</p>
+<p>Access keys should be part of the Testnet test plan. A full-access key may sign broadly, whereas a function-call key can be limited to a receiver, methods, and allowance. Test the least-privilege key your application intends to use, including an intentionally disallowed method. The faucet keeps the account able to pay for these attempts; it cannot correct a key permission, receiver name, method name, or serialized argument mismatch.</p>
+<p>For release evidence, store the account ID, public key type, contract ID, method name, attached deposit, gas setting, transaction hash, and final receipt result. Re-running this record from a fresh funded Testnet account is more valuable than a screenshot of a single successful click. It demonstrates that the product handles NEAR's account and asynchronous execution model deliberately.</p>
+</section>
+
+<section>
+
+<h2>NEAR Account and Receipt Questions</h2>
+
+<p>For a reliable NEAR Testnet claim flow, confirm that the funded named or implicit account is the same account selected in the wallet. The faucet supplies native NEAR gas, while access-key permissions, contract ID, method arguments, attached deposits, storage registration, and receipt outcomes are separate application requirements.</p>
+
+<p>Use the transaction hash and final receipt result to troubleshoot a contract action. A claim can succeed while a function-call key is unauthorized, a token receiver lacks storage registration, an attached deposit is wrong, or a contract method rejects its inputs. Inspect that result before asking for more Testnet NEAR.</p>
+
+<p>A complete NEAR acceptance test starts with an empty account, claims NEAR, connects the intended wallet, executes a contract method, checks the final receipt, and tests one controlled failure. This validates gas, keys, storage, contracts, and user messaging as one real Testnet journey.</p>
+
+<div class="faq-item"><div class="faq-question">What is a NEAR Testnet faucet?</div><div class="faq-answer"><p>A NEAR Testnet faucet sends free testnet tokens for smart contract testing, NEAR dApps, wallets, account flows, bots, and automation.</p></div></div>
+<div class="faq-item"><div class="faq-question">Why do I need NEAR Testnet tokens?</div><div class="faq-answer"><p>You need NEAR Testnet tokens to pay gas for transactions, smart contract calls, storage deposits, account actions, and dApp testing on NEAR Testnet.</p></div></div>
+<div class="faq-item"><div class="faq-question">Are these real tokens?</div><div class="faq-answer"><p>No. NEAR Testnet tokens have no monetary value and cannot be used on NEAR Mainnet.</p></div></div>
+<div class="faq-item"><div class="faq-question">Do I need login to claim?</div><div class="faq-answer"><p>No. You only need a public NEAR account ID and captcha verification.</p></div></div>
+<div class="faq-item"><div class="faq-question">Do I need wallet balance before claiming?</div><div class="faq-answer"><p>No. A new NEAR account with zero balance can claim NEAR Testnet tokens.</p></div></div>
+<div class="faq-item"><div class="faq-question">How often can I claim?</div><div class="faq-answer"><p>Each account can claim up to 10 times per day, with a 60 minute cooldown between successful claims.</p></div></div>
+<div class="faq-item"><div class="faq-question">Why was my claim rejected?</div><div class="faq-answer"><p>A claim may be rejected because of cooldown limits, captcha failure, invalid address format, repeated requests, or temporary faucet limits.</p></div></div>
+<div class="faq-item"><div class="faq-question">Which wallet can I use?</div><div class="faq-answer"><p>You can use a wallet that supports NEAR Testnet.</p></div></div>
+<div class="faq-item"><div class="faq-question">Can I use NEAR Testnet tokens for airdrops?</div><div class="faq-answer"><p>You can use them to explore supported testnet activities, but testnet activity does not guarantee eligibility for any airdrop.</p></div></div>
+<div class="faq-item"><div class="faq-question">Is it safe to use?</div><div class="faq-answer"><p>Yes. Only your public wallet address is required. Never share your private key or recovery phrase.</p></div></div>
+<div class="faq-item"><div class="faq-question">What can I do after receiving the tokens?</div><div class="faq-answer"><p>You can call smart contracts, test account flows, send transactions, explore NEAR dApps, and run bot or automation flows.</p></div></div>
+
+</section>
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/shape">Shape Sepolia</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+
+</div>
+
+{{FOOTER}}
+
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+
+</body>
+</html>

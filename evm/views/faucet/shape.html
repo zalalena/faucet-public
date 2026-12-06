@@ -1,0 +1,427 @@
+<head-content>
+
+<title>Shape Sepolia Faucet | Claim Free Testnet ETH on Shape Sepolia Testnet</title>
+
+<meta name="description" content="Use the Shape Sepolia Faucet to claim free testnet ETH for Shape smart contracts and dApps. No login or wallet balance required.">
+<meta name="keywords" content="Shape Sepolia Faucet, Shape Faucet, Shape Sepolia Testnet, Shape Sepolia ETH, Free Shape Sepolia ETH, Claim Shape Sepolia ETH, Get Shape Sepolia ETH, Shape Testnet ETH, Free Shape Testnet Tokens, Request Shape Testnet Tokens, Shape Gasback, OP Stack Testnet, Testnet Faucet, Smart Contract Testing, Wallet Testing, dApp Testing, No Login Faucet, No Wallet Balance Required, Instant Token Claim, Free Testnet Tokens, shape faucet, faucet eth shape, shape sepolia testnet faucet, how to get free shape eth, where to get shape sepolia">
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="Shape Sepolia Faucet | Claim Free ETH on Shape Sepolia Testnet">
+
+<meta property="og:description" content="Claim free ETH on Shape Sepolia Testnet from ZalalenA Faucet. No login or wallet balance required for OP Stack smart contracts, creator apps, and dApps.">
+
+<meta property="og:type" content="website">
+
+<meta property="og:url" content="https://faucet.zalalena.com/shape">
+
+<meta property="og:image" content="https://drive.zalalena.com/logo-shape.png">
+
+<link rel="canonical" href="https://faucet.zalalena.com/shape">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit" async defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Shape Sepolia Faucet",
+  "url": "https://faucet.zalalena.com/shape",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "description": "ZalalenA Faucet provides free ETH for Shape Sepolia Testnet so developers, testers, learners, and ecosystem users can pay testnet gas, try transactions, and explore Shape without login, wallet balance, or real assets.",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="{{ asset('/assets/faucet.css') }}">
+<link rel="stylesheet" href="{{ asset('/assets/comments.css') }}">
+
+</head-content>
+
+<body-content>
+
+<div class="container">
+
+<img class="logo" src="https://drive.zalalena.com/logo-shape.png" alt="Shape Sepolia Faucet no login testnet token claim logo" onerror="this.style.display='none'">
+
+<h1>Shape Sepolia Faucet</h1>
+
+<p class="subtitle">Shape Sepolia Faucet for Smart Contract and dApp Testing</p>
+
+<p class="micro-top">No login • No balance • Instant claim</p>
+
+<div id="faucet-status" class="network-status"></div>
+
+<div class="card">
+
+<div id="stats" class="stats">Loading stats...</div>
+
+<input id="wallet" placeholder="Enter your Shape Sepolia wallet address">
+
+<div class="captcha-box">
+<div class="h-captcha"
+id="claimCaptcha"
+data-sitekey="{{HCAPTCHA_SITEKEY}}"
+data-callback="setClaimToken"
+data-theme="dark"></div>
+</div>
+
+<button id="btn">Claim Free ETH on Shape Sepolia</button>
+
+</div>
+
+<div id="status" class="status"></div>
+
+<div class="community-comments" data-comments-network="shape">
+  <button class="comments-trigger" type="button" aria-expanded="false" aria-controls="comments-panel">
+    <span class="comments-icon-slot" aria-hidden="true"><img class="comments-icon" src="https://drive.zalalena.com/comments.ico" alt="" loading="eager" decoding="async"></span>
+    <span class="comments-count" aria-live="polite"></span>
+  </button>
+
+  <div id="comments-panel" class="comments-panel" hidden>
+    <div class="comments-panel-head">
+      <p>Community</p>
+      <button class="comments-close" type="button" aria-label="Close comments">×</button>
+    </div>
+
+    <div class="comments-list" aria-live="polite"></div>
+
+    <div class="comments-compose">
+      <button class="comments-compose-toggle" type="button">Leave a message</button>
+
+      <form class="comments-form" hidden>
+        <label>
+          <span>Name</span>
+          <input name="displayName" maxlength="80" autocomplete="name" placeholder="CryptoUser">
+        </label>
+
+        <label>
+          <span>Email <small>(optional)</small></span>
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="user@example.com">
+          <em>Optional. Only used if we need to reply.</em>
+        </label>
+
+        <label>
+          <span>Message</span>
+          <textarea name="message" minlength="3" maxlength="600" required placeholder="Share a short note"></textarea>
+        </label>
+
+        <button class="comments-send" type="submit">Send</button>
+        <p class="comments-form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section>
+
+<div class="rules-card">
+  <h2>Shape Sepolia Faucet Rules</h2>
+  <ul>
+    <li>Each wallet can claim free ETH on Shape Sepolia up to <b>10 times per day</b></li>
+    <li>There is a <b>60 minute cooldown</b> between successful claims</li>
+    <li>Captcha verification is required before token delivery</li>
+    <li>The ETH distributed here is testnet gas only and has no monetary value</li>
+    <li>Spam, abuse, or automated draining may result in restriction</li>
+  </ul>
+</div>
+
+<p>
+These protections make the faucet usable for builders who need gas to test a real workflow. A public address is enough to request funds; no login, balance, private key, or recovery phrase should ever be required.
+</p>
+
+<p>
+Shape Sepolia is separate from Ethereum Sepolia. Your wallet can reuse the same address across both networks, but every chain stores its own balance and transaction history.
+</p>
+
+</section>
+
+<section>
+
+<h2>Shape Sepolia Network Settings</h2>
+
+<p><b>Network:</b> Shape Sepolia</p>
+<p><b>Chain ID:</b> 11011</p>
+<p><b>RPC URL:</b> https://sepolia.shape.network</p>
+<p><b>Native currency:</b> ETH</p>
+<p><b>Explorer:</b> https://sepolia.shapescan.xyz</p>
+
+</section>
+
+<section>
+
+<h2>Build for Creators on Shape</h2>
+
+<p>
+Shape is an EVM-compatible Layer 2 in the Optimism Superchain. Its builder experience is geared toward onchain culture and creator applications, while retaining the Solidity contracts, wallets, and client libraries that EVM developers already use.
+</p>
+
+<p>
+Shape's Gasback model makes fee behavior an important product consideration for eligible contracts. Shape Sepolia is a place to validate contract calls, frontend transaction states, deployment scripts, and explorer verification before a mainnet release.
+</p>
+
+<p>
+ETH pays for the testnet transaction layer. Request just enough to test your flow, then let other developers access the shared faucet capacity as well.
+</p>
+
+</section>
+
+<section>
+
+<h2>Useful Shape Sepolia Tests</h2>
+
+<p>
+Deploy an ERC-20, ERC-721, or application contract and exercise the user actions that matter to your product: minting, permissions, metadata updates, purchases, or contract-to-contract calls.
+</p>
+
+<p>
+Test the complete OP Stack experience too. Confirm your app names the network correctly, displays the expected chain ID, links users to ShapeScan after a transaction, and handles a pending or reverted receipt clearly.
+</p>
+
+<p>
+Before a public launch, run through a new-wallet journey. A wallet with zero ETH needs a clear route to testnet gas, while an existing wallet needs correct network-switching prompts and useful error messages.
+</p>
+
+</section>
+
+<section>
+
+<h2>How to Receive Testnet ETH</h2>
+
+<p>
+Copy your public EVM address, paste it in the field above, solve the captcha, and send the claim. After the confirmation, switch your wallet to Shape Sepolia and refresh its balance.
+</p>
+
+<p>
+You can check the address on ShapeScan if the wallet takes a moment to refresh. Be sure the explorer URL is the Sepolia explorer rather than the Shape mainnet explorer.
+</p>
+
+</section>
+
+<section>
+
+<h2>When a Shape Claim Does Not Work</h2>
+
+<p><b>Cooldown active:</b> Wait until the hour has passed since the wallet's last successful request.</p>
+
+<p><b>Funds do not show:</b> Set the wallet to Shape Sepolia, Chain ID 11011. Ethereum Sepolia ETH will not automatically appear on Shape.</p>
+
+<p><b>Request rejected:</b> Verify the 0x address, avoid repeated submissions, and complete a new captcha challenge.</p>
+
+<p><b>Transaction is pending:</b> Network demand can delay a faucet broadcast. Check ShapeScan after a short wait.</p>
+
+<p><b>Wrong wallet data:</b> This faucet uses a public address only. Never submit a private key, seed phrase, or secret recovery information.</p>
+
+</section>
+
+<section>
+
+<h2>Deploying to Shape Sepolia</h2>
+
+<p>
+Point your deployment tool at https://sepolia.shape.network and use Chain ID 11011. Fund the deployer with test ETH, compile your Solidity contracts as usual, and record the resulting contract addresses with the Shape Sepolia label.
+</p>
+
+<p>
+After deployment, confirm bytecode and transactions in ShapeScan. That additional check catches a surprising number of mistakes: a stale RPC setting, a wallet on another chain, or a frontend configured with the wrong contract address.
+</p>
+
+</section>
+
+<section>
+
+<h2>Test the Creator Experience End to End</h2>
+
+<p>
+For a creator application, a contract transaction is only one part of the experience. Test the asset preview, a clear mint or purchase confirmation, error copy when a call reverts, and the link to inspect the completed transaction.
+</p>
+
+<p>
+Consider a user with a fresh wallet and no chain knowledge. The app should identify Shape Sepolia, request a switch when necessary, and explain that test ETH is required before the action can be sent.
+</p>
+
+</section>
+
+<section>
+
+<h2>Fair Access to Test ETH</h2>
+
+<p>
+Captcha and cooldown checks preserve the faucet for the Shape builder community. They are not a substitute for application security: contracts should still validate permissions and frontends should clearly distinguish a public address from private wallet material.
+</p>
+
+</section>
+
+<section>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq-item">
+<div class="faq-question">What is Shape Sepolia?</div>
+<div class="faq-answer">
+<p>It is Shape's public test network, an EVM-compatible OP Stack environment for trying applications and contracts before mainnet.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Why do I need ETH?</div>
+<div class="faq-answer">
+<p>ETH is the gas currency required for testnet transfers, deployments, and smart-contract interactions.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Does this ETH work on Ethereum Sepolia?</div>
+<div class="faq-answer">
+<p>No. Both networks may use ETH, but their balances are independent.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Can I use MetaMask?</div>
+<div class="faq-answer">
+<p>Yes. Use any EVM-compatible wallet configured for Shape Sepolia.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do I need login or wallet balance before claiming?</div>
+<div class="faq-answer">
+<p>No. You only need a public EVM address and captcha verification, even on a brand-new wallet with zero balance.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">How often can I claim?</div>
+<div class="faq-answer">
+<p>Each wallet can claim up to 10 times per day, with a 60 minute cooldown between successful claims.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Do faucet claims promise an airdrop?</div>
+<div class="faq-answer">
+<p>No. Testnet claims provide technical testing gas only and do not imply future rewards.</p>
+</div>
+</div>
+
+</section>
+
+<div class="faucet-links">
+<a href="/sepolia">Ethereum Sepolia</a> ·
+<a href="/bsc">BNB Smart Chain Testnet</a> ·
+<a href="/opbnb">opBNB Testnet</a> ·
+<a href="/base">Base Sepolia</a> ·
+<a href="/arbitrum">Arbitrum Sepolia</a> ·
+<a href="/avalanche">Avalanche Fuji</a> ·
+<a href="/lenscan">Lens Chain Testnet</a> ·
+<a href="/optimism">Optimism Sepolia</a> ·
+<a href="/polygon">Polygon Amoy</a> ·
+<a href="/hyperliquid">HyperEVM Testnet</a> ·
+<a href="/zksync">ZKsync Era Sepolia Testnet</a> ·
+<a href="/celo">Celo Sepolia</a> ·
+<a href="/berachain">Berachain Bepolia</a> ·
+<a href="/monad">Monad Testnet</a> ·
+<a href="/soneium">Soneium Minato</a> ·
+<a href="/megaeth">MegaETH Testnet</a> ·
+<a href="/robinhood">Robinhood Chain Testnet</a> ·
+<a href="/0g-galileo">0G Galileo Testnet</a> ·
+<a href="/pharos">Pharos Testnet</a> ·
+<a href="/humanity">Humanity Testnet</a> ·
+<a href="/somnia">Somnia Shannon Testnet</a> ·
+<a href="/gensyn">Gensyn Testnet</a> ·
+<a href="/fluent">Fluent Testnet</a> ·
+<a href="/neura">Neura Testnet</a> ·
+<a href="/hoodi">Ethereum Hoodi Testnet</a> ·
+<a href="/hpp">HPP Sepolia</a> ·
+<a href="/t-rex">T-Rex Testnet</a> ·
+<a href="/giwa">Giwa Sepolia</a> ·
+<a href="/ink">Ink Sepolia</a> ·
+<a href="/unichain">Unichain Sepolia</a> ·
+<a href="/worldchain">World Chain Sepolia</a> ·
+<a href="/linea">Linea Sepolia</a> ·
+<a href="/kiteai">Kite AI Testnet</a> ·
+<a href="/opn">OPN Testnet</a> ·
+<a href="/sei">Sei Testnet</a> ·
+<a href="/mantle">Mantle Sepolia Testnet</a> ·
+<a href="/plasma">Plasma Testnet</a> ·
+<a href="/xlayer">X Layer Testnet</a> ·
+<a href="/zetachain">ZetaChain Testnet</a> ·
+<a href="/telos">Telos Testnet</a> ·
+<a href="/morph">Morph Hoodi Testnet</a> ·
+<a href="/sonic">Sonic Testnet</a> ·
+<a href="/cronos">Cronos Testnet</a> ·
+<a href="/rise">Rise Testnet</a> ·
+<a href="/irys">Irys Testnet</a> ·
+<a href="/citrea">Citrea Testnet</a> ·
+<a href="/story">Story Aeneid Testnet</a> ·
+<a href="/xrpl-evm">XRPL EVM Testnet</a> ·
+<a href="/plume">Plume Testnet</a> ·
+<a href="/shardeum">Shardeum Testnet</a> ·
+<a href="/autheo">Autheo Testnet</a> ·
+<a href="/qday">QDay Testnet</a> ·
+<a href="/zenith">Zenith EVM Testnet</a> ·
+<a href="/flow">Flow EVM Testnet</a> ·
+<a href="/gnosis">Gnosis Chiado Testnet</a> ·
+<a href="/kaia">Kaia Kairos Testnet</a> ·
+<a href="/xdc">XDC Apothem Testnet</a> ·
+<a href="/rootstock">Rootstock Testnet</a> ·
+<a href="/mode">Mode Sepolia Testnet</a> ·
+<a href="/immutable">Immutable zkEVM Testnet</a> ·
+<a href="/ronin">Ronin Saigon Testnet</a> ·
+<a href="/cyber">Cyber Testnet</a> ·
+<a href="/metal">Metal Testnet</a> ·
+<a href="/qms">QMS Testnet</a> ·
+<a href="/lightchain">Lightchain AI Testnet</a> ·
+<a href="/flare">Flare Testnet Coston2</a> ·
+<a href="/kava">Kava Testnet</a> ·
+<a href="/stable">Stable Testnet</a> ·
+<a href="/galactica">Galactica Testnet</a> ·
+<a href="/arc">Arc Testnet</a> ·
+<a href="/chiliz">Chiliz Spicy Testnet</a> ·
+<a href="/fraxtal">Fraxtal Testnet</a> ·
+<a href="/gravity">Gravity Testnet Longevity</a> ·
+<a href="/jovay">Jovay Sepolia Testnet</a> ·
+<a href="/conflux">Conflux eSpace Testnet</a> ·
+<a href="/aurora">Aurora Testnet</a> ·
+<a href="/sahara">Sahara AI Testnet</a> ·
+<a href="/seismic">Seismic Testnet</a> ·
+<a href="/rayls">Rayls Testnet</a> ·
+<a href="/abstract">Abstract Testnet</a> ·
+<a href="/crossfi">CrossFi Testnet</a> ·
+<a href="/metis">Metis Sepolia Testnet</a> ·
+<a href="/elysium">Elysium Testnet</a> ·
+<a href="/zora">Zora Sepolia</a> ·
+<a href="/bitcoin">Bitcoin Testnet</a> ·
+<a href="/solana">Solana Devnet</a> ·
+<a href="/sui">Sui Testnet</a> ·
+<a href="/aptos">Aptos Testnet</a> ·
+<a href="/near">NEAR Testnet</a> ·
+<a href="/celestia">Celestia Mocha Testnet</a> ·
+<a href="/cosmos">Cosmos Hub Testnet</a> ·
+<a href="/tron">TRON Shasta &amp; Nile Testnets</a> ·
+<a href="/avax">Avalanche P-Chain Fuji Testnet</a> ·
+<a href="/movement">Movement Testnet</a> ·
+<a href="/starknet">Starknet Sepolia</a> ·
+<a href="/cardano">Cardano Preprod</a> ·
+<a href="/xrpl">XRPL Testnet</a> ·
+<a href="/stellar">Stellar Testnet</a> ·
+<a href="/ton">TON Testnet</a>
+</div>
+
+</div>
+
+<script src="{{ asset('/assets/faucet.js') }}"></script>
+<script src="{{ asset('/assets/comments.js') }}"></script>
+
+</body-content>
